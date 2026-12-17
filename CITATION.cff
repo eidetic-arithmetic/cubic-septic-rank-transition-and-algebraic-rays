@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these results or their formalization, please cite the paper."
+title: "Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays"
+type: software
+authors:
+  - family-names: Gray
+    given-names: Jason
+version: "1.0"
+preferred-citation:
+  type: manuscript
+  title: "Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

@@ -1,0 +1,72 @@
+# Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays
+
+A unified paper and standalone Lean 4.36.0 + Mathlib v4.36.0 formalization resolving three structural frontiers of rational cubic integer minimization over rational polyhedra: sharp uniform last-height cutoffs on shifted septic tubes (assuming OpenAI's Effective Truncated Vojta Inequality, Theorem A, December 11, 2026), the exact rank-9/rank-10 boundary for logarithmic power-law witness counting, and the ternary code-distance criterion governing dependent pure-cubic norm blocks at algebraic rays.
+
+Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
+
+[Read the paper (PDF)](papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.pdf) · [LaTeX source](papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex) · [Proof audit](papers/cubic-septic-rank-transition-and-algebraic-rays/PROOF-AUDIT.md)
+
+## The results
+
+1. **Theorem 1.1 (Uniform Shifted Last Height and Sharp Septic Cutoff).** Assuming OpenAI's Effective Truncated Vojta Inequality (Theorem A, December 11, 2026), let $L = \mathbb{R}d \subset \mathbb{R}^n$ ($n \ge 2$) be spanned by $n$ $\mathbb{Q}$-linearly independent algebraic coordinates, fix any real algebraic shift $a \in \mathbb{R}^n$, and fix a rational width exponent $\beta > 1/(n-1)$. Every $x \in m^{-1}\mathbb{Z}^n$ with $\|x\|_\infty \le MT$, $T \ge 2$, and $\operatorname{dist}(x, a + L) \le B T^{-\beta}$ either lies on $a + L$ (at most one computable rational point) or satisfies $T \le C_\varepsilon m^{p(n,\beta)+\varepsilon} B^{q(n,\beta)+\varepsilon}$, where $p(n,\beta) = \max\{2/\beta,\, (n+1)/((n-1)\beta - 1)\}$ and $q(n,\beta) = (n-1)/((n-1)\beta - 1)$. On the shifted $6$-coordinate septic tube ($n = 6$, $\beta = 1/2$, $T = x_0 \ge 2$), this gives
+   $$T \le C_\varepsilon m^{14/3+\varepsilon} B^{10/3+\varepsilon} \qquad\text{and}\qquad T \le C'_\varepsilon m^{14/3+\varepsilon}\big(1 + \max(0, b)\big)^{5/3+\varepsilon/2}$$
+   on stationary septic sublevels $f(x) \le b$ (strictly improving the exterior tangent-minor exponents $42/5$, $22/5$, and $11/5$, which are also derived in full).
+2. **Theorem 1.2 (Sharp Rank-9 / Rank-10 Logarithmic Power-Law Boundary).** Unconditionally (using Baker–Wüstholz linear forms in logarithms):
+   - **(a) Through rank nine:** Every nonempty bounded-below rational cubic sublevel witness set $X^*$ of recession rank $r \le 9$ obeys a two-sided logarithmic power law $\#(X^* \cap B(0, H)) \asymp H^s (1 + \log H)^q$ for integers $s, q \ge 0$.
+   - **(b) Failure in rank ten:** An explicit bounded-below cubic instance of recession rank $r = 10$ built from $\mathbb{Z}[\sqrt[3]{2}]$ and $\mathbb{Z}[\sqrt[3]{3}]$ has minimizer count $N(H)$ satisfying $0 < \liminf_{H\to\infty} N(H)/H < \infty$, bounded normalized logarithmic averages, and unbounded peaks $N(H) \gg H \log\log H$, ruling out every two-sided law $H^s (1 + \log H)^q$.
+3. **Theorem 1.3 (Ternary Distance-5 Criterion, Golay 11-Block Recovery, and Critical Obstruction).** Unconditionally, for shared-variable pure-cubic norm blocks $N_{m_i}(x, y_i, z_i)$ with radicands encoded by a full-row-rank ternary matrix $A \in \mathbb{F}_3^{s \times r}$:
+   - **(a) Exact code dictionary:** $\dim_\mathbb{Q} V^k = |A(\mathcal{B}_k)|$, the minimal field-recovery depth equals the covering radius of $\ker A$, and automatic block-polar quadratic completion holds if and only if $\delta(A) = \min\operatorname{dist}(\ker A) \ge 5$ (yielding unconditional effective optimization on $\mathbb{N}^{2r+1}$, and $\mathsf{NP}$ threshold / $\mathsf{FP}^{\mathsf{NP}}$ minimization on the critical branch when two radicands are fixed as $2$ and $5$).
+   - **(b) Golay 11-block optimal recovery:** The $5 \times 11$ punctured ternary Golay matrix $A_{\mathrm{Golay}} = [I_5 \mid D_*]$ has exact minimum distance $5$ and covering radius $2$, giving $11$ dependent cubic blocks in $n = 23$ rationally independent coordinates over a degree-$243$ field with $\dim V^2 = 243$, attaining the sharp lower bound $n \ge 23$ for quadratic recovery in degree $243$.
+   - **(c) Critical obstruction at distance $3$:** For $(m_1, m_2, m_3) = (2, 5, 10)$ ($\delta = 3$), the explicit cubic $f_{\mathrm{obs}} = N_2 + N_5 + N_{10} + xy_3 - y_1y_2 + \frac{1}{3}z_3$ is bounded below on $\mathbb{R}_{\ge 0}^7$ with zero transverse minimum along $a + \mathbb{R}d$, yet admits no rational affine alignment for any block, no rational point on $a + \mathbb{R}d$, and defeats every affine-linear embedding-budget test over the normal closure (Theorem 4.7).
+
+## Formalization status
+
+| Paper result | Status | Lean declarations |
+| --- | --- | --- |
+| Prop. 2.1 & Cor. 2.2 — septic $j \ge 2$ exterior-minor ratios (`42/5`, `22/5`) | Lean / Paper | `exterior_minor_pos`, `exterior_minor_exponents_at_two`, `exterior_minor_eq_at_two` |
+| Lemmas 2.3–2.4 — subspace exponents (`14/3`, `10/3`) and height compression | Lean | `septic_proper_subspace_exp`, `septic_full_space_exp`, `septic_sharp_exponents`, `general_subspace_exponent_bounds`, `shifted_tube_height_compression` |
+| Theorem 1.1 — abstract affine dimension descent shell and budget conversion | Lean / Paper | `uniform_shifted_last_height_on_space`, `septic_uniform_shifted_last_height`, `septic_moving_objective_budget` (over `EffectiveSubspaceDescent`) |
+| Lemmas 3.1–3.2 — rank-$\le 9$ block dichotomy and lexicographic aggregation | Lean | `rank_nine_block_bound`, `geom_times_poly_sum_bound`, `power_law_aggregation` |
+| Theorem 1.2(a) — full branch-counting power law through rank nine | Paper | |
+| Norm-form algebra, Lemma 3.3, & Prop. 3.4 — cubic disjointness and $\log U / \log V \notin \mathbb{Q}$ | Lean | `normForm_factorization`, `normForm_nonneg`, `normForm_eq_zero_iff`, `int_normForm_eq_zero_iff`, `cbrt_basis_linIndep`, `cbrt_not_in_cbrt_field`, `unitU_norm_and_gt_one`, `unitV_norm_and_gt_one`, `log_unit_ratio_irrational` |
+| Theorem 1.2(b) — Dirichlet, Baker–Wüstholz spacing, exp-proxy peaks, and no power law | Lean / Paper | `dirichlet_infinitely_many`, `baker_wustholz_index_separation`, `no_logarithmic_power_law`, `rank_ten_counterexample_structure`, `rank_ten_unconditional_loglog_peaks` |
+| Prop. 4.1 & Theorem 4.2 — polars, distance-$5$ equivalence, and $|\mathcal{B}_2|$ | Lean / Paper | `pure_cubic_polars_vanish`, `injOn_ball_iff_minDist`, `minDist_ge_five_iff_ball2_inj`, `card_hammingBall_two` |
+| Prop. 4.4 & Prop. 4.5 — Golay 11-block $\delta = 5$, covering radius $2$, and $n \ge 23$ | Lean / Paper | `D_conf_sq_and_symm`, `extended_golay_wt_dvd3`, `extended_golay_minDist_six`, `golay_minDist_five`, `golay_exact_weight_five`, `golay_bijective_on_ball2`, `golay_explicit_radicands`, `quadratic_recovery_coord_lower_bound` |
+| Theorem 4.6 — critical obstruction $f_{\mathrm{obs}}$ and failure of rational alignment | Lean / Paper | `obs_codeword_weight_three`, `transverseHess_pos_def`, `obs_exact_critical_identity`, `obs_no_rational_block_alignment` |
+| Corollary 4.3 & Theorem 4.7 — complexity bounds and normal-closure Fourier obstruction | Paper | |
+
+The formalization is built in Lean 4.36.0 with Mathlib v4.36.0. The [axiom audit](Lean/AXIOM-AUDIT.txt) covers 44 declarations, which depend only on `propext`, `Classical.choice`, and `Quot.sound`, with zero `sorry`, zero `native_decide`, and zero custom axioms (`EffectiveSubspaceDescent` and `BakerWustholzMeasure` are passed as explicit typed parameters). See [PROOF-AUDIT.md](papers/cubic-septic-rank-transition-and-algebraic-rays/PROOF-AUDIT.md) for the exact claim-by-claim fidelity breakdown.
+
+## Reproduce
+
+Install [elan](https://github.com/leanprover/elan). From the repository root, run:
+
+```sh
+bash scripts/verify.sh
+```
+
+This checks `SHA256SUMS`, fetches the Mathlib cache, builds the Lean library, runs `Audit.lean`, and compares the axiom output against `Lean/AXIOM-AUDIT.txt`. Set `VERIFY_LOG_DIR` to choose the log directory, or pass `--checks-only` to check the manifest without running Lean.
+
+For the Lean build alone:
+
+```sh
+cd Lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+To build the manuscript:
+
+```sh
+cd papers/cubic-septic-rank-transition-and-algebraic-rays
+pdflatex -interaction=nonstopmode -halt-on-error Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex
+pdflatex -interaction=nonstopmode -halt-on-error Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex
+pdflatex -interaction=nonstopmode -halt-on-error Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex
+```
+
+## License
+
+The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Part of the Eidetic Arithmetic release program.

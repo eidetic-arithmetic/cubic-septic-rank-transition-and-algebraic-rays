@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "EffectiveSubspaceAndRoth",
+ "name": "CubicSepticRankRays",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

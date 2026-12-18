@@ -15,17 +15,35 @@
 'CubicSepticRankRays.int_normForm_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.cbrt_basis_linIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.cbrt_not_in_cbrt_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.cubic_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.cubic_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.cubic_expand_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.local_nonneg_cubic_grad_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.polar_trilinear_annihilation_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicSepticRankRays.SymmetricTrilinearForm.polar_trilinear_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CubicSepticRankRays.rank_nine_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.geom_times_poly_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.power_law_aggregation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.unitU_norm_and_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.unitV_norm_and_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.int_cube_sub_two_cube_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.cbrt2_rational_elimination_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.log_unit_ratio_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.dirichlet_infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.baker_wustholz_index_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.no_logarithmic_power_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.rank_ten_counterexample_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.rank_ten_unconditional_loglog_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.pure_cubic_unit_coord_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicSepticRankRays.rank_ten_integer_unit_loglog_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.pure_cubic_polars_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.injOn_ball_iff_minDist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicSepticRankRays.minDist_ge_five_iff_ball2_inj' depends on axioms: [propext, Classical.choice, Quot.sound]

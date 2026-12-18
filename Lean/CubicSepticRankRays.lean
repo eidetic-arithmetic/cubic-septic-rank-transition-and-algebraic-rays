@@ -29,16 +29,23 @@ three pillars of the paper:
      budget `T ≤ C'_ε m^{14/3 + ε} (1 + max(0, b))^{5/3 + ε/2}`.
 
 2. **Pillar 2 — Sharp Rank-9 / Rank-10 Logarithmic Power-Law Boundary:**
+   - Concrete Proposition 3.1 polar trilinear annihilation `B(W, W, V) = 0` for any symmetric
+     trilinear form whose cubic is locally nonnegative around a singular direction `d₀`
+     (`SymmetricTrilinearForm.local_nonneg_cubic_grad_hessian`, `polar_trilinear_annihilation_diag`,
+     `polar_trilinear_annihilation`);
    - Structural block bound `d + 3m ≤ 9 → m ≤ 2 ∨ (m = 3 ∧ d = 0)`;
    - Convergent geometric-polynomial series bound `∑ (j+1) r^j ≤ (1 - r)^{-2}` and
      finite-branch lexicographic stabilization (`power_law_aggregation`);
    - Explicit rank-10 structural witness built from `ℤ[∛2]` and `ℤ[∛3]` with units
      `U = 1 + ∛2 + ∛4` (`N_2(1,1,1) = 1`) and `V = 4 + 3∛3 + 2∛9` (`N_3(4,3,2) = 1`),
-     unconditional proof of `Irrational (log U / log V)`, Dirichlet approximation,
-     Baker–Wüstholz index separation (under the typed hypothesis `BakerWustholzMeasure`),
-     unconditional `log log H` peak extraction on the idealized exponential proxy
-     (`rank_ten_unconditional_loglog_peaks`), and abstract impossibility of any two-sided
-     logarithmic power law `H^s (1 + log H)^q` (`no_logarithmic_power_law`).
+     exact nonvanishing `B₁³ - 2 C₁³ ≠ 0` and rational elimination identity
+     `α₂ = (B₁² u - C₁ v) / (B₁³ - 2 C₁³)`, unconditional proof of `Irrational (log U / log V)`,
+     Dirichlet approximation, Baker–Wüstholz index separation (under the typed hypothesis
+     `BakerWustholzMeasure`), exact real-factorization coordinate asymptotics
+     (`pure_cubic_unit_coord_approx`), genuine **non-proxy** 10-dimensional integer-lattice
+     `log log H` peak extraction on actual unit triples (`rank_ten_integer_unit_loglog_peaks`,
+     alongside the earlier exponential proxy `rank_ten_unconditional_loglog_peaks`), and abstract
+     impossibility of any two-sided logarithmic power law `H^s (1 + log H)^q` (`no_logarithmic_power_law`).
    (The full branch-counting proof of Theorem 1.2(a) and the logarithmic-average integration
    in Theorem 1.2(b) are paper-only.)
 
@@ -813,6 +820,340 @@ end CubicAlgebra
 
 section Pillar2
 
+/-! ### Proposition 3.1: Polar Trilinear Annihilation `B(W, W, V) = 0` -/
+
+/-- A symmetric trilinear form `B : V × V × V → ℝ` on a real vector space `V`, together with
+its homogeneous cubic `C(x) = B(x, x, x)` and Hessian quadratic form `H_{d₀}(v) = 6 B(d₀, v, v)`. -/
+structure SymmetricTrilinearForm (V : Type*) [AddCommGroup V] [Module ℝ V] where
+  B : V → V → V → ℝ
+  add_left : ∀ x₁ x₂ y z, B (x₁ + x₂) y z = B x₁ y z + B x₂ y z
+  smul_left : ∀ (c : ℝ) x y z, B (c • x) y z = c * B x y z
+  symm₁₂ : ∀ x y z, B x y z = B y x z
+  symm₂₃ : ∀ x y z, B x y z = B x z y
+
+namespace SymmetricTrilinearForm
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] (T : SymmetricTrilinearForm V)
+
+/-- Associated homogeneous cubic form `C(x) = B(x, x, x)`. -/
+def cubic (x : V) : ℝ := T.B x x x
+
+/-- Hessian quadratic form `H_{d₀}(v) = 6 B(d₀, v, v)` of `C` at `d₀`. -/
+def hessian (d₀ v : V) : ℝ := 6 * T.B d₀ v v
+
+lemma symm₁₃ (x y z : V) : T.B x y z = T.B z y x := by
+  rw [T.symm₁₂, T.symm₂₃, T.symm₁₂]
+
+lemma add_mid (x y₁ y₂ z : V) : T.B x (y₁ + y₂) z = T.B x y₁ z + T.B x y₂ z := by
+  rw [T.symm₁₂, T.add_left, T.symm₁₂ y₁, T.symm₁₂ y₂]
+
+lemma add_right (x y z₁ z₂ : V) : T.B x y (z₁ + z₂) = T.B x y z₁ + T.B x y z₂ := by
+  rw [T.symm₁₃, T.add_left, T.symm₁₃ z₁, T.symm₁₃ z₂]
+
+lemma smul_mid (c : ℝ) (x y z : V) : T.B x (c • y) z = c * T.B x y z := by
+  rw [T.symm₁₂, T.smul_left, T.symm₁₂]
+
+lemma smul_right (c : ℝ) (x y z : V) : T.B x y (c • z) = c * T.B x y z := by
+  rw [T.symm₁₃, T.smul_left, T.symm₁₃]
+
+/-- Exact binomial expansion `C(x + y) = C(x) + 3 B(x, x, y) + 3 B(x, y, y) + C(y)`. -/
+theorem cubic_add (x y : V) :
+    T.cubic (x + y) = T.cubic x + 3 * T.B x x y + 3 * T.B x y y + T.cubic y := by
+  unfold cubic
+  rw [T.add_left, T.add_mid, T.add_mid, T.add_right, T.add_right, T.add_right, T.add_right]
+  have h1 : T.B x y x = T.B x x y := T.symm₂₃ x y x
+  have h2 : T.B y x x = T.B x x y := by rw [T.symm₁₂, T.symm₂₃]
+  have h3 : T.B y x y = T.B x y y := T.symm₁₂ y x y
+  have h4 : T.B y y x = T.B x y y := by rw [T.symm₁₃, T.symm₂₃]
+  rw [h1, h2, h3, h4]
+  ring
+
+/-- Exact directional Taylor expansion `C(x + t • y)`. -/
+theorem cubic_add_smul (x y : V) (t : ℝ) :
+    T.cubic (x + t • y) =
+      T.cubic x + 3 * t * T.B x x y + 3 * t ^ 2 * T.B x y y + t ^ 3 * T.cubic y := by
+  rw [T.cubic_add, T.smul_right, T.smul_mid, T.smul_right]
+  unfold cubic
+  rw [T.smul_left, T.smul_mid, T.smul_right]
+  ring
+
+/-- Exact three-term Taylor expansion `C(d₀ + ε • w + δ • u)` used in Proposition 3.1. -/
+theorem cubic_expand_three (d₀ w u : V) (ε δ : ℝ) :
+    T.cubic (d₀ + ε • w + δ • u) =
+      T.cubic d₀ + 3 * ε * T.B d₀ d₀ w + 3 * δ * T.B d₀ d₀ u +
+      3 * ε ^ 2 * T.B d₀ w w + 6 * ε * δ * T.B d₀ w u + 3 * δ ^ 2 * T.B d₀ u u +
+      ε ^ 3 * T.cubic w + 3 * ε ^ 2 * δ * T.B w w u +
+      3 * ε * δ ^ 2 * T.B w u u + δ ^ 3 * T.cubic u := by
+  rw [T.cubic_add_smul (d₀ + ε • w) u δ, T.cubic_add_smul d₀ w ε]
+  have h1 : T.B (d₀ + ε • w) (d₀ + ε • w) u =
+      T.B d₀ d₀ u + 2 * ε * T.B d₀ w u + ε ^ 2 * T.B w w u := by
+    rw [T.add_left, T.add_mid, T.add_mid, T.smul_left, T.smul_mid, T.smul_left, T.smul_mid,
+      T.symm₁₂ w d₀ u]
+    ring
+  have h2 : T.B (d₀ + ε • w) u u = T.B d₀ u u + ε * T.B w u u := by
+    rw [T.add_left, T.smul_left]
+  rw [h1, h2]
+  ring
+
+/-- **First- and Second-Order Interior Minimality (Proposition 3.1).**
+If `C(d₀) = 0` and `C` is locally nonnegative along every line through `d₀`, then
+`∇C(d₀) = 0` (`B(d₀, d₀, v) = 0`), the Hessian `H_{d₀}(v) = 6 B(d₀, v, v)` is positive
+semidefinite, and every vector `w ∈ ker H_{d₀}` is `B(d₀, ·, ·)`-orthogonal to all of `V`. -/
+theorem local_nonneg_cubic_grad_hessian {d₀ : V} (hd₀ : T.cubic d₀ = 0)
+    (hloc : ∀ v : V, ∃ ρ : ℝ, 0 < ρ ∧ ∀ t : ℝ, |t| < ρ → 0 ≤ T.cubic (d₀ + t • v)) :
+    (∀ v : V, T.B d₀ d₀ v = 0) ∧
+    (∀ v : V, 0 ≤ T.hessian d₀ v) ∧
+    (∀ w u : V, T.hessian d₀ w = 0 → T.B d₀ w u = 0) := by
+  have hgrad : ∀ v : V, T.B d₀ d₀ v = 0 := by
+    intro v
+    obtain ⟨ρ, hρ, hv⟩ := hloc v
+    set g := T.B d₀ d₀ v
+    set q := T.B d₀ v v
+    set c := T.cubic v
+    have hpoly : ∀ t : ℝ, |t| < ρ → 0 ≤ t * (3 * g + 3 * t * q + t ^ 2 * c) := by
+      intro t ht
+      have h := hv t ht
+      rw [T.cubic_add_smul, hd₀] at h
+      linarith
+    have hM : ∀ t : ℝ, 0 < t → t < min (ρ / 2) (1 / 2) →
+        3 * |g| ≤ t * (3 * |q| + |c|) := by
+      intro t ht0 htlt
+      have htρ : |t| < ρ := by
+        rw [abs_of_pos ht0]
+        linarith [min_le_left (ρ / 2) (1 / 2)]
+      have hntρ : |-t| < ρ := by rwa [abs_neg]
+      have ht1 : t < 1 := by linarith [min_le_right (ρ / 2) (1 / 2)]
+      have hpos := hpoly t htρ
+      have hneg := hpoly (-t) hntρ
+      have hpos' : 0 ≤ 3 * g + 3 * t * q + t ^ 2 * c :=
+        nonneg_of_mul_nonneg_right hpos ht0
+      have hneg' : 3 * g - 3 * t * q + t ^ 2 * c ≤ 0 := by
+        have : 0 ≤ (-t) * (3 * g - 3 * t * q + t ^ 2 * c) := by linarith
+        nlinarith
+      have hq_bd : |3 * t * q| ≤ 3 * t * |q| := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3), abs_of_pos ht0]
+      have hc_bd : |t ^ 2 * c| ≤ t * |c| := by
+        rw [abs_mul, abs_pow, abs_of_pos ht0]
+        have : t ^ 2 ≤ t := by nlinarith
+        exact mul_le_mul_of_nonneg_right this (abs_nonneg c)
+      have h1 : -(3 * t * |q| + t * |c|) ≤ 3 * g := by
+        linarith [(abs_le.mp hq_bd).1, (abs_le.mp hq_bd).2, (abs_le.mp hc_bd).1, (abs_le.mp hc_bd).2]
+      have h2 : 3 * g ≤ 3 * t * |q| + t * |c| := by
+        linarith [(abs_le.mp hq_bd).1, (abs_le.mp hq_bd).2, (abs_le.mp hc_bd).1, (abs_le.mp hc_bd).2]
+      have h3 : |3 * g| ≤ t * (3 * |q| + |c|) := abs_le.mpr ⟨by linarith, by linarith⟩
+      rwa [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)] at h3
+    by_contra hg
+    have hg_pos : 0 < |g| := abs_pos.mpr hg
+    set M := 3 * |q| + |c|
+    have hM0 : 0 ≤ M := by positivity
+    let t := min (min (ρ / 4) (1 / 4)) (|g| / (M + 1))
+    have ht0 : 0 < t := lt_min (lt_min (by linarith) (by norm_num)) (div_pos hg_pos (by linarith))
+    have htlt : t < min (ρ / 2) (1 / 2) := by
+      have h1 : t ≤ min (ρ / 4) (1 / 4) := min_le_left _ _
+      exact lt_min (by linarith [min_le_left (ρ / 4) (1 / 4)])
+        (by linarith [min_le_right (ρ / 4) (1 / 4)])
+    have hbd := hM t ht0 htlt
+    have ht_le : t ≤ |g| / (M + 1) := min_le_right _ _
+    have hmul : t * M ≤ |g| / (M + 1) * M := mul_le_mul_of_nonneg_right ht_le hM0
+    have hlt_g : |g| / (M + 1) * M < |g| := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith : 0 < M + 1)]
+      nlinarith
+    linarith
+  have hhess : ∀ v : V, 0 ≤ T.hessian d₀ v := by
+    intro v
+    obtain ⟨ρ, hρ, hv⟩ := hloc v
+    have hpoly : ∀ t : ℝ, 0 < t → t < ρ → 0 ≤ 3 * T.B d₀ v v + t * T.cubic v := by
+      intro t ht0 htρ
+      have h := hv t (by rwa [abs_of_pos ht0])
+      rw [T.cubic_add_smul, hd₀, hgrad v] at h
+      have h' : 0 ≤ t ^ 2 * (3 * T.B d₀ v v + t * T.cubic v) := by linarith
+      exact nonneg_of_mul_nonneg_right h' (sq_pos_of_pos ht0)
+    unfold hessian
+    by_contra hneg
+    push Not at hneg
+    have hq_neg : T.B d₀ v v < 0 := by linarith
+    set M := |T.cubic v| + 1
+    let t := min (ρ / 2) ((-T.B d₀ v v) / M)
+    have ht0 : 0 < t := lt_min (by linarith) (div_pos (by linarith) (by positivity))
+    have htρ : t < ρ := by linarith [min_le_left (ρ / 2) ((-T.B d₀ v v) / M)]
+    have h1 := hpoly t ht0 htρ
+    have ht_le : t ≤ (-T.B d₀ v v) / M := min_le_right _ _
+    have htc : t * T.cubic v ≤ t * M := by
+      have : T.cubic v ≤ M := by linarith [le_abs_self (T.cubic v)]
+      exact mul_le_mul_of_nonneg_left this ht0.le
+    have htM : t * M ≤ -T.B d₀ v v := by
+      have := mul_le_mul_of_nonneg_right ht_le (by positivity : 0 ≤ M)
+      rwa [div_mul_cancel₀ _ (by positivity : M ≠ 0)] at this
+    linarith
+  have hker : ∀ w u : V, T.hessian d₀ w = 0 → T.B d₀ w u = 0 := by
+    intro w u hw
+    have hww : T.B d₀ w w = 0 := by unfold hessian at hw; linarith
+    have hquad : ∀ t : ℝ, 0 ≤ 2 * t * T.B d₀ w u + t ^ 2 * T.B d₀ u u := by
+      intro t
+      have h := hhess (w + t • u)
+      unfold hessian at h
+      rw [T.add_mid, T.add_right, T.add_right, T.smul_mid, T.smul_right, T.smul_mid, T.smul_right,
+        T.symm₂₃ d₀ u w, hww] at h
+      linarith
+    by_contra hne
+    set b := T.B d₀ w u
+    set a := |T.B d₀ u u| + 1
+    let t := -b / a
+    have h := hquad t
+    have h1 : t ^ 2 * T.B d₀ u u ≤ t ^ 2 * a := by
+      apply mul_le_mul_of_nonneg_left _ (sq_nonneg t)
+      linarith [le_abs_self (T.B d₀ u u)]
+    have h2 : 2 * t * b + t ^ 2 * a = -(b ^ 2) / a := by
+      have ha_ne : a ≠ 0 := by positivity
+      dsimp only [t]
+      field_simp [ha_ne]
+      ring
+    have hneg_val : -(b ^ 2) / a < 0 := by
+      rw [neg_div, neg_lt_zero]
+      exact div_pos (sq_pos_of_ne_zero hne) (by positivity)
+    linarith
+  exact ⟨hgrad, hhess, hker⟩
+
+/-- **Proposition 3.1 (Diagonal Polar Trilinear Annihilation via `δ = 0` and `δ = ±ε³`).**
+If `C(d₀) = 0` and `C` is nonnegative on a neighborhood of `d₀` in every 2-plane `d₀ + ℝ w + ℝ u`,
+then every `w ∈ ker H_{d₀}` satisfies `C(w) = 0` and `B(w, w, u) = 0` for all `u ∈ V`. -/
+theorem polar_trilinear_annihilation_diag {d₀ : V} (hd₀ : T.cubic d₀ = 0)
+    (hloc2 : ∀ w u : V, ∃ ρ : ℝ, 0 < ρ ∧
+      ∀ ε δ : ℝ, |ε| < ρ → |δ| < ρ → 0 ≤ T.cubic (d₀ + ε • w + δ • u))
+    {w : V} (hw : T.hessian d₀ w = 0) (u : V) :
+    T.cubic w = 0 ∧ T.B w w u = 0 := by
+  have hloc1 : ∀ v : V, ∃ ρ : ℝ, 0 < ρ ∧ ∀ t : ℝ, |t| < ρ → 0 ≤ T.cubic (d₀ + t • v) := by
+    intro v
+    obtain ⟨ρ, hρ, h⟩ := hloc2 v 0
+    refine ⟨ρ, hρ, fun t ht => ?_⟩
+    simpa using h t 0 ht (by simpa using hρ)
+  obtain ⟨hgrad, _, hker⟩ := T.local_nonneg_cubic_grad_hessian hd₀ hloc1
+  obtain ⟨ρ, hρ, h2⟩ := hloc2 w u
+  have hww : T.B d₀ w w = 0 := by unfold hessian at hw; linarith
+  have hwu : T.B d₀ w u = 0 := hker w u hw
+  have hred : ∀ ε δ : ℝ, |ε| < ρ → |δ| < ρ →
+      0 ≤ 3 * δ ^ 2 * T.B d₀ u u + ε ^ 3 * T.cubic w +
+          3 * ε ^ 2 * δ * T.B w w u + 3 * ε * δ ^ 2 * T.B w u u + δ ^ 3 * T.cubic u := by
+    intro ε δ hε hδ
+    have h := h2 ε δ hε hδ
+    rw [T.cubic_expand_three, hd₀, hgrad w, hgrad u, hww, hwu] at h
+    linarith
+  -- Step 1: Evaluating at δ = 0 and ε = ±(ρ/2) forces C(w) = 0.
+  have hCw : T.cubic w = 0 := by
+    have hpos := hred (ρ / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith) (by simpa using hρ)
+    have hneg := hred (-(ρ / 2)) 0 (by rw [abs_neg, abs_of_pos (by linarith)]; linarith)
+      (by simpa using hρ)
+    have hcube_pos : 0 < (ρ / 2) ^ 3 := pow_pos (by linarith) 3
+    have h1 : 0 ≤ (ρ / 2) ^ 3 * T.cubic w := by linarith
+    have h2' : (ρ / 2) ^ 3 * T.cubic w ≤ 0 := by
+      have : (-(ρ / 2)) ^ 3 = -((ρ / 2) ^ 3) := by ring
+      linarith
+    nlinarith
+  -- Step 2: Evaluating at δ = ±ε³ and dividing by ε⁵ forces B(w, w, u) = 0.
+  have hBwwu : T.B w w u = 0 := by
+    set a := T.B w w u
+    set M := 3 * |T.B d₀ u u| + 3 * |T.B w u u| + |T.cubic u|
+    have hM0 : 0 ≤ M := by positivity
+    have hsmall : ∀ ε : ℝ, 0 < ε → ε < min (ρ / 2) (1 / 2) → 3 * |a| ≤ ε * M := by
+      intro ε hε0 hεlt
+      have hε1 : ε < 1 := by linarith [min_le_right (ρ / 2) (1 / 2)]
+      have hερ : |ε| < ρ := by
+        rw [abs_of_pos hε0]
+        linarith [min_le_left (ρ / 2) (1 / 2)]
+      have hε3_lt : ε ^ 3 < ε := by
+        have hε2 : ε ^ 2 < 1 := by nlinarith
+        nlinarith
+      have hε3ρ : |ε ^ 3| < ρ := by
+        rw [abs_of_pos (pow_pos hε0 3)]
+        linarith [min_le_left (ρ / 2) (1 / 2)]
+      have hpos := hred ε (ε ^ 3) hερ hε3ρ
+      have hneg := hred ε (-(ε ^ 3)) hερ (by rwa [abs_neg])
+      rw [hCw] at hpos hneg
+      have hε5 : 0 < ε ^ 5 := pow_pos hε0 5
+      have hp_fac :
+          3 * (ε ^ 3) ^ 2 * T.B d₀ u u + ε ^ 3 * 0 + 3 * ε ^ 2 * ε ^ 3 * a +
+            3 * ε * (ε ^ 3) ^ 2 * T.B w u u + (ε ^ 3) ^ 3 * T.cubic u =
+          ε ^ 5 * (3 * a + ε * (3 * T.B d₀ u u + 3 * ε * T.B w u u + ε ^ 3 * T.cubic u)) := by
+        ring
+      have hn_fac :
+          3 * (-(ε ^ 3)) ^ 2 * T.B d₀ u u + ε ^ 3 * 0 + 3 * ε ^ 2 * (-(ε ^ 3)) * a +
+            3 * ε * (-(ε ^ 3)) ^ 2 * T.B w u u + (-(ε ^ 3)) ^ 3 * T.cubic u =
+          ε ^ 5 * (-3 * a + ε * (3 * T.B d₀ u u + 3 * ε * T.B w u u - ε ^ 3 * T.cubic u)) := by
+        ring
+      rw [hp_fac] at hpos
+      rw [hn_fac] at hneg
+      have hp' : 0 ≤ 3 * a + ε * (3 * T.B d₀ u u + 3 * ε * T.B w u u + ε ^ 3 * T.cubic u) :=
+        nonneg_of_mul_nonneg_right hpos hε5
+      have hn' : 0 ≤ -3 * a + ε * (3 * T.B d₀ u u + 3 * ε * T.B w u u - ε ^ 3 * T.cubic u) :=
+        nonneg_of_mul_nonneg_right hneg hε5
+      have hrem1 : 3 * T.B d₀ u u + 3 * ε * T.B w u u + ε ^ 3 * T.cubic u ≤ M := by
+        have h1 : T.B d₀ u u ≤ |T.B d₀ u u| := le_abs_self _
+        have h2 : ε * T.B w u u ≤ |T.B w u u| :=
+          le_trans (mul_le_mul_of_nonneg_left (le_abs_self _) hε0.le)
+            (by nlinarith [abs_nonneg (T.B w u u)])
+        have h3 : ε ^ 3 * T.cubic u ≤ |T.cubic u| :=
+          le_trans (mul_le_mul_of_nonneg_left (le_abs_self _) (pow_nonneg hε0.le 3))
+            (by nlinarith [abs_nonneg (T.cubic u)])
+        dsimp only [M]; linarith
+      have hrem2 : 3 * T.B d₀ u u + 3 * ε * T.B w u u - ε ^ 3 * T.cubic u ≤ M := by
+        have h1 : T.B d₀ u u ≤ |T.B d₀ u u| := le_abs_self _
+        have h2 : ε * T.B w u u ≤ |T.B w u u| :=
+          le_trans (mul_le_mul_of_nonneg_left (le_abs_self _) hε0.le)
+            (by nlinarith [abs_nonneg (T.B w u u)])
+        have h3 : -(ε ^ 3 * T.cubic u) ≤ |T.cubic u| := by
+          have : -T.cubic u ≤ |T.cubic u| := neg_le_abs _
+          have := mul_le_mul_of_nonneg_left this (pow_nonneg hε0.le 3)
+          nlinarith [abs_nonneg (T.cubic u)]
+        dsimp only [M]; linarith
+      have hlo : -(ε * M) ≤ 3 * a := by nlinarith
+      have hhi : 3 * a ≤ ε * M := by nlinarith
+      have habs : |3 * a| ≤ ε * M := abs_le.mpr ⟨hlo, hhi⟩
+      rwa [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)] at habs
+    by_contra ha
+    have ha_pos : 0 < |a| := abs_pos.mpr ha
+    let ε := min (min (ρ / 4) (1 / 4)) (|a| / (M + 1))
+    have hε0 : 0 < ε :=
+      lt_min (lt_min (by linarith) (by norm_num)) (div_pos ha_pos (by linarith))
+    have hεlt : ε < min (ρ / 2) (1 / 2) := by
+      have h1 : ε ≤ min (ρ / 4) (1 / 4) := min_le_left _ _
+      exact lt_min (by linarith [min_le_left (ρ / 4) (1 / 4)])
+        (by linarith [min_le_right (ρ / 4) (1 / 4)])
+    have hbd := hsmall ε hε0 hεlt
+    have hε_le : ε ≤ |a| / (M + 1) := min_le_right _ _
+    have hmul : ε * M ≤ |a| / (M + 1) * M := mul_le_mul_of_nonneg_right hε_le hM0
+    have hlt_a : |a| / (M + 1) * M < |a| := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith : 0 < M + 1)]
+      nlinarith
+    linarith
+  exact ⟨hCw, hBwwu⟩
+
+/-- **Proposition 3.1 (Full Polar Trilinear Annihilation `B(W, W, V) = 0`).**
+For any symmetric trilinear form `B` whose cubic `C(x) = B(x, x, x)` vanishes at `d₀` and is
+locally nonnegative around `d₀`, the Hessian kernel `W = ker H_{d₀}` satisfies `B(w₁, w₂, u) = 0`
+for all `w₁, w₂ ∈ W` and all `u ∈ V` (in particular for `V = Fin k → ℝ`). -/
+theorem polar_trilinear_annihilation {d₀ : V} (hd₀ : T.cubic d₀ = 0)
+    (hloc2 : ∀ w u : V, ∃ ρ : ℝ, 0 < ρ ∧
+      ∀ ε δ : ℝ, |ε| < ρ → |δ| < ρ → 0 ≤ T.cubic (d₀ + ε • w + δ • u))
+    {w₁ w₂ : V} (hw₁ : T.hessian d₀ w₁ = 0) (hw₂ : T.hessian d₀ w₂ = 0) (u : V) :
+    T.B w₁ w₂ u = 0 := by
+  have hloc1 : ∀ v : V, ∃ ρ : ℝ, 0 < ρ ∧ ∀ t : ℝ, |t| < ρ → 0 ≤ T.cubic (d₀ + t • v) := by
+    intro v
+    obtain ⟨ρ, hρ, h⟩ := hloc2 v 0
+    refine ⟨ρ, hρ, fun t ht => ?_⟩
+    simpa using h t 0 ht (by simpa using hρ)
+  obtain ⟨_, _, hker⟩ := T.local_nonneg_cubic_grad_hessian hd₀ hloc1
+  have hw₁₂ : T.hessian d₀ (w₁ + w₂) = 0 := by
+    unfold hessian at hw₁ hw₂ ⊢
+    rw [T.add_mid, T.add_right, T.add_right, T.symm₂₃ d₀ w₂ w₁, hker w₁ w₂ (by unfold hessian; exact hw₁)]
+    linarith
+  have h1 := (T.polar_trilinear_annihilation_diag hd₀ hloc2 hw₁ u).2
+  have h2 := (T.polar_trilinear_annihilation_diag hd₀ hloc2 hw₂ u).2
+  have h12 := (T.polar_trilinear_annihilation_diag hd₀ hloc2 hw₁₂ u).2
+  rw [T.add_left, T.add_mid, T.add_mid, T.symm₁₂ w₂ w₁ u, h1, h2] at h12
+  linarith
+
+end SymmetricTrilinearForm
+
 /-- **Rank-≤ 9 Structural Block Dichotomy.**
 Any contributing piece with `d` linear interval coordinates and `m` independent rank-3 cubic
 norm-form unit blocks inside a polyhedron of recession rank `r ≤ 9` satisfies `d + 3m ≤ 9`,
@@ -1016,6 +1357,37 @@ theorem pure_cubic_unit_pow_repr {m : ℕ} {α : ℝ} (hα : α ^ 3 = (m : ℝ))
         ((B : ℝ) * (c : ℝ) + (C : ℝ) * (b : ℝ) + (C : ℝ) * (c : ℝ) * α) * hα
     · push_cast
       rw [normForm_mul, hN, hnorm, mul_one]
+
+/-- Nonvanishing of `B₁^3 - 2 C₁^3` for every nonzero integer pair `(B₁, C₁)` (Proposition 3.5). -/
+theorem int_cube_sub_two_cube_ne_zero (B₁ C₁ : ℤ) (hBC : B₁ ≠ 0 ∨ C₁ ≠ 0) :
+    B₁ ^ 3 - 2 * C₁ ^ 3 ≠ 0 := by
+  intro h0
+  have hq : (B₁ : ℚ) ^ 3 = ((2 : ℕ) : ℚ) * (C₁ : ℚ) ^ 3 := by
+    have : ((B₁ ^ 3 - 2 * C₁ ^ 3 : ℤ) : ℚ) = 0 := by exact_mod_cast h0
+    push_cast at this ⊢
+    linarith
+  have hbc := rat_cube_ne_prime_mul_cube (p := 2) Nat.prime_two (B₁ : ℚ) (C₁ : ℚ) hq
+  rcases hBC with hB | hC
+  · exact hB (by exact_mod_cast hbc.1)
+  · exact hC (by exact_mod_cast hbc.2)
+
+/-- Exact rational elimination identity `α₂ = (B₁^2 u - C₁ v) / (B₁^3 - 2 C₁^3)` for
+`u = B₁ α₂ + C₁ α₂^2` and `v = u^2 - 4 B₁ C₁` (`α₂^3 = 2`, `(B₁, C₁) ≠ (0, 0)`) (Proposition 3.5). -/
+theorem cbrt2_rational_elimination_identity {α₂ : ℝ} (hα₂ : α₂ ^ 3 = 2)
+    (B₁ C₁ : ℤ) (hBC : B₁ ≠ 0 ∨ C₁ ≠ 0) :
+    let u : ℝ := (B₁ : ℝ) * α₂ + (C₁ : ℝ) * α₂ ^ 2
+    let v : ℝ := u ^ 2 - 4 * (B₁ : ℝ) * (C₁ : ℝ)
+    ((B₁ : ℝ) ^ 3 - 2 * (C₁ : ℝ) ^ 3) ≠ 0 ∧
+    α₂ = ((B₁ : ℝ) ^ 2 * u - (C₁ : ℝ) * v) / ((B₁ : ℝ) ^ 3 - 2 * (C₁ : ℝ) ^ 3) := by
+  dsimp only
+  have hΔ_int : B₁ ^ 3 - 2 * C₁ ^ 3 ≠ 0 := int_cube_sub_two_cube_ne_zero B₁ C₁ hBC
+  have hΔ : (B₁ : ℝ) ^ 3 - 2 * (C₁ : ℝ) ^ 3 ≠ 0 := by
+    intro h0
+    have : ((B₁ ^ 3 - 2 * C₁ ^ 3 : ℤ) : ℝ) = 0 := by push_cast; exact h0
+    exact hΔ_int (by exact_mod_cast this)
+  refine ⟨hΔ, ?_⟩
+  rw [eq_div_iff hΔ]
+  linear_combination ((C₁ : ℝ) ^ 3 * α₂ + 2 * (B₁ : ℝ) * (C₁ : ℝ) ^ 2) * hα₂
 
 /-- **Unconditional Irrationality of `log U / log V`.**
 The logarithm ratio `α = log(1 + ∛2 + ∛4) / log(4 + 3 ∛3 + 2 ∛9)` of the two rank-10 cubic
@@ -1768,6 +2140,615 @@ theorem rank_ten_unconditional_loglog_peaks :
             ≤ ((s_gap + 1 : ℕ) : ℝ) * (H / 6) :=
               mul_le_mul_of_nonneg_right hs_ge (by positivity)
         _ ≤ ((s_gap + 1 : ℕ) : ℝ) * (H / 3) :=
+              mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    exact le_trans hstep1 hstep2
+
+/-- **Coordinate Approximation for Norm-One Pure-Cubic Units (No Complex Numbers Needed).**
+For any real `m > 0`, `α > 0` with `α^3 = m`, and real triple `(x, y, z)` satisfying
+`N_m(x, y, z) = 1` and `L = x + α y + α^2 z > 0`, the exact factorization of `N_m` gives
+`|3 x - L| ≤ 2 / √L`, `|3 α y - L| ≤ 4 / √L`, and `|3 α^2 z - L| ≤ 4 / √L`. -/
+theorem pure_cubic_unit_coord_approx {m α x y z : ℝ}
+    (hα : α ^ 3 = m) (hnorm : normForm m x y z = 1)
+    (hL_pos : 0 < x + α * y + α ^ 2 * z) :
+    let L := x + α * y + α ^ 2 * z
+    |3 * x - L| ≤ 2 / Real.sqrt L ∧
+    |3 * (α * y) - L| ≤ 4 / Real.sqrt L ∧
+    |3 * (α ^ 2 * z) - L| ≤ 4 / Real.sqrt L := by
+  dsimp only
+  set L := x + α * y + α ^ 2 * z
+  set Q := x - (1 / 2 : ℝ) * α * y - (1 / 2 : ℝ) * α ^ 2 * z
+  set R := α * y - α ^ 2 * z
+  have hfac : L * (Q ^ 2 + (3 / 4 : ℝ) * R ^ 2) = 1 := by
+    have h := normForm_factorization (x := x) (y := y) (z := z) hα
+    rw [hnorm] at h
+    dsimp only [L, Q, R]
+    linarith
+  have hsqrtL_pos : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL_pos
+  have hQ_sq : Q ^ 2 ≤ (1 / Real.sqrt L) ^ 2 := by
+    rw [div_pow, one_pow, Real.sq_sqrt hL_pos.le, le_div_iff₀ hL_pos]
+    nlinarith [sq_nonneg R]
+  have hR_sq : R ^ 2 ≤ (2 / Real.sqrt L) ^ 2 := by
+    rw [div_pow, Real.sq_sqrt hL_pos.le, le_div_iff₀ hL_pos]
+    nlinarith [sq_nonneg Q]
+  have hQ_abs : |Q| ≤ 1 / Real.sqrt L := by
+    have := Real.sqrt_le_sqrt hQ_sq
+    rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq (by positivity)] at this
+  have hR_abs : |R| ≤ 2 / Real.sqrt L := by
+    have := Real.sqrt_le_sqrt hR_sq
+    rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq (by positivity)] at this
+  refine ⟨?_, ?_, ?_⟩
+  · have h1 : 3 * x - L = 2 * Q := by dsimp only [L, Q]; ring
+    rw [h1, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    have hmul : 2 * (1 / Real.sqrt L) = 2 / Real.sqrt L := by ring
+    linarith
+  · have h2 : 3 * (α * y) - L = -Q + (3 / 2 : ℝ) * R := by dsimp only [L, Q, R]; ring
+    rw [h2]
+    calc
+      |-Q + (3 / 2 : ℝ) * R| ≤ |-Q| + |(3 / 2 : ℝ) * R| := abs_add_le _ _
+      _ = |Q| + (3 / 2 : ℝ) * |R| := by
+            rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+      _ ≤ 1 / Real.sqrt L + (3 / 2 : ℝ) * (2 / Real.sqrt L) := by linarith
+      _ = 4 / Real.sqrt L := by ring
+  · have h3 : 3 * (α ^ 2 * z) - L = -Q - (3 / 2 : ℝ) * R := by dsimp only [L, Q, R]; ring
+    rw [h3]
+    calc
+      |-Q - (3 / 2 : ℝ) * R| ≤ |-Q| + |(3 / 2 : ℝ) * R| := abs_sub _ _
+      _ = |Q| + (3 / 2 : ℝ) * |R| := by
+            rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
+      _ ≤ 1 / Real.sqrt L + (3 / 2 : ℝ) * (2 / Real.sqrt L) := by linarith
+      _ = 4 / Real.sqrt L := by ring
+
+set_option maxHeartbeats 800000 in
+/-- **Theorem 1.2(b) (Non-Proxy Integer-Lattice `log log H` Peaks on Actual Rank-10 Cubic Units).**
+Replaces the exponential proxy with the exact integer coordinate triples `(X_n, u_{1,n}, v_{1,n})`
+of `U^n = (1 + ∛2 + ∛4)^n`, `(Y_m, u_{2,m}, v_{2,m})` of `V^m = (4 + 3∛3 + 2∛9)^m`, and
+`(Z_k, u_{3,k}, v_{3,k})` of `U^k`: there exists `c' > 0` such that for every `M : ℝ`, there exist
+a box scale `H ≥ M`, concrete integer unit triples `(X, u₁, v₁)` and `(Y, u₂, v₂)`, and a family
+of pairwise-distinct integer unit triples `(Z k, u₃ k, v₃ k)` over `k ∈ [k_lo, k_hi]` such that
+for EVERY `k ∈ [k_lo, k_hi]` and EVERY `0 ≤ j ≤ X`:
+1. Exact cubic objective minimum `N_2(X, u₁, v₁) + N_3(Y, u₂, v₂) + N_2(Z k, u₃ k, v₃ k) = 3`;
+2. Strict positivity & nonnegative orthant: `1 ≤ X, Y, Z k` and `0 ≤ u₁, v₁, u₂, v₂, u₃ k, v₃ k, j`;
+3. All rank-10 polyhedral walls \eqref{eq:rank10-walls}:
+   `|X - Y| ≤ Z k`, `Z k ≤ X`, `2 * Y ≥ X`, `j ≤ X`;
+4. Box bound `≤ H` on every one of the 10 integer coordinates;
+5. Distinctness of `(Z k, u₃ k, v₃ k)` across `k ∈ [k_lo, k_hi]`;
+6. Peak integer-solution count `c' * H * log(log H) ≤ (k_hi - k_lo + 1) * (X + 1)`. -/
+theorem rank_ten_integer_unit_loglog_peaks :
+    ∃ c' : ℝ, 0 < c' ∧ ∀ M : ℝ, ∃ H : ℝ, M ≤ H ∧
+      ∃ (X u₁ v₁ Y u₂ v₂ : ℤ) (k_lo k_hi : ℕ) (Z u₃ v₃ : ℕ → ℤ),
+        k_lo ≤ k_hi ∧
+        1 ≤ X ∧ 0 ≤ u₁ ∧ 0 ≤ v₁ ∧
+        1 ≤ Y ∧ 0 ≤ u₂ ∧ 0 ≤ v₂ ∧
+        (X : ℝ) ≤ H ∧ (u₁ : ℝ) ≤ H ∧ (v₁ : ℝ) ≤ H ∧
+        (Y : ℝ) ≤ H ∧ (u₂ : ℝ) ≤ H ∧ (v₂ : ℝ) ≤ H ∧
+        2 * Y ≥ X ∧
+        (∀ k, k_lo ≤ k → k ≤ k_hi →
+          normForm 2 (X : ℝ) (u₁ : ℝ) (v₁ : ℝ) +
+          normForm 3 (Y : ℝ) (u₂ : ℝ) (v₂ : ℝ) +
+          normForm 2 (Z k : ℝ) (u₃ k : ℝ) (v₃ k : ℝ) = 3 ∧
+          1 ≤ Z k ∧ 0 ≤ u₃ k ∧ 0 ≤ v₃ k ∧
+          (Z k : ℝ) ≤ H ∧ (u₃ k : ℝ) ≤ H ∧ (v₃ k : ℝ) ≤ H ∧
+          |X - Y| ≤ Z k ∧ Z k ≤ X) ∧
+        (∀ k₁ k₂, k₁ ≠ k₂ → (Z k₁, u₃ k₁, v₃ k₁) ≠ (Z k₂, u₃ k₂, v₃ k₂)) ∧
+        c' * H * Real.log (Real.log H) ≤
+          (((k_hi - k_lo + 1 : ℕ) : ℝ)) * ((X : ℝ) + 1) := by
+  set α₂ : ℝ := (2 : ℝ) ^ ((1 : ℝ) / 3)
+  set α₃ : ℝ := (3 : ℝ) ^ ((1 : ℝ) / 3)
+  have hα₂_cube : α₂ ^ 3 = (2 : ℝ) := by
+    dsimp only [α₂]; rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; norm_num
+  have hα₃_cube : α₃ ^ 3 = (3 : ℝ) := by
+    dsimp only [α₃]; rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; norm_num
+  have hα₂_gt1 : 1 < α₂ := by
+    dsimp only [α₂]; exact Real.one_lt_rpow (by norm_num) (by norm_num)
+  have hα₃_gt1 : 1 < α₃ := by
+    dsimp only [α₃]; exact Real.one_lt_rpow (by norm_num) (by norm_num)
+  have hU_gt3 : 3 < unitU := by
+    unfold unitU
+    have hsq : 1 < α₂ ^ 2 := by nlinarith
+    dsimp only [α₂] at hα₂_gt1 hsq
+    linarith
+  have hU_pos : 0 < unitU := by linarith
+  have hV_gt1 : 1 < unitV := unitV_norm_and_gt_one.2
+  have hV_pos : 0 < unitV := by linarith
+  set a := Real.log unitU
+  set b := Real.log unitV
+  have ha : 0 < a := Real.log_pos (by linarith)
+  have hb : 0 < b := Real.log_pos hV_gt1
+  have hα_irr : Irrational (a / b) := log_unit_ratio_irrational
+  -- Represent every natural power of U and V as concrete integer triples of norm 1.
+  have hU_repr : unitU = ((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ) * α₂ + ((1 : ℤ) : ℝ) * α₂ ^ 2 := by
+    unfold unitU; dsimp only [α₂]; push_cast; ring
+  have hV_repr : unitV = ((4 : ℤ) : ℝ) + ((3 : ℤ) : ℝ) * α₃ + ((2 : ℤ) : ℝ) * α₃ ^ 2 := by
+    unfold unitV; dsimp only [α₃]; push_cast; ring
+  have hU_pow_ex : ∀ k : ℕ, ∃ A B C : ℤ,
+      unitU ^ k = (A : ℝ) + (B : ℝ) * α₂ + (C : ℝ) * α₂ ^ 2 ∧
+      normForm 2 (A : ℝ) (B : ℝ) (C : ℝ) = 1 := by
+    intro k
+    obtain ⟨A, B, C, hp, hn⟩ :=
+      pure_cubic_unit_pow_repr (m := 2) hα₂_cube 1 1 1 (by push_cast; exact unitU_norm_and_gt_one.1) k
+    rw [← hU_repr] at hp
+    exact ⟨A, B, C, hp, by simpa using hn⟩
+  choose Z u₃ v₃ hZ_spec using hU_pow_ex
+  -- Helper: from `L = A + B α + C α^2 ≥ 20` and `α ≥ 1`, deduce integer positivity and bounds.
+  have hint_pos_bounds :
+      ∀ {m α : ℝ} {A B C : ℤ} {L : ℝ},
+        α ^ 3 = m → 1 ≤ α → 20 ≤ L →
+        L = (A : ℝ) + (B : ℝ) * α + (C : ℝ) * α ^ 2 →
+        normForm m (A : ℝ) (B : ℝ) (C : ℝ) = 1 →
+        |3 * (A : ℝ) - L| ≤ 2 / Real.sqrt L ∧
+        1 ≤ A ∧ 0 ≤ B ∧ 0 ≤ C ∧
+        (A : ℝ) ≤ L ∧ (B : ℝ) ≤ L ∧ (C : ℝ) ≤ L := by
+    intro m α A B C L hα_c hα1 hL20 hLeq hnorm
+    have hL_pos : 0 < L := by linarith
+    have hsqrt_ge4 : 4 ≤ Real.sqrt L := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have hsqrt_pos : 0 < Real.sqrt L := by linarith
+    have hinv_le : 4 / Real.sqrt L ≤ 1 := by
+      rw [div_le_iff₀ hsqrt_pos]; linarith
+    have h2_le : 2 / Real.sqrt L ≤ 1 / 2 := by
+      rw [div_le_iff₀ hsqrt_pos]; linarith
+    have hLeq' : (A : ℝ) + α * (B : ℝ) + α ^ 2 * (C : ℝ) = L := by linarith
+    have happrox := pure_cubic_unit_coord_approx hα_c hnorm (by linarith)
+    rw [hLeq'] at happrox
+    rcases happrox with ⟨hA, hB, hC⟩
+    have hA_lo : (1 : ℝ) ≤ (A : ℝ) := by
+      have := (abs_le.mp hA).1
+      linarith
+    have hA_hi : (A : ℝ) ≤ L := by
+      have := (abs_le.mp hA).2
+      linarith
+    have hB_lo : (0 : ℝ) ≤ (B : ℝ) := by
+      have h1 : 0 ≤ 3 * (α * (B : ℝ)) := by linarith [(abs_le.mp hB).1]
+      have h2 : 0 ≤ α * (B : ℝ) := by linarith
+      exact nonneg_of_mul_nonneg_right h2 (by linarith)
+    have hB_hi : (B : ℝ) ≤ L := by
+      have h1 : 3 * (α * (B : ℝ)) ≤ L + 1 := by linarith [(abs_le.mp hB).2]
+      have h2 : (B : ℝ) ≤ α * (B : ℝ) := by nlinarith
+      linarith
+    have hC_lo : (0 : ℝ) ≤ (C : ℝ) := by
+      have h1 : 0 ≤ 3 * (α ^ 2 * (C : ℝ)) := by linarith [(abs_le.mp hC).1]
+      have h2 : 0 ≤ α ^ 2 * (C : ℝ) := by linarith
+      exact nonneg_of_mul_nonneg_right h2 (by positivity)
+    have hC_hi : (C : ℝ) ≤ L := by
+      have h1 : 3 * (α ^ 2 * (C : ℝ)) ≤ L + 1 := by linarith [(abs_le.mp hC).2]
+      have hα2 : 1 ≤ α ^ 2 := by nlinarith
+      have h2 : (C : ℝ) ≤ α ^ 2 * (C : ℝ) := by nlinarith
+      linarith
+    exact ⟨hA, by exact_mod_cast hA_lo, by exact_mod_cast hB_lo, by exact_mod_cast hC_lo,
+      hA_hi, hB_hi, hC_hi⟩
+  refine ⟨1 / (48 * a), by positivity, ?_⟩
+  intro M
+  let C_shift : ℝ := |Real.log (6 * b * unitU)| + |Real.log (2 * a)| + Real.log 2 + a + 6
+  obtain ⟨n, m, hn10, hna_ge_max, h6b_le, h12_le, hlogn_large, hn_inv, hdir⟩ :
+      ∃ (n : ℕ) (m : ℤ),
+        10 ≤ n ∧
+        max 100 M ≤ (n : ℝ) * a ∧
+        6 * b ≤ (n : ℝ) ∧
+        12 / (a ^ 2 * b) ≤ (n : ℝ) ∧
+        4 * C_shift ≤ Real.log (n : ℝ) ∧
+        2 / a ^ 2 + 4 ≤ (n : ℝ) ∧
+        |(n : ℝ) * (a / b) - (m : ℝ)| < 1 / (n : ℝ) := by
+    let N₀ : ℕ := max 10 (max (Nat.ceil (max 100 M / a) + 1)
+      (max (Nat.ceil (6 * b) + 1)
+        (max (Nat.ceil (12 / (a ^ 2 * b)) + 1)
+          (max (Nat.ceil (Real.exp (4 * C_shift)) + 1) (Nat.ceil (2 / a ^ 2) + 5)))))
+    obtain ⟨n, m, hn_ge, hdir⟩ := dirichlet_infinitely_many hα_irr N₀
+    have hn_ge_N0 : N₀ ≤ n := le_trans (le_max_right 1 N₀) hn_ge
+    refine ⟨n, m, le_trans (le_max_left _ _) hn_ge_N0, ?_, ?_, ?_, ?_, ?_, hdir⟩
+    · have h1 : Nat.ceil (max 100 M / a) + 1 ≤ n :=
+        le_trans (le_max_left _ _) (le_trans (le_max_right _ _) hn_ge_N0)
+      have h2 : max 100 M / a ≤ (n : ℝ) := by
+        have := Nat.le_ceil (max 100 M / a)
+        have hle : ((Nat.ceil (max 100 M / a) : ℕ) : ℝ) ≤ (n : ℝ) := by
+          exact_mod_cast (by omega : Nat.ceil (max 100 M / a) ≤ n)
+        linarith
+      exact (div_le_iff₀ ha).mp h2
+    · have h1 : Nat.ceil (6 * b) + 1 ≤ n :=
+        le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) hn_ge_N0))
+      have := Nat.le_ceil (6 * b)
+      have hle : ((Nat.ceil (6 * b) : ℕ) : ℝ) ≤ (n : ℝ) := by
+        exact_mod_cast (by omega : Nat.ceil (6 * b) ≤ n)
+      linarith
+    · have h1 : Nat.ceil (12 / (a ^ 2 * b)) + 1 ≤ n :=
+        le_trans (le_max_left _ _) (le_trans (le_max_right _ _)
+          (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) hn_ge_N0)))
+      have := Nat.le_ceil (12 / (a ^ 2 * b))
+      have hle : ((Nat.ceil (12 / (a ^ 2 * b)) : ℕ) : ℝ) ≤ (n : ℝ) := by
+        exact_mod_cast (by omega : Nat.ceil (12 / (a ^ 2 * b)) ≤ n)
+      linarith
+    · have h1 : Nat.ceil (Real.exp (4 * C_shift)) + 1 ≤ n :=
+        le_trans (le_max_left _ _) (le_trans (le_max_right _ _)
+          (le_trans (le_max_right _ _) (le_trans (le_max_right _ _)
+            (le_trans (le_max_right _ _) hn_ge_N0))))
+      have h2 : Real.exp (4 * C_shift) ≤ (n : ℝ) := by
+        have := Nat.le_ceil (Real.exp (4 * C_shift))
+        have hle : ((Nat.ceil (Real.exp (4 * C_shift)) : ℕ) : ℝ) ≤ (n : ℝ) := by
+          exact_mod_cast (by omega : Nat.ceil (Real.exp (4 * C_shift)) ≤ n)
+        linarith
+      have := Real.log_le_log (Real.exp_pos _) h2
+      rwa [Real.log_exp] at this
+    · have h1 : Nat.ceil (2 / a ^ 2) + 5 ≤ n :=
+        le_trans (le_max_right _ _) (le_trans (le_max_right _ _)
+          (le_trans (le_max_right _ _) (le_trans (le_max_right _ _)
+            (le_trans (le_max_right _ _) hn_ge_N0))))
+      have := Nat.le_ceil (2 / a ^ 2)
+      have hle : ((Nat.ceil (2 / a ^ 2) + 4 : ℕ) : ℝ) ≤ (n : ℝ) := by
+        exact_mod_cast (by omega : Nat.ceil (2 / a ^ 2) + 4 ≤ n)
+      push_cast at hle; linarith
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hexp_Un : Real.exp ((n : ℝ) * a) = unitU ^ n := by
+    rw [mul_comm, ← Real.rpow_def_of_pos hU_pos, Real.rpow_natCast]
+  let H : ℝ := 2 * unitU ^ n
+  have hUn_ge_max : max 100 M ≤ unitU ^ n := by
+    have h4 : (n : ℝ) * a ≤ Real.exp ((n : ℝ) * a) := by
+      linarith [Real.add_one_le_exp ((n : ℝ) * a)]
+    linarith [hexp_Un]
+  have hUn_ge100 : 100 ≤ unitU ^ n := le_trans (le_max_left 100 M) hUn_ge_max
+  have hM_le_H : M ≤ H := by
+    have := le_trans (le_max_right 100 M) hUn_ge_max
+    dsimp only [H]; linarith
+  have hgap : |(n : ℝ) * a - (m : ℝ) * b| < b / (n : ℝ) := by
+    have h1 : (n : ℝ) * (a / b) - (m : ℝ) = ((n : ℝ) * a - (m : ℝ) * b) / b := by
+      field_simp [ne_of_gt hb]
+    rw [h1, abs_div, abs_of_pos hb, div_lt_iff₀ hb] at hdir
+    rw [one_div_mul_eq_div] at hdir
+    exact hdir
+  have hbn_le : b / (n : ℝ) ≤ 1 / 6 := by
+    rw [div_le_iff₀ hn_pos]; linarith
+  -- Deduce `0 < m` so `m = (mNat : ℤ)` and `exp (m * b) = unitV ^ mNat`.
+  have hna_gt1 : 1 < (n : ℝ) * a := by
+    have := le_trans (le_max_left 100 M) hna_ge_max
+    linarith
+  have hmb_pos : 0 < (m : ℝ) * b := by
+    have := (abs_le.mp (le_trans hgap.le hbn_le)).2
+    linarith
+  have hm_pos_int : 0 < m := by
+    have : (0 : ℝ) < (m : ℝ) := pos_of_mul_pos_left hmb_pos hb.le
+    exact_mod_cast this
+  let mNat : ℕ := m.toNat
+  have hmNat_cast : (mNat : ℝ) = (m : ℝ) := by
+    have : (mNat : ℤ) = m := Int.toNat_of_nonneg hm_pos_int.le
+    exact_mod_cast this
+  have hexp_Vm : Real.exp ((m : ℝ) * b) = unitV ^ mNat := by
+    rw [← hmNat_cast, mul_comm, ← Real.rpow_def_of_pos hV_pos, Real.rpow_natCast]
+  -- Extract concrete integer triple `(Y, u₂, v₂)` for `V^mNat`.
+  obtain ⟨Y, u₂, v₂, hVm_pow, hVm_norm⟩ :=
+    pure_cubic_unit_pow_repr (m := 3) hα₃_cube 4 3 2 (by push_cast; exact unitV_norm_and_gt_one.1) mNat
+  rw [← hV_repr] at hVm_pow
+  -- Tight two-sided comparison `(5/6) U^n ≤ V^mNat ≤ (6/5) U^n` and `|U^n - V^mNat| ≤ (2b/n) U^n`.
+  set δ := (m : ℝ) * b - (n : ℝ) * a
+  have hδ_le : |δ| ≤ b / (n : ℝ) := by rw [abs_sub_comm]; exact hgap.le
+  have hδ_sixth : |δ| ≤ 1 / 6 := le_trans hδ_le hbn_le
+  have hexp_δ_lo : 5 / 6 ≤ Real.exp δ := by
+    have h1 : 1 + δ ≤ Real.exp δ := by linarith [Real.add_one_le_exp δ]
+    have h2 : -(1 / 6 : ℝ) ≤ δ := (abs_le.mp hδ_sixth).1
+    linarith
+  have hexp_δ_inv : Real.exp δ ≤ 1 / (1 - δ) := by
+    have h1 : 1 - δ ≤ Real.exp (-δ) := by linarith [Real.add_one_le_exp (-δ)]
+    have hpos1 : 0 < 1 - δ := by linarith [(abs_le.mp hδ_sixth).2]
+    rw [le_div_iff₀ hpos1]
+    calc
+      Real.exp δ * (1 - δ) ≤ Real.exp δ * Real.exp (-δ) :=
+        mul_le_mul_of_nonneg_left h1 (Real.exp_pos δ).le
+      _ = 1 := by rw [← Real.exp_add]; simp
+  have hexp_δ_hi : Real.exp δ ≤ 6 / 5 := by
+    have hpos1 : 0 < 1 - δ := by linarith [(abs_le.mp hδ_sixth).2]
+    have h2 : 1 / (1 - δ) ≤ 6 / 5 := by
+      rw [div_le_iff₀ hpos1]
+      linarith [(abs_le.mp hδ_sixth).2]
+    exact le_trans hexp_δ_inv h2
+  have hVm_eq_mul : unitV ^ mNat = unitU ^ n * Real.exp δ := by
+    rw [← hexp_Vm, ← hexp_Un, ← Real.exp_add]
+    congr 1; dsimp only [δ]; ring
+  have hVm_lo : (5 / 6 : ℝ) * unitU ^ n ≤ unitV ^ mNat := by
+    rw [hVm_eq_mul, mul_comm (unitU ^ n)]
+    exact mul_le_mul_of_nonneg_right hexp_δ_lo (pow_nonneg hU_pos.le n)
+  have hVm_hi : unitV ^ mNat ≤ (6 / 5 : ℝ) * unitU ^ n := by
+    rw [hVm_eq_mul, mul_comm (unitU ^ n)]
+    exact mul_le_mul_of_nonneg_right hexp_δ_hi (pow_nonneg hU_pos.le n)
+  have hVm_ge20 : 20 ≤ unitV ^ mNat := by linarith
+  have hdiff_UV : |unitU ^ n - unitV ^ mNat| ≤ (2 * b / (n : ℝ)) * unitU ^ n := by
+    have hexp_lip : |Real.exp δ - 1| ≤ 2 * |δ| := by
+      have hlo : 1 + δ ≤ Real.exp δ := by linarith [Real.add_one_le_exp δ]
+      have hhi : Real.exp δ ≤ 1 + 2 * |δ| := by
+        have hpos1 : 0 < 1 - δ := by linarith [(abs_le.mp hδ_sixth).2]
+        have hfrac : 1 / (1 - δ) ≤ 1 + 2 * |δ| := by
+          rw [div_le_iff₀ hpos1]
+          have h1' : δ ≤ |δ| := le_abs_self δ
+          have h2' : -|δ| ≤ δ := neg_abs_le δ
+          have hsq : 0 ≤ |δ| * (1 - 2 * |δ|) := mul_nonneg (abs_nonneg δ) (by linarith)
+          linarith [show (1 + 2 * |δ|) * (1 - δ) - 1 = (2 * |δ| - δ) - 2 * |δ| * δ by ring,
+                    show 2 * |δ| * δ ≤ 2 * |δ| * |δ| from mul_le_mul_of_nonneg_left h1' (by positivity)]
+        exact le_trans hexp_δ_inv hfrac
+      exact abs_le.mpr ⟨by linarith [neg_abs_le δ], by linarith⟩
+    have hfact : unitU ^ n - unitV ^ mNat = -(unitU ^ n * (Real.exp δ - 1)) := by
+      rw [hVm_eq_mul]; ring
+    rw [hfact, abs_neg, abs_mul, abs_of_pos (pow_pos hU_pos n)]
+    calc
+      unitU ^ n * |Real.exp δ - 1| ≤ unitU ^ n * (2 * |δ|) :=
+        mul_le_mul_of_nonneg_left hexp_lip (pow_nonneg hU_pos.le n)
+      _ ≤ unitU ^ n * (2 * (b / (n : ℝ))) :=
+        mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg hU_pos.le n)
+      _ = (2 * b / (n : ℝ)) * unitU ^ n := by ring
+  -- Apply coordinate bounds to `(Z n, u₃ n, v₃ n)` and `(Y, u₂, v₂)`.
+  obtain ⟨hXn_app, hXn1, hu1_0, hv1_0, hXn_le, hu1_le, hv1_le⟩ :=
+    hint_pos_bounds hα₂_cube hα₂_gt1.le (by linarith) (hZ_spec n).1 (hZ_spec n).2
+  obtain ⟨hYm_app, hYm1, hu2_0, hv2_0, hYm_le, hu2_le, hv2_le⟩ :=
+    hint_pos_bounds hα₃_cube hα₃_gt1.le hVm_ge20 hVm_pow (by simpa using hVm_norm)
+  -- Bound `|Z n - Y| ≤ (b / n) * U^n` by absorbing `2 / √(U^n) + 2 / √(V^mNat)`.
+  have hXY_diff : |(Z n : ℝ) - (Y : ℝ)| ≤ (b / (n : ℝ)) * unitU ^ n := by
+    have hsqrt_Un_ge10 : 10 ≤ Real.sqrt (unitU ^ n) := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 10)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have hsqrt_Vm_ge : Real.sqrt (unitU ^ n) / 2 ≤ Real.sqrt (unitV ^ mNat) := by
+      have h1 : unitU ^ n / 4 ≤ unitV ^ mNat := by linarith only [hVm_lo, hUn_ge100]
+      have h2 := Real.sqrt_le_sqrt h1
+      rw [Real.sqrt_div (pow_nonneg hU_pos.le n)] at h2
+      have h4 : Real.sqrt 4 = 2 := by
+        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+      rwa [h4] at h2
+    have herr_Un : 6 / Real.sqrt (unitU ^ n) ≤ (b / (n : ℝ)) * unitU ^ n := by
+      have hquad_exp : ((n : ℝ) * a) ^ 2 / 2 ≤ unitU ^ n := by
+        rw [← hexp_Un]
+        have hna0 : 0 ≤ (n : ℝ) * a := mul_nonneg hn_pos.le ha.le
+        have := Real.sum_le_exp_of_nonneg hna0 3
+        simp [Finset.sum_range_succ, Nat.factorial] at this
+        linarith only [this, hna0]
+      have h6n_le : 6 * (n : ℝ) ≤ b * unitU ^ n := by
+        have h3 : 12 ≤ (n : ℝ) * (a ^ 2 * b) := (div_le_iff₀ (by positivity)).mp h12_le
+        have h4 : 6 * (n : ℝ) ≤ b * (((n : ℝ) * a) ^ 2 / 2) := by
+          have hmul := mul_le_mul_of_nonneg_left h3 hn_pos.le
+          have heq : (n : ℝ) * ((n : ℝ) * (a ^ 2 * b)) = 2 * (b * (((n : ℝ) * a) ^ 2 / 2)) := by ring
+          linarith only [hmul, heq]
+        have h5 : b * (((n : ℝ) * a) ^ 2 / 2) ≤ b * unitU ^ n :=
+          mul_le_mul_of_nonneg_left hquad_exp hb.le
+        exact le_trans h4 h5
+      have h6_le_div : 6 ≤ (b / (n : ℝ)) * unitU ^ n := by
+        rw [div_mul_eq_mul_div, le_div_iff₀ hn_pos]; linarith only [h6n_le]
+      have h6_div_le : 6 / Real.sqrt (unitU ^ n) ≤ 6 := by
+        rw [div_le_iff₀ (by linarith only [hsqrt_Un_ge10])]; linarith only [hsqrt_Un_ge10]
+      exact le_trans h6_div_le h6_le_div
+    have htri : |3 * (Z n : ℝ) - 3 * (Y : ℝ)| ≤
+        |3 * (Z n : ℝ) - unitU ^ n| + |unitU ^ n - unitV ^ mNat| + |3 * (Y : ℝ) - unitV ^ mNat| := by
+      have heq : 3 * (Z n : ℝ) - 3 * (Y : ℝ) =
+          (3 * (Z n : ℝ) - unitU ^ n) + (unitU ^ n - unitV ^ mNat) - (3 * (Y : ℝ) - unitV ^ mNat) := by
+        ring
+      rw [heq]
+      calc
+        |(3 * (Z n : ℝ) - unitU ^ n) + (unitU ^ n - unitV ^ mNat) - (3 * (Y : ℝ) - unitV ^ mNat)|
+            ≤ |(3 * (Z n : ℝ) - unitU ^ n) + (unitU ^ n - unitV ^ mNat)| + |3 * (Y : ℝ) - unitV ^ mNat| :=
+              abs_sub _ _
+        _ ≤ |3 * (Z n : ℝ) - unitU ^ n| + |unitU ^ n - unitV ^ mNat| + |3 * (Y : ℝ) - unitV ^ mNat| := by
+              linarith only [abs_add_le (3 * (Z n : ℝ) - unitU ^ n) (unitU ^ n - unitV ^ mNat)]
+    have h2_Vm : 2 / Real.sqrt (unitV ^ mNat) ≤ 4 / Real.sqrt (unitU ^ n) := by
+      have hpos1 : 0 < Real.sqrt (unitU ^ n) := by linarith only [hsqrt_Un_ge10]
+      have hpos2 : 0 < Real.sqrt (unitV ^ mNat) := by linarith only [hsqrt_Un_ge10, hsqrt_Vm_ge]
+      rw [div_le_div_iff₀ hpos2 hpos1]
+      linarith only [hsqrt_Vm_ge]
+    have h3XY : 3 * |(Z n : ℝ) - (Y : ℝ)| ≤ 3 * ((b / (n : ℝ)) * unitU ^ n) := by
+      have heq3 : 3 * |(Z n : ℝ) - (Y : ℝ)| = |3 * (Z n : ℝ) - 3 * (Y : ℝ)| := by
+        rw [← abs_of_pos (by norm_num : (0 : ℝ) < 3), ← abs_mul]; ring_nf
+      rw [heq3]
+      have hsum : 2 / Real.sqrt (unitU ^ n) + 4 / Real.sqrt (unitU ^ n) = 6 / Real.sqrt (unitU ^ n) := by
+        ring
+      have hsum2 : (2 * b / (n : ℝ)) * unitU ^ n + (b / (n : ℝ)) * unitU ^ n =
+          3 * ((b / (n : ℝ)) * unitU ^ n) := by
+        ring
+      linarith only [htri, hXn_app, hdiff_UV, hYm_app, h2_Vm, herr_Un, hsum, hsum2]
+    exact le_of_mul_le_mul_left h3XY (by norm_num)
+  -- Check `2 * Y ≥ Z n`.
+  have hwall_Y : 2 * Y ≥ Z n := by
+    have hsqrt_Un : 4 ≤ Real.sqrt (unitU ^ n) := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have hsqrt_Vm : 4 ≤ Real.sqrt (unitV ^ mNat) := by
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have h1 : 2 / Real.sqrt (unitU ^ n) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+    have h2 : 2 / Real.sqrt (unitV ^ mNat) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+    have hX_hi : 3 * (Z n : ℝ) ≤ unitU ^ n + 1 := by linarith [(abs_le.mp hXn_app).2]
+    have hY_lo : (5 / 6 : ℝ) * unitU ^ n - 1 ≤ 3 * (Y : ℝ) := by linarith [(abs_le.mp hYm_app).1]
+    have : (Z n : ℝ) ≤ 2 * (Y : ℝ) := by linarith
+    exact_mod_cast this
+  -- Choose `k_lo, k_hi = n - 1` giving `Ω(log n)` distinct integer unit triples `(Z k, u₃ k, v₃ k)`.
+  have hC_shift_pos : 0 < C_shift := by
+    dsimp only [C_shift]; have := Real.log_pos (by norm_num : (1 : ℝ) < 2); positivity
+  have hlog_6bU_le : Real.log (6 * b * unitU) ≤ C_shift := by
+    dsimp only [C_shift]
+    have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+    linarith [le_abs_self (Real.log (6 * b * unitU)), abs_nonneg (Real.log (2 * a))]
+  have hnum_nonneg : 0 ≤ (Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a :=
+    div_nonneg (by linarith) ha.le
+  let s_gap : ℕ := min (n - 4) (Nat.floor ((Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a))
+  let k_hi : ℕ := n - 1
+  let k_lo : ℕ := k_hi - s_gap
+  have hk_lo_ge3 : 3 ≤ k_lo := by
+    have : s_gap ≤ n - 4 := min_le_left _ _
+    omega
+  refine ⟨H, hM_le_H, Z n, u₃ n, v₃ n, Y, u₂, v₂, k_lo, k_hi, Z, u₃, v₃,
+    Nat.sub_le k_hi s_gap, hXn1, hu1_0, hv1_0, hYm1, hu2_0, hv2_0,
+    by dsimp only [H]; linarith, by dsimp only [H]; linarith, by dsimp only [H]; linarith,
+    by dsimp only [H]; linarith, by dsimp only [H]; linarith, by dsimp only [H]; linarith,
+    hwall_Y, ?_, ?_, ?_⟩
+  · -- Verify every `k ∈ [k_lo, k_hi]` gives an exact feasible rank-10 integer minimum in `[0, H]^10`.
+    intro k hk_lo hk_hi
+    have hk_ge3 : 3 ≤ k := le_trans hk_lo_ge3 hk_lo
+    have hUk_ge20 : 20 ≤ unitU ^ k := by
+      calc
+        (20 : ℝ) ≤ 3 ^ 3 := by norm_num
+        _ ≤ unitU ^ 3 := pow_le_pow_left₀ (by norm_num) hU_gt3.le 3
+        _ ≤ unitU ^ k := pow_le_pow_right₀ (by linarith) hk_ge3
+    have hUk_le_Un : unitU ^ k ≤ unitU ^ n := pow_le_pow_right₀ (by linarith) (by omega)
+    obtain ⟨hZk_app, hZk1, hu3_0, hv3_0, hZk_le, hu3_le, hv3_le⟩ :=
+      hint_pos_bounds hα₂_cube hα₂_gt1.le hUk_ge20 (hZ_spec k).1 (hZ_spec k).2
+    have hobj :
+        normForm 2 (Z n : ℝ) (u₃ n : ℝ) (v₃ n : ℝ) +
+        normForm 3 (Y : ℝ) (u₂ : ℝ) (v₂ : ℝ) +
+        normForm 2 (Z k : ℝ) (u₃ k : ℝ) (v₃ k : ℝ) = 3 := by
+      rw [(hZ_spec n).2, show normForm 3 (Y : ℝ) (u₂ : ℝ) (v₂ : ℝ) = 1 by simpa using hVm_norm,
+        (hZ_spec k).2]
+      norm_num
+    -- Lower bound `Z k ≥ |Z n - Y|`.
+    have hUk_ge_thr : (6 * b / (n : ℝ)) * unitU ^ n ≤ unitU ^ k := by
+      have hs_le : (s_gap : ℝ) ≤ (Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a :=
+        le_trans (by exact_mod_cast min_le_right _ _) (Nat.floor_le hnum_nonneg)
+      have hmul : (s_gap : ℝ) * a ≤ Real.log (n : ℝ) - Real.log (6 * b * unitU) :=
+        (le_div_iff₀ ha).mp hs_le
+      have hk_cast : (k_lo : ℝ) * a = (n : ℝ) * a - a - (s_gap : ℝ) * a := by
+        have h1 : s_gap ≤ k_hi := le_trans (min_le_left _ _) (by omega)
+        have h2 : 1 ≤ n := by omega
+        dsimp only [k_lo, k_hi]
+        rw [Nat.cast_sub h1, Nat.cast_sub h2, Nat.cast_one]
+        ring
+      have h6bU_pos : 0 < 6 * b * unitU := by positivity
+      have hlog_step : Real.log (6 * b / (n : ℝ)) + (n : ℝ) * a ≤ (k_lo : ℝ) * a := by
+        rw [Real.log_div (by positivity) hn_pos.ne']
+        have hlog_prod : Real.log (6 * b * unitU) = Real.log (6 * b) + a :=
+          Real.log_mul (by positivity) hU_pos.ne'
+        linarith
+      have hexp_lo := Real.exp_le_exp.mpr hlog_step
+      rw [Real.exp_add, Real.exp_log (by positivity), hexp_Un] at hexp_lo
+      have hexp_klo : Real.exp ((k_lo : ℝ) * a) = unitU ^ k_lo := by
+        rw [mul_comm, ← Real.rpow_def_of_pos hU_pos, Real.rpow_natCast]
+      rw [hexp_klo] at hexp_lo
+      exact le_trans hexp_lo (pow_le_pow_right₀ (by linarith) hk_lo)
+    have hZk_ge_diff : |Z n - Y| ≤ Z k := by
+      have hsqrt_Uk : 4 ≤ Real.sqrt (unitU ^ k) := by
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+        exact Real.sqrt_le_sqrt (by linarith)
+      have h2_le : 2 / Real.sqrt (unitU ^ k) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+      have h3Zk_lo : unitU ^ k / 2 ≤ 3 * (Z k : ℝ) := by linarith [(abs_le.mp hZk_app).1]
+      have h6eq : (6 * b / (n : ℝ)) * unitU ^ n = 6 * ((b / (n : ℝ)) * unitU ^ n) := by ring
+      have hreal : |(Z n : ℝ) - (Y : ℝ)| ≤ (Z k : ℝ) := by linarith
+      have hcast : ((|Z n - Y| : ℤ) : ℝ) ≤ (Z k : ℝ) := by
+        simpa [Int.cast_abs, Int.cast_sub] using hreal
+      exact_mod_cast hcast
+    -- Upper bound `Z k ≤ Z n`.
+    have hZk_le_Xn : Z k ≤ Z n := by
+      have hUk_le_third : unitU ^ k ≤ unitU ^ n / 3 := by
+        have hk_le_n1 : k ≤ n - 1 := hk_hi
+        have h1 : unitU ^ k ≤ unitU ^ (n - 1) := pow_le_pow_right₀ (by linarith only [hU_gt3]) hk_le_n1
+        have h2 : unitU ^ (n - 1) * unitU = unitU ^ n := by
+          rw [← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ n)]
+        have h3 : unitU ^ (n - 1) * 3 ≤ unitU ^ (n - 1) * unitU :=
+          mul_le_mul_of_nonneg_left hU_gt3.le (pow_nonneg hU_pos.le (n - 1))
+        linarith only [h1, h2, h3]
+      have hsqrt_Uk : 4 ≤ Real.sqrt (unitU ^ k) := by
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+        exact Real.sqrt_le_sqrt (by linarith)
+      have hsqrt_Un : 4 ≤ Real.sqrt (unitU ^ n) := by
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+        exact Real.sqrt_le_sqrt (by linarith)
+      have h1 : 2 / Real.sqrt (unitU ^ k) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+      have h2 : 2 / Real.sqrt (unitU ^ n) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+      have hreal : (Z k : ℝ) ≤ (Z n : ℝ) := by
+        linarith [(abs_le.mp hZk_app).2, (abs_le.mp hXn_app).1]
+      exact_mod_cast hreal
+    exact ⟨hobj, hZk1, hu3_0, hv3_0,
+      by dsimp only [H]; linarith, by dsimp only [H]; linarith, by dsimp only [H]; linarith,
+      hZk_ge_diff, hZk_le_Xn⟩
+  · -- Pairwise distinctness of `(Z k, u₃ k, v₃ k)` for `k₁ ≠ k₂`.
+    intro k₁ k₂ hne heq
+    have hZeq : Z k₁ = Z k₂ := congrArg Prod.fst heq
+    have hueq : u₃ k₁ = u₃ k₂ := congrArg (fun p => p.2.1) heq
+    have hveq : v₃ k₁ = v₃ k₂ := congrArg (fun p => p.2.2) heq
+    have hpow_eq : unitU ^ k₁ = unitU ^ k₂ := by
+      rw [(hZ_spec k₁).1, (hZ_spec k₂).1, hZeq, hueq, hveq]
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · exact absurd hpow_eq (ne_of_lt (pow_lt_pow_right₀ (by linarith) hlt))
+    · exact absurd hpow_eq (ne_of_gt (pow_lt_pow_right₀ (by linarith) hgt))
+  · -- Peak count lower bound `c' * H * log(log H) ≤ (k_hi - k_lo + 1) * (Z n + 1)`.
+    have hsub_eq : k_hi - k_lo = s_gap := Nat.sub_sub_self (le_trans (min_le_left _ _) (by omega))
+    rw [hsub_eq]
+    have hlogH : Real.log H = Real.log 2 + (n : ℝ) * a := by
+      dsimp only [H]
+      rw [Real.log_mul (by norm_num) (pow_pos hU_pos n).ne', ← hexp_Un, Real.log_exp]
+    have hlogH_le : Real.log H ≤ 2 * (n : ℝ) * a := by
+      have hlog2_lt1 : Real.log 2 < 1 := by
+        linarith [Real.log_lt_sub_one_of_pos (by norm_num : (0 : ℝ) < 2) (by norm_num)]
+      linarith
+    have hloglogH : Real.log (Real.log H) ≤ 2 * Real.log (n : ℝ) := by
+      have hlogH_pos : 0 < Real.log H := by
+        have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+        linarith
+      have h1 : Real.log (Real.log H) ≤ Real.log (2 * (n : ℝ) * a) :=
+        Real.log_le_log hlogH_pos hlogH_le
+      have h2 : Real.log (2 * (n : ℝ) * a) = Real.log (n : ℝ) + Real.log (2 * a) := by
+        have : 2 * (n : ℝ) * a = (n : ℝ) * (2 * a) := by ring
+        rw [this, Real.log_mul hn_pos.ne' (by positivity)]
+      have hlog2a_le : Real.log (2 * a) ≤ C_shift := by
+        dsimp only [C_shift]
+        have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+        linarith [le_abs_self (Real.log (2 * a)), abs_nonneg (Real.log (6 * b * unitU))]
+      linarith
+    have hs_ge : Real.log (n : ℝ) / (2 * a) ≤ ((s_gap + 1 : ℕ) : ℝ) := by
+      have hfloor_ge : (Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a ≤
+          (Nat.floor ((Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a) : ℝ) + 1 :=
+        le_of_lt (Nat.lt_floor_add_one _)
+      have hhalf : Real.log (n : ℝ) / 2 ≤ Real.log (n : ℝ) - Real.log (6 * b * unitU) := by linarith
+      have hfloor_half : Real.log (n : ℝ) / (2 * a) ≤
+          (Nat.floor ((Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a) : ℝ) + 1 := by
+        have : Real.log (n : ℝ) / (2 * a) = (Real.log (n : ℝ) / 2) / a := by ring
+        rw [this]
+        exact le_trans (div_le_div_of_nonneg_right hhalf ha.le) hfloor_ge
+      by_cases hmin : n - 4 ≤ Nat.floor ((Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a)
+      · have hs_eq : s_gap = n - 4 := min_eq_left hmin
+        rw [hs_eq]
+        have hsqrt_le : 2 * Real.sqrt (n : ℝ) ≤ 2 * a * ((n - 4 : ℕ) : ℝ) := by
+          have hn4_eq : ((n - 4 : ℕ) : ℝ) = (n : ℝ) - 4 := by rw [Nat.cast_sub (by omega)]; norm_num
+          rw [hn4_eq]
+          have hn4_ge : (n : ℝ) / 2 ≤ (n : ℝ) - 4 := by
+            have : (10 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn10
+            linarith
+          have hsq : (Real.sqrt (n : ℝ)) ^ 2 ≤ (a * ((n : ℝ) - 4)) ^ 2 := by
+            rw [Real.sq_sqrt hn_pos.le, mul_pow]
+            have h1 : 2 ≤ a ^ 2 * ((n : ℝ) - 4) := by
+              have := (div_le_iff₀ (sq_pos_of_pos ha)).mp (by linarith only [hn_inv] : 2 / a ^ 2 ≤ (n : ℝ) - 4)
+              linarith only [this]
+            have h2 : 2 * ((n : ℝ) - 4) ≤ a ^ 2 * ((n : ℝ) - 4) * ((n : ℝ) - 4) :=
+              mul_le_mul_of_nonneg_right h1 (by linarith only [hn4_ge, hn_pos])
+            have heq : a ^ 2 * ((n : ℝ) - 4) * ((n : ℝ) - 4) = a ^ 2 * ((n : ℝ) - 4) ^ 2 := by ring
+            linarith only [hn4_ge, h2, heq]
+          have hsqrt_le1 : Real.sqrt (n : ℝ) ≤ a * ((n : ℝ) - 4) := by
+            have h := Real.sqrt_le_sqrt hsq
+            rwa [Real.sqrt_sq (Real.sqrt_nonneg _),
+              Real.sqrt_sq (mul_nonneg ha.le (by linarith only [hn4_ge, hn_pos]))] at h
+          linarith only [hsqrt_le1]
+        have hlog_sqrt : Real.log (n : ℝ) ≤ 2 * Real.sqrt (n : ℝ) := by
+          have h1 : Real.log (Real.sqrt (n : ℝ)) ≤ Real.sqrt (n : ℝ) - 1 :=
+            Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hn_pos)
+          rw [Real.log_sqrt hn_pos.le] at h1
+          linarith
+        have : Real.log (n : ℝ) / (2 * a) ≤ ((n - 4 : ℕ) : ℝ) := by
+          rw [div_le_iff₀ (by positivity)]
+          linarith
+        push_cast; linarith
+      · have hs_eq : s_gap = Nat.floor ((Real.log (n : ℝ) - Real.log (6 * b * unitU)) / a) :=
+          min_eq_right (le_of_not_ge hmin)
+        rw [hs_eq]; push_cast; exact hfloor_half
+    have hX_ge_H8 : H / 8 ≤ (Z n : ℝ) + 1 := by
+      have hsqrt_Un : 4 ≤ Real.sqrt (unitU ^ n) := by
+        rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4)]
+        exact Real.sqrt_le_sqrt (by linarith)
+      have h1 : 2 / Real.sqrt (unitU ^ n) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
+      have hlo : unitU ^ n - 1 ≤ 3 * (Z n : ℝ) := by linarith [(abs_le.mp hXn_app).1]
+      dsimp only [H]; linarith
+    have hH_pos : 0 < H := by dsimp only [H]; linarith
+    have hstep1 : 1 / (48 * a) * H * Real.log (Real.log H) ≤ 1 / (24 * a) * H * Real.log (n : ℝ) := by
+      have : 1 / (48 * a) * H * (2 * Real.log (n : ℝ)) = 1 / (24 * a) * H * Real.log (n : ℝ) := by
+        ring
+      rw [← this]
+      exact mul_le_mul_of_nonneg_left hloglogH (by positivity)
+    have hstep2 : 1 / (24 * a) * H * Real.log (n : ℝ) ≤ ((s_gap + 1 : ℕ) : ℝ) * ((Z n : ℝ) + 1) := by
+      have : 1 / (24 * a) * H * Real.log (n : ℝ) = (Real.log (n : ℝ) / (2 * a)) * (H / 12) := by
+        ring
+      rw [this]
+      calc
+        (Real.log (n : ℝ) / (2 * a)) * (H / 12)
+            ≤ ((s_gap + 1 : ℕ) : ℝ) * (H / 12) :=
+              mul_le_mul_of_nonneg_right hs_ge (by positivity)
+        _ ≤ ((s_gap + 1 : ℕ) : ℝ) * ((Z n : ℝ) + 1) :=
               mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     exact le_trans hstep1 hstep2
 

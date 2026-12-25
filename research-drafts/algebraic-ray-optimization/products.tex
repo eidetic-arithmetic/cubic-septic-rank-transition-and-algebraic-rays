@@ -1,0 +1,376 @@
+\section{What products preserve, and what their denominators cost}
+\label{pr:sec}
+
+Let \(d=(1,u)\) be the normalized algebraic direction at an ordinary
+cubic node, let
+\[
+ K=\Q(u),\qquad V=\operatorname{span}_{\Q}\{1,u_1,\ldots,u_m\},
+\]
+and let \(V^k\) denote the span of products of at most \(k\) readings.
+The node-recovery results of \cite{node,tangent} provide a finite
+\(k\) with \(V^k=K\).  In particular, the later local cubic half-bound
+uses \(k=\lfloor(n-1)/2\rfloor\) in rational carrier dimension \(n\);
+its Hodge-theoretic proof belongs to \cite{tangent} and is not repeated
+here.  We use the equality \(V^k=K\), rather than treating any particular
+depth bound as a new result.
+
+The equality recovers the field as an algebra.  An optimization
+argument must also control the arithmetic of the recovered readings
+at nearby lattice points.  This section makes that additional cost
+explicit.
+
+\subsection{The affine error survives division}
+\label{pr:affine}
+
+\begin{proposition}[Transport of the tube estimate]
+\label{pr:transport}
+Suppose \(d_0=1\), \(a,d\) are fixed real vectors, \(\beta>0\), and
+\[
+ x=a+td+e,\qquad t\longrightarrow+\infty,\qquad
+                    \|e\|_\infty\le R t^{-\beta}.
+\]
+Put \(q=x_0\) and \(b=a-a_0d\).  For every fixed homogeneous
+polynomial \(P\) of degree \(k\ge1\),
+\begin{align}
+ P(x)&=P(qd+b)+O(q^{k-1-\beta}),                     \label{pr:raw-affine}\\
+ \frac{P(x)}{q^{k-1}}
+   &=qP(d)+DP(d)[b]+O(q^{-\min\{\beta,1\}}).
+                                                               \label{pr:normalized-affine}
+\end{align}
+In particular, the cubic optimization estimate \(\beta=1/2\)
+gives an affine reading with error \(O(q^{-1/2})\) after division
+by \(q^{k-1}\).  All constants are effective when the fixed data
+and their bounds are effective.
+\end{proposition}
+
+\begin{proof}
+Exactly,
+\[
+ x=qd+b+e',\qquad e'=e-e_0d,\qquad b_0=e'_0=0.
+\]
+Since \(q=t+a_0+e_0=t+O(1)\), one has
+\(\|e'\|_\infty\le R' q^{-\beta}\) for an effective fixed \(R'\).
+The first derivative of \(P\) on the segment from \(qd+b\) to
+\(qd+b+e'\) has norm \(O(q^{k-1})\), proving
+\eqref{pr:raw-affine}.  The finite Taylor expansion gives
+\[
+ \frac{P(qd+b)}{q^{k-1}}
+ =qP(d)+DP(d)[b]
+   +\sum_{j=2}^{k}\frac{q^{1-j}}{j!}D^jP(d)[b,\ldots,b].
+\]
+The sum is \(O(q^{-1})\), and division of the first error by
+\(q^{k-1}\) gives \(O(q^{-\beta})\).
+\end{proof}
+
+For integral \(x\) and integral \(P\), the normalized reading in
+\eqref{pr:normalized-affine} is rational, with denominator dividing
+\(q^{k-1}\).  It need not be an integer.  Its affine offset is
+\(DP(d)[b]\); product recovery does not make this offset rational
+or remove it.  Thus there are two distinct obligations: align the
+center, and control the denominators after normalization.
+
+In the favorable case that the critical line has a rational point
+\(p\), clear the fixed denominator of \(p\) and write
+\(w=M(x-p)\).  Using \(q=w_0\) gives integral \(w,q\) and
+\[
+                 w=qd+O(q^{-\beta}).
+\]
+Here the fixed rescaling merely changes the error constant.
+For these centered readings,
+\[
+ \frac{P(w)}{q^{k-1}}=qP(d)+O(q^{-\beta}),\qquad
+ P(w)=q^kP(d)+O(q^{k-1-\beta}).                    \tag{*}
+\]
+At \(\beta=1/2\), clearing the varying denominator produces
+\(O(q^{k-3/2})\), not \(O(q^{-1/2})\).
+
+\subsection{The product loss is attained at an ordinary cubic node}
+
+\begin{proposition}[Sharpness of the raw product estimate]
+\label{pr:sharpness}
+There is a rational nonnegative cubic on the orthant with an ordinary
+interior zero ray, and an unbounded sequence of integral points at
+one fixed positive level, for which the error
+\(O(q^{k-3/2})\) in \((*)\) is attained in magnitude along a subsequence,
+for every \(k\ge1\).
+\end{proposition}
+
+\begin{proof}
+Let \(\alpha=\sqrt[3]{2}>0\), let \(K=\Q(\alpha)\), and put
+\[
+ \varepsilon=1+\alpha+\alpha^2=(\alpha-1)^{-1}>1.
+\]
+This is an algebraic integer unit of norm one.  For \(n\ge1\), define
+\[
+ z_{n,j}=\Tr_{K/\Q}(\alpha^j\varepsilon^n)\in\Z
+       \quad(0\le j\le2),\qquad t_n=\varepsilon^n.
+\]
+The two nonreal conjugates of \(\varepsilon\) have modulus
+\(\varepsilon^{-1/2}\).  Consequently
+\[
+       z_n=t_n(1,\alpha,\alpha^2)+O(t_n^{-1/2}).
+\]
+All three coordinates are positive for sufficiently large \(n\).
+Write \(q_n=z_{n,0}\).  For a nonreal embedding \(\sigma\),
+\[
+ z_{n,1}-\alpha q_n
+   =2\operatorname{Re}
+        \bigl((\sigma(\alpha)-\alpha)\sigma(\varepsilon)^n\bigr).
+\]
+Set \(c=\sigma(\alpha)-\alpha\ne0\) and
+\(v=\sigma(\varepsilon)/|\sigma(\varepsilon)|\).  The number
+\(\sigma(\varepsilon)=1/(\sigma(\alpha)-1)\) is nonreal,
+so \(v^2\ne1\).  The geometric-series identity yields
+\[
+ \frac1N\sum_{n=1}^{N}\operatorname{Re}(cv^n)^2
+                      \longrightarrow \frac{|c|^2}{2}.
+\]
+It follows that \(|z_{n,1}-\alpha q_n|\) is bounded below by a
+positive constant times \(q_n^{-1/2}\) for infinitely many \(n\).
+The matching upper bound holds for all sufficiently large \(n\).
+Therefore
+\[
+ q_n^{k-1}z_{n,1}-\alpha q_n^k
+       =q_n^{k-1}(z_{n,1}-\alpha q_n)
+\]
+has magnitude comparable to \(q_n^{k-3/2}\) on that subsequence.
+
+For completeness, these points lie at a fixed level of an actual
+cubic of the required kind.  The trace-dual basis to
+\(1,\alpha,\alpha^2\) is
+\[
+                \frac13,\quad\frac{\alpha^2}{6},
+                                   \quad\frac{\alpha}{6}.
+\]
+Hence the rational cubic
+\[
+ C(X)=\Nm_{K/\Q}
+       \left(\frac{X_0}{3}+\frac{\alpha^2X_1}{6}
+                                  +\frac{\alpha X_2}{6}\right)
+\]
+satisfies \(C(z_n)=\Nm(\varepsilon^n)=1\).  Explicitly,
+\[
+          108C(X)=4X_0^3+2X_1^3+X_2^3-6X_0X_1X_2 .
+\]
+The arithmetic--geometric mean inequality makes this nonnegative
+on the orthant, with its sole nonzero zero ray
+\((1,\alpha,\alpha^2)\).  At that ray the real norm factor is
+positive and the nonreal pair gives a nondegenerate squared
+modulus on the transverse plane.  Thus the projective point is
+ordinary.
+\end{proof}
+
+This example has cubic field degree.  It does not contradict a
+higher-degree finiteness theorem.  It establishes the narrower
+point needed here: ordinary nodality and bounded cubic value do
+not improve the generic product error.
+
+\subsection{A native denominator obstruction}
+\label{pr:denominator-section}
+
+Assume now that \(K\) has degree \(D\ge2\), with a chosen real embedding,
+and \(d=(1,u)\in K^{m+1}\).  If \(V^k=K\), choose homogeneous integral
+polynomials \(P_0,\ldots,P_{D-1}\), all of degree \(k\), such that
+\begin{equation}
+ P_0=X_0^k,\qquad \alpha_j=P_j(d),\qquad
+                  \alpha_0=1,\alpha_1,\ldots,\alpha_{D-1}
+                         \text{ is a \(\Q\)-basis of \(K\)}.
+                                                               \label{pr:polynomial-basis}
+\end{equation}
+Indeed, homogenize products of at most \(k\) coordinates using
+\(X_0\), select a rational basis including \(1\), and clear the
+coefficients of each other basis polynomial separately.  These
+nonzero rational rescalings preserve linear independence.
+
+\begin{theorem}[The denominator price of field recovery]
+\label{pr:denominator}
+Fix the data in \eqref{pr:polynomial-basis}, \(R>0\), and \(\beta>0\).
+For an integral vector \(w\) with \(q=w_0\ge1\) and
+\[
+                       \|w-qd\|_\infty\le Rq^{-\beta},
+\]
+put
+\begin{equation}
+ W_j=\frac{P_j(w)}{q^{k-1}},\qquad
+ \Delta_q=\operatorname{lcm}_{j}\operatorname{den}(W_j)
+ =\frac{q^{k-1}}
+        {\gcd(q^{k-1},P_1(w),\ldots,P_{D-1}(w))}.
+                                                               \label{pr:gcd}
+\end{equation}
+There are effectively computable constants \(S\in\Z_{>0}\) and
+\(C_*>0\), depending only on the fixed data, such that
+\begin{equation}
+       1\le C_* S^D\Delta_q^D q^{\,1-\beta(D-1)}.
+                                                               \label{pr:norm-price}
+\end{equation}
+In particular, on writing
+\[
+                 \rho_*=\frac{\beta(D-1)-1}{D},
+\]
+one has
+\begin{equation}
+               \Delta_q\ge C_*^{-1/D}S^{-1}q^{\rho_*}.
+                                                               \label{pr:denominator-lower}
+\end{equation}
+For the cubic tube exponent \(\beta=1/2\) and \(D>3\),
+\[
+               \Delta_q\ge C_*^{-1/D}S^{-1}
+                                      q^{(D-3)/(2D)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(b_j^*\) be the trace-dual basis to \(\alpha_j\).  Choose an
+integer \(S>0\) for which every \(Sb_j^*\) is an algebraic integer,
+and define
+\[
+                         \Gamma=\sum_j W_j b_j^*\in K.
+\]
+The coefficient \(\alpha_0=1\) gives
+\[
+                         \Tr_{K/\Q}\Gamma=W_0=q.
+\]
+Thus \(\Gamma\ne0\), without a further largeness assumption.
+
+Let \(A=(\sigma(\alpha_j))_{j,\sigma}\) be the matrix over all
+\(D\) embeddings of \(K\) into \(\C\).  Trace duality gives
+\[
+                  \sum_{\sigma}\sigma(\alpha_j)\sigma(\Gamma)
+                              =W_j .
+\]
+The matrix \(A\) is invertible.  By the centered estimate \((*)\),
+\(W_j=q\alpha_j+O(q^{-\beta})\).  The leading vector
+\((\alpha_j)_j\) is precisely the column of \(A\) corresponding
+to the chosen real embedding.  Inverting \(A\) therefore gives
+\[
+ \Gamma=q+O(q^{-\beta})\quad\hbox{at the chosen place},\qquad
+ \sigma(\Gamma)=O(q^{-\beta})\quad\hbox{at every other place}.
+\]
+Taking the product over all embeddings yields
+\[
+                 0<|\Nm_{K/\Q}\Gamma|
+                              \le C_*q^{\,1-\beta(D-1)}.
+\]
+Complex conjugate embeddings are both included in this product.
+
+All \(W_j\) have denominators dividing \(\Delta_q\).  Hence
+\(S\Delta_q\Gamma\) is a nonzero algebraic integer, and its norm
+is a nonzero rational integer.  Its absolute value is at least
+one.  This proves \eqref{pr:norm-price}, and taking a \(D\)-th root
+proves \eqref{pr:denominator-lower}.
+
+One can make the constant completely explicit.  Put
+\(H=\max\{1,\|d\|_\infty\}\), and let
+\[
+ L=\max_j k\|P_j\|_1(H+R)^{k-1}R,
+\]
+where \(\|P_j\|_1\) is the sum of the absolute values of its
+coefficients.  The segment used in the mean-value estimate lies
+in the box of radius \(q(H+R)\), so
+\[
+                        |W_j-q\alpha_j|\le Lq^{-\beta}.
+\]
+Take an effective upper bound \(U\) for the maximum row-sum norm
+of \(A^{-1}\), and put \(E=UL\).  Then
+\[
+                 C_*=(1+E)\max\{1,E\}^{D-1}
+\]
+is sufficient.  Algebraic number arithmetic supplies rational
+upper bounds for \(H,U,L,E,C_*\), as well as a suitable \(S\).
+No approximation theorem with an ineffective constant is used.
+Finally, the common-denominator identity \eqref{pr:gcd} follows
+prime by prime, or directly from the elementary formula for the
+least common denominator of fractions with one denominator.
+\end{proof}
+
+\begin{corollary}[A stopping bound from controlled divisibility]
+\label{pr:cutoff}
+In the setting of Theorem~\ref{pr:denominator}, suppose that the
+candidate family additionally satisfies a proved uniform bound
+\[
+                          \Delta_q\le A_0q^\rho,\qquad
+                          \rho<\rho_* .
+\]
+Then every candidate has
+\begin{equation}
+ q\le
+ \left(C_*S^DA_0^D\right)^{
+             1/(\beta(D-1)-1-D\rho)}.
+                                                               \label{pr:cutoff-formula}
+\end{equation}
+For \(\beta=1/2\), the denominator of the exponent is
+\((D-3)/2-D\rho\).
+\end{corollary}
+
+\begin{proof}
+Substitute the assumed upper bound into
+\eqref{pr:norm-price} and rearrange; the indicated exponent is
+positive by the strict inequality \(\rho<\rho_*\).
+\end{proof}
+
+The condition in this corollary can be expressed entirely through
+the integer polynomial evaluations in \eqref{pr:gcd}.  Equivalently,
+every point in the tube must obey
+\begin{equation}
+ \gcd(q^{k-1},P_1(w),\ldots,P_{D-1}(w))
+       \le C_*^{1/D}S\,q^{\,k-1-\rho_*}.
+                                                               \label{pr:gcd-obstruction}
+\end{equation}
+This is an exact collective divisibility obstruction, computable
+by a gcd without factoring \(q\).  A pointwise violation rejects
+a purported large tube point.  To obtain a stopping theorem for
+an entire optimization problem, the upper bound on \(\Delta_q\)
+in Corollary~\ref{pr:cutoff} must hold uniformly for its low-point
+family.  Computing the gcd at points already found does not prove
+such a uniform bound.
+
+\subsection{Why algebraic recovery alone does not pay this price}
+\label{pr:boundary}
+
+There is a useful equivalent calculation before normalization.
+Define the integral-reading lift
+\[
+                   \Gamma_{\rm raw}=\sum_j P_j(w)b_j^*
+                                  =q^{k-1}\Gamma .
+\]
+The norm estimate in the proof gives
+\begin{equation}
+ |\Nm\Gamma_{\rm raw}|
+   \le C_*q^{\,D(k-1)+1-\beta(D-1)}
+   = C_*q^{\,kD-(\beta+1)(D-1)}.
+                                                               \label{pr:raw-norm}
+\end{equation}
+At \(\beta=1/2\), its exponent is
+\[
+                         (k-\tfrac32)D+\tfrac32.
+\]
+This is positive for every \(k\ge2\), regardless of the degree of
+the recovered field.  The raw product estimate therefore does
+not produce a bounded norm in that range.  At depth one it
+recovers the familiar threshold: the norm decays for \(D>3\),
+is bounded for \(D=3\), and a cubic unit orbit can survive at
+equality.
+
+The same loss appears in the exterior-product argument.  If
+degree-\(k\) products expose successive powers, their leading
+Hankel matrix has rank one and size \(O(q^k)\), while its error
+matrix has size \(O(q^{k-3/2})\).  Multilinearity bounds an
+\(h\)-minor by
+\[
+                  O\bigl(q^{\,hk-\frac32(h-1)}\bigr).
+\]
+For \(k\ge2\) this exponent is positive for every fixed \(h\).
+Dividing first restores the small analytic error, but also
+introduces the denominators measured by \(\Delta_q\).
+
+Finally, \(V^k=K\) alone supplies only
+\(\Delta_q\le q^{k-1}\).  For the cubic tube and \(k\ge2\), this
+allows denominator growth strictly larger than
+\(\rho_*=(D-3)/(2D)<1/2\).  It does not meet
+Corollary~\ref{pr:cutoff}.  Additional identities, divisibility,
+or separate field clocks can still give a stronger argument.
+The result here isolates a necessary arithmetic obligation; it
+does not rule out nonlinear optimization methods, and it does
+not turn the local node-recovery theorem into an unrestricted
+effective optimizer.
+

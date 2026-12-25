@@ -1,0 +1,47 @@
+Effective Optimization at Algebraic Rays — 16 December 2026 extension
+Exact finite and symbolic checks; all-height claims are written proofs.
+
+$ python3 check_coded_blocks.py
+Conference identity C^2=5I; 729 codewords; weight distribution: {0: 1, 5: 132, 6: 132, 8: 330, 9: 110, 11: 24}
+Certified family (blocks, degree, quadratic image, depth): (2, 9, 9, 2)
+Certified family (blocks, degree, quadratic image, depth): (5, 81, 51, 3)
+Certified family (blocks, degree, quadratic image, depth): (11, 243, 243, 2)
+Weight-three and weight-four dependencies rejected; triple has 19 quadrics
+Exact coded rational completions: 4 ; nonkernel controls: 2
+Dependent critical triple: exact stationarity, zero drift, f(a)=-1/135
+PASS: finite algebra and exact identities; all-height proofs are in the manuscript.
+
+$ python3 check_recurrence_extension.py
+32 exact polynomial-jet filter identities
+6 minimal annihilators modulo rational sequences
+3 rational checks of the explicit cutoff
+
+$ python3 check_products_extension.py
+18 admissible ordered two-point supports; each has offset multiplicities 2,2,2,1.
+Canonical exact table (g, slope, constant coefficient, omega coefficient):
+(0, 0) (Fraction(1, 1), Fraction(0, 1)) 2/3 1/3
+(0, 1) (Fraction(0, 1), Fraction(0, 1)) 0 0
+(0, 2) (Fraction(0, 1), Fraction(0, 1)) -1 -1
+(1, 0) (Fraction(0, 1), Fraction(0, 1)) 0 0
+(1, 1) (Fraction(-1, 1), Fraction(0, 1)) 2/3 1/3
+(1, 2) (Fraction(0, 1), Fraction(0, 1)) -1 0
+(2, 0) (Fraction(0, 1), Fraction(0, 1)) -1 -1
+(2, 1) (Fraction(0, 1), Fraction(0, 1)) -1 0
+(2, 2) (Fraction(0, 1), Fraction(0, 1)) 2/3 1/3
+Recovered-product anchor groups 4/1, 2/1, 2/2; exact optimum R_aff = 4.
+800 exact full-product gcd/LCD comparisons.
+
+$ python3 coded_blocks.py
+{'blocks': 5, 'variables': 11, 'radicands': (2, 5, 7, 11, 770), 'field_degree': 81, 'quadratic_image': 51, 'product_depth': 3}
+{'blocks': 11, 'variables': 23, 'radicands': (2, 5, 7, 11, 13, 10010, 385385, 286286, 37180, 9100, 26950), 'field_degree': 243, 'quadratic_image': 243, 'product_depth': 2}
+
+SHA-256 of checked extension sources:
+17ce89ea30d1f3058e4156ccc5de97adfe70d2cefcf13a7eba5b33198c924268  anchoring.tex
+4a8d9edd9d5858af3fe7a0d18a0a9b4424bfba5820b6b2e31849cdb5e0b1d79f  check_coded_blocks.py
+64f39a8ea08182773cbe0e440a1b560dcffe6f0a9a2b261dc46e792e302a8fa6  check_products_extension.py
+76e3f28fa1b5fad84c20026021048085cd566299d211a29fcfa281b45d5b0120  check_recurrence_extension.py
+6962bf5029ac032c407c65f529dabb8945e4f243d71c59aba3e3be770aa1e50d  coded_blocks.py
+57863a9d1fa697974e356e91c66697028eeae6fe750f67a8b90a56de8cf99671  coded_blocks.tex
+146717cc4ff358554593ed35d0923def796d2c28a8aafd5f36e3f0fc1db7242b  obstruction.tex
+59a0ffcfc755c9a0a4c88d921a4cd7effc5546fdd008e1f93c802e9c9be87c2f  recurrence_extension.tex
+02ae72a221e978d74e745d6da2750bf703f97d1b8adbd8d6ca3f8009ff0a6b23  veronese.tex

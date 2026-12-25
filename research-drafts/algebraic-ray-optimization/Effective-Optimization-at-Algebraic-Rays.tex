@@ -1,0 +1,554 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\setcounter{MaxMatrixCols}{12}
+\usepackage{booktabs,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Effective Optimization at Algebraic Rays},pdfauthor={Jason Gray}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\uturl}{https://github.com/Jason1649/Math/blob/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic}
+\newcommand{\repourl}{https://github.com/Jason1649/Math/blob/main}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Effective optimization at algebraic rays}
+\fancyhead[R]{\small Jason Gray}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Effective Optimization at Algebraic Rays\\[5pt]
+\large Affine clocks, arithmetic dependence, and the cost of recovering a field}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra. Written proofs and exact symbolic checks; no Lean certification is claimed.}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The original field-at-infinity argument recovered multiplication from
+the failure of rational descent. The later ray-inversion theorem made
+that field useful for effective bounds, provided rational affine
+readings aligned with the actual minimizing line. We derive that
+alignment for every rational lower perturbation of explicit families
+in unbounded dimension. Every vanishing quadratic decomposes into
+polars of shared cubic norm blocks; criticality then forces separate
+rational clock origins, even when the whole line has no rational
+point. Two fixed block fields give polynomial-size ordinary witnesses
+and an $\mathsf{FP}^{\mathsf{NP}}$ value-and-point algorithm.
+
+Full independence of the block fields is unnecessary. The exact
+degree-two multiplication criterion is, for prime-radical blocks,
+minimum distance at least five in a ternary relation code. Its
+covering radius is exactly the product depth needed to recover the
+field. A classical Golay code gives eleven blocks in twenty-three
+coordinates, field degree $243$, and complete quadratic recovery;
+it retains the automatic optimizer for arbitrary rational lower terms.
+
+For general affine centers, differences give effective gaps but no
+absolute last point. Longer integer records give a complete rational
+convolution criterion and effective cutoffs for polynomial jet offsets.
+Normalized products retain square-root accuracy while acquiring
+denominators. We measure their cost by the actual denominator ideal
+and select the optimal fixed polynomial in a recovered field element
+by finite algebraic computation. Finally an explicit bounded-below
+critical cubic defeats every affine-linear embedding-budget test.
+For its natural recovered element the remaining target is exact:
+a sublinear ideal-denominator bound would finish the critical tube.
+Primitive-content identities show why low value alone cannot supply
+small denominators for the full product list.
+\end{abstract}
+
+\tableofcontents
+
+\section{The question and the source boundary}\label{sec:question}
+
+In the December 1 rank-three proof \cite{original}, the exceptional
+irrational direction did more than obstruct subtraction by a lattice
+vector. Its quadratic relations closed a three-dimensional rational
+space under multiplication. The resulting cubic field supplied a unit
+descent. One should ask the same question of the affine obstruction:
+what does the equation force us to introduce when the original
+homogeneous readings cease to be centered at the points we must
+optimize?
+
+This paper starts from \emph{Useful Tools on Cubic}, Sections
+115--117, at commit
+\href{https://github.com/Jason1649/Math/commit/60563e8404e03c6618a8d882fb823140d4d24f04}{\texttt{60563e84}},
+and the node-product note at
+\href{https://github.com/Jason1649/Math/commit/83c12098201896c005b7d7ee69ce9c566666ee49}{\texttt{83c12098}}.
+The working main snapshot was
+\href{https://github.com/Jason1649/Math/commit/c172e780f060cf680518f76cb6df83183936528c}{\texttt{c172e780}}.
+The source of Section 117 was unchanged at that read. The node note had
+advanced: it now points to \emph{What a Short Tangent Forces},
+Section 6, for the local half-depth bound under isolation alone
+\cite{node,tangent}. That result is used as prior work, not proved anew.
+
+The companion has a different task from the active first-point
+selection investigation in \emph{Tangent-Tensors}, Section 15 onward.
+Here an integer point in a sublevel must approach a specified critical
+line. We ask what the defining cubic and its lower terms force about
+that line, and how this produces a finite optimization region.
+We neither change the first-point selection assignment nor claim to
+decide either unrestricted signed ternary benchmark. The 16 December
+extension began from main at
+\href{https://github.com/Jason1649/Math/commit/0416d03f5e1d8ba15708115e6886cae52a9deae3}{\texttt{0416d03f}}.
+The original sources for Sections 115 and 116 are unchanged at that
+snapshot; Section 117 retains its original proof and adds a link to
+this companion. The new sections preserve the preceding numbering.
+
+The initial positive result is Theorem~\ref{bl:main}. Its arithmetic input
+is the existing two-cubic-clock estimate, whose classical logarithmic
+argument is supplied below. The new step is that a rational input
+forces those clocks for the whole family, with no separate alignment
+promise. The polynomial-witness conclusion in
+Corollary~\ref{bl:fixed} is stronger on the critical family with two
+fixed fields. The deterministic exponential running-time corollary
+uses the bounded-cubic optimization input already invoked in
+Section 117 \cite{ari}. The proof of the all-points bound, finite
+enumerability, and the fixed-field oracle bound does not depend on
+that bounded-cubic algorithm. Theorem~\ref{cb:optimizer} now removes
+full field independence. Theorems~\ref{cb:code} and~\ref{rec:module}
+identify exactly the hypotheses of two distinct repair mechanisms,
+and Theorem~\ref{an:cutoff} gives an affine norm test with an explicit
+finite-place cost. Theorem~\ref{ob:linear-failure} is a sharp
+obstruction to the complete affine-linear budget test on a genuine
+critical cubic.
+
+The differences and product sections have a deliberately narrower
+claim. Their estimates are complete statements about what survives
+the proposed transformations. A large necessary gap between points
+does not bound the last point. A field recovered over $\Q$ does not
+supply integer coordinates of bounded denominator. The distinctions
+are part of the mathematics, not qualifications to be suppressed.
+
+\section{How the affine center enters}\label{sec:center}
+
+Write a rational cubic polynomial as
+\[
+ f=C+Q+L+c,\qquad C(X)=B_C(X,X,X),\qquad Q(X)=A(X,X),
+\]
+where $B_C$ and $A$ are symmetric rational multilinear forms. Let
+$d$ be a strictly positive singular zero direction of $C$,
+normalized by $d_0=1$. Suppose the affine Hessian transverse to $d$
+is positive definite. Put
+\[
+ H_d(u,v)=3B_C(d,u,v),\qquad
+ g_d(y)=H_d(y,y)+2A(d,y)+L(d).
+\]
+For $Q(d)=0$ there is an exact identity
+\begin{equation}\label{eq:local-identity}
+                    f(td+y)=t g_d(y)+f(y).
+\end{equation}
+The $t^3$ term is zero, the $t^2$ cubic term is zero by singularity,
+and the remaining $t^2$ term is $Q(d)$.
+
+For a problem bounded below, the localization in Section 117
+shows that, on a fixed sublevel near an isolated critical ray,
+$y$ is bounded and $g_d$ has
+nonnegative minimum on the actual rational lattice coset. At a
+zero minimum its minimizing set is $a+\R d$, and completing the
+quadratic gives
+\begin{equation}\label{eq:tube}
+                    x=a+td+O(t^{-1/2}).
+\end{equation}
+The error follows from $t H_d(y-a,y-a)=O(1)$, with positivity on
+a complement to $d$. When the rational envelope is proper, the
+coset matters: replacing it by all of $\R^n$ changes the minimum.
+Our main block family has full rational envelope, so this
+particular complication disappears. The general estimates below
+begin from the displayed tube and retain its given center.
+
+\subsection{The exact criterion for one rational center}
+
+Let $\mathcal I_2(d)$ be the rational quadratic forms vanishing at
+$d$, and let
+\[
+             \mathcal P_C=\{D_pC:p\in\Q^n\}
+                         \subseteq\mathcal I_2(d)
+\]
+be the space of polar derivatives. The following is a useful
+extraction of the original rank-three proof. It is an exact
+rational linear-algebra criterion, not a new form of the field lemma.
+
+\begin{proposition}[A rational point on the minimizing line]\label{prop:center-test}
+Suppose the $n$ coordinates of $d$ are rationally independent,
+$Q(d)=0$, and $H_d$ is positive definite modulo $\R d$.
+The minimizing line of $g_d$ contains a rational point $p$ if and
+only if
+\[
+                         Q=-D_pC
+\]
+for some rational $p$. In particular every rational $Q$ vanishing
+at $d$ has such a center exactly when
+$\mathcal I_2(d)=\mathcal P_C$.
+If the minimum of $g_d$ is zero and the center is rational, then
+\[
+                         f(X)=C(X-p)+c'
+\]
+for a rational constant $c'$.
+\end{proposition}
+\begin{proof}
+A rational minimizer $p$ satisfies
+\[
+        \operatorname{Hess}C(d)\,p+\nabla Q(d)=0.
+\]
+Hence the rational quadratic form $Q+D_pC$ has gradient zero at
+$d$. Its symmetric rational coefficient matrix kills $d$.
+Rational independence of the coordinates forces every row of
+that matrix to be zero, proving $Q=-D_pC$.
+
+Conversely this identity completes $g_d$ to
+\[
+       H_d(y-p,y-p)+L(d)-H_d(p,p),
+\]
+whose minimizing line is $p+\R d$. Expanding the cubic translation
+gives $f=C(X-p)+R(X)+c'$, where $R$ is rational linear, and the
+minimum of $g_d$ is $R(d)$. If this is zero, rational independence
+forces $R=0$.
+\end{proof}
+
+At a full-envelope ordinary node the polar map is injective:
+$D_pC=0$ implies $\operatorname{Hess}C(d)p=0$, so $p\in\R d$;
+a nonzero rational $p$ would contradict rational independence.
+Thus $\dim\mathcal P_C=n$. If $V$ is the span of the coordinates
+of $d$, then evaluation of quadrics has image $V^2$ and
+\begin{equation}\label{eq:polar-defect}
+ \dim\bigl(\mathcal I_2(d)/\mathcal P_C\bigr)
+       =\frac{n(n-1)}2-\dim_\Q V^2.
+\end{equation}
+The rank-three field lemma makes this number zero. For $r$
+shared independent cubic blocks it equals $r-1$. Those extra
+quadratic directions have a concrete meaning: different blocks
+can require different rational origins for the same advancing
+coordinate. Section~\ref{bl:section} proves that these origins
+still furnish the required arithmetic.
+
+\subsection{An effective test for a selected list of readings}
+
+Suppose rational linear forms $U_0,\ldots,U_m$ satisfy
+$U_0(d)=1$ and $U_i(d)=\theta^i$. On the line $a+td$ put
+\[
+                 b_i=U_i(a)-\theta^i U_0(a).
+\]
+Rational constants $c_i$ make $U_i+c_i$ exactly aligned with
+$U_0+c_0$ if and only if
+\begin{equation}\label{eq:align-solve}
+                   b_i+c_i-\theta^i c_0=0
+                   \quad(1\le i\le m).
+\end{equation}
+For algebraic input this is a finite rational linear solve after
+expanding in a field basis. Solvability and a solution are
+effective; failure is an exact obstruction for this chosen list.
+The test does not say that no other rational readings will work.
+Nor does alignment of a proper list imply that the whole
+minimizing line has a rational point.
+
+For unaligned readings, integrality after a fixed denominator
+clearing instead gives
+\[
+             z_i=\theta^i n+\beta_i+O(n^{-1/2}),
+\]
+with fixed algebraic offsets $\beta_i$. An ordinary Hankel
+minor now sees the offsets. For example the $2$-minor of the
+exact real sequence $t\theta^i+b_i$ beginning at index zero is
+\[
+ (t+b_0)(t\theta^2+b_2)-(t\theta+b_1)^2
+ =t(b_2+\theta^2b_0-2\theta b_1)+(b_0b_2-b_1^2).
+\]
+It can grow linearly. It is therefore incorrect to apply the
+bounded-minor step of the homogeneous proof to the uncentered
+list without a further argument.
+
+\input{blocks}
+
+\section{What an inhomogeneous recurrence can remove}\label{sec:recurrence}
+
+Finite recurrence filtering is a useful constructive test for
+alignment. It does not supply a universal recurrence for an
+arbitrary center. The following statement records both the
+surviving estimate and its coefficient cost.
+
+\begin{proposition}[Filtering an offset]\label{prop:filter}
+Let $\theta$ be a nonzero real algebraic number and suppose
+integer readings $z_0,\ldots,z_{m+r}$ satisfy
+\[
+          z_i=t\theta^i+b_i+e_i,\qquad
+          |e_i|\le C t^{-1/2},\qquad t\ge2.
+\]
+Let $P(X)=\sum_{j=0}^r p_jX^j\in\Z[X]$ satisfy
+\[
+       P(\theta)\ne0,\qquad
+       v_i:=\sum_{j=0}^r p_jb_{i+j}\in\Q
+                         \quad(0\le i\le m).
+\]
+Choose $M\in\Z_{>0}$ with $Mv_i\in\Z$ and set
+\[
+             w_i=M\left(\sum_{j=0}^r p_jz_{i+j}-v_i\right).
+\]
+Then $w_i$ are integers, and with $T=|w_0|$, for all sufficiently
+large $t$,
+\[
+             |w_i-\theta^i w_0|
+                      \le C' T^{-1/2},
+ \qquad T\asymp M|P(\theta)|t.
+\]
+All constants and the initial cutoff are computable from the
+displayed data. Under the degree and length hypotheses of the
+power-reading theorem in Section 115, the corresponding
+effective homogeneous cutoff therefore bounds $t$.
+\end{proposition}
+\begin{proof}
+The fixed rational values have been subtracted exactly. Thus
+$w_i=MP(\theta)t\theta^i+\epsilon_i$, with
+$|\epsilon_i|\le MC\|P\|_1t^{-1/2}$. Subtracting
+$\theta^i w_0$ cancels the main term, leaving at most
+$MC\|P\|_1(1+|\theta|^i)t^{-1/2}$. Once
+$|w_0|\asymp M|P(\theta)|t$, this is the claimed estimate.
+A simultaneous sign change handles $P(\theta)<0$.
+Algebraic root isolation and a nonzero resultant bound control
+$|P(\theta)|$ and its reciprocal effectively.
+\end{proof}
+
+A clock need not have slope exactly one for a single power-list
+argument: a fixed nonzero algebraic slope changes only these
+constants. This harmless extension of the normalization in
+Section 117 is useful when a filter naturally changes the clock.
+
+For example take $\theta=2^{1/7}$, $m=5$, and seven readings
+$z_i=t\theta^i+\theta+O(t^{-1/2})$, $0\le i\le6$.
+Their real affine line has no rational point: rationality of
+its zeroth coordinate would write $t=q-\theta$ with $q\in\Q$,
+whereupon the first coordinate is
+$(q+1)\theta-\theta^2$, which cannot be rational.
+Nevertheless $P(X)=X-1$ removes the offset. Six integer
+differences approximate powers of a degree-seven number with
+the same square-root precision, and the strict homogeneous
+theorem bounds $t$. This is an example of the finite reading
+test, not a claim that every such line is a critical line of a
+rational cubic.
+
+There is an equally exact limitation. For the formal offset
+$b_i=i\theta^i$, one has
+\[
+       (P(E)b)_i=\theta^i\bigl(iP(\theta)+\theta P'(\theta)\bigr).
+\]
+If this vanishes at two consecutive indices, then
+$P(\theta)=P'(\theta)=0$. More generally, when
+$[\Q(\theta):\Q]\ge3$, three consecutive rational values
+$v_i,v_{i+1},v_{i+2}$ satisfy
+\[
+             v_{i+2}-2\theta v_{i+1}+\theta^2v_i=0.
+\]
+Independence of $1,\theta,\theta^2$ makes all three zero,
+so again $P(\theta)=P'(\theta)=0$. Thus even the rational-output
+version of this filter must kill the advancing mode for such
+an offset. Every rational annihilator contains the square of
+the minimal polynomial of $\theta$. This is not a counterexample to all
+effective methods. A slope-killing recurrence can itself be
+useful when its remaining algebraic constant stays a positive
+distance from the integer lattice.
+
+Indeed if $P(\theta)=0$, then
+$\sum p_jz_{i+j}=v_i+O(t^{-1/2})$. If a fixed $v_i$ is not an
+integer, the positive distance from $v_i$ to $\Z$ gives an
+effective cutoff. If it is an integer, a sufficiently small
+error instead gives an exact affine recurrence. In the
+full rational envelope, many such exact recurrences merely
+recover the rational equations of the original coset. They
+must not be counted as an additional height estimate.
+
+\input{differences}
+\input{products}
+\input{coded_blocks}
+\input{recurrence_extension}
+\input{anchoring}
+\input{veronese}
+\input{obstruction}
+\input{subspace_tubes}
+
+\section{An effective method, and the remaining arithmetic}\label{sec:method}
+
+The strongest unconditional optimizer established here starts
+with a recognizable top form. Its quadratic relations are
+computed before approximation is invoked. The degree-two map
+of Proposition~\ref{cb:criterion}, or the finite code test in
+Theorem~\ref{cb:code}, determines whether every vanishing
+quadratic can be completed by separate rational block shifts.
+On that certified family one first evaluates $Q(d)$. A negative
+value proves unboundedness; a positive value gives real
+coercivity. At zero, the explicit rational kernel basis
+recovers every block translation. The residual rational
+linear form then decides between negative drift, positive
+drift, and the critical shifted-norm normal form.
+The critical branch uses two degree-three fields, however
+large the full field generated by the ray becomes.
+The finite box follows from those two clocks, and finite
+enumeration returns both value and point. The stronger
+deterministic running-time transfer and the fixed-pair
+$\mathsf{FP}^{\mathsf{NP}}$ result have the distinct
+hypotheses stated in Theorem~\ref{cb:optimizer}.
+
+For a general node, one can still carry out useful exact
+preprocessing. The rational-center criterion tests whether
+the quadratic perturbation lies in the polar space.
+A selected progression or a recurrence filter can be checked
+by rational linear algebra. With sufficiently many actual
+integer readings, Theorem~\ref{rec:module} reduces an
+algebraic-recursive offset to rational data, a fixed
+nonintegral remainder, or the simple irreducible mode that
+this method cannot repair. Differences give certified empty
+intervals following any known low point. Product recovery
+gives a full multiplication table and, after normalization,
+fixed algebraic offsets and an exact denominator ideal.
+Proposition~\ref{an:optimal} selects the best fixed polynomial
+in the recovered element by finite number-field arithmetic.
+The analytic gain and denominator exponent are compared in
+Theorem~\ref{an:cutoff}; a strict gain gives a stopping bound.
+
+The structural question is now more precise. Relations
+involving at least five blocks are harmless to this quadratic
+completion, even though they substantially change the field
+and its recovery depth. Relations involving three blocks
+can already produce a genuinely unaligned critical center.
+Proposition~\ref{cb:critical-obstruction} exhibits one and
+Theorem~\ref{ob:linear-failure} proves that no choice of
+affine-linear embedding budget repairs it. Thus an extension
+to all isolated rays must use additional structure. It cannot
+come solely from choosing the original linear norm tests
+more carefully.
+
+The complementary arithmetic question is explicit on
+that seven-coordinate example. For the recovered element
+in Section~\ref{ob:products}, the optimal fixed-polynomial
+ratio is $R_{\mathrm{aff}}=4$. Its norm forces
+$\mathcal D_K(\gamma)\gg q$, while any independently
+proved uniform bound $\mathcal D_K(\gamma)\ll q^\rho$
+with $\rho<1$ would bound all low points in the critical
+tube. The entire normalized product list has the much
+larger denominator dictated by primitive content; it cannot
+be used as a substitute for this intrinsic ideal calculation.
+A productive next step must therefore extract cancellation
+in this particular recovered element, change the recovered
+element, or use a higher-degree comparison not factoring into
+the unsuccessful linear tests. These are tasks about the
+arithmetic of a specified sublevel equation, separate from
+the unrestricted signed first-point selection program.
+
+\subsection{What the accompanying computation verifies}
+
+The original \texttt{block\_arithmetic.py} recognizes the
+independent-prime family. The new \texttt{coded\_blocks.py}
+certifies the degree-two condition from the prime-exponent
+matrix and recovers rational block shifts for the dependent
+families. It also computes product depth by finite traversal
+of the syndrome space, explicitly charging for that space's
+size. Neither front end claims to implement Matveev's
+all-height estimate or the entire optimizer.
+
+The original \texttt{check\_affine\_rays.py} remains unchanged.
+The new \texttt{check\_coded\_blocks.py} independently checks
+the conference matrix, all $729$ punctured codewords,
+quadratic image dimensions, exact completions, and the
+critical dependent triple. The recurrence check verifies
+the jet identities and the quotient annihilator. The
+product check verifies every admissible two-point Fourier
+support, the affine-offset table, the optimal polynomial
+groups, and the exact full-product denominator formula.
+Their transcripts are supplied alongside the sources.
+
+These are exact symbolic and finite arithmetic checks.
+They do not certify Matveev's theorem, the all-height
+argument, the Hodge-ideal input, or the complexity of the
+bounded-cubic algorithm. The general proofs are in the
+manuscript; no Lean formalization is claimed.
+
+\subsection{Research coordination}
+
+The backward source links are \href{\uturl/readrays.tex}{Section 117},
+\href{\uturl/hankelreturn.tex}{the power-reading argument},
+\href{\uturl/twoclocks.tex}{two cubic clocks}, and
+\href{\repourl/research/dot/node-product-depth/README.md}{node-product depth}.
+For the newer recovery theorem and the independent selection
+task, continue with
+\href{\repourl/research/tensor-galois/diophantine/README.md}{the tangent guide}
+and
+\href{\uturl/FIRST-WITNESS.md}{the first-witness stocktake}.
+The companion's own \href{\uturl/affine-rays/README.md}{guide}
+records proof locations, dependencies, computations, and the
+remaining arbitrary-center question. Existing manuscripts
+and the research map link back to this companion.
+
+\begin{thebibliography}{99}
+\bibitem{original}
+J.~Gray, \emph{Computing Cubic Integer Minima on Polyhedra of
+Recession Rank at Most Three}, 1 December 2026,
+\href{https://github.com/Jason1649/Math/blob/3400bb6b4dfd6242e449b034be1dcdbc833e74f4/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Cubic-Integer-Optimization/Recession-Rank-Three/Cubic-Integer-Minimization-Through-Recession-Rank-Three.tex}{Sections 2 and 5}.
+\bibitem{tools}
+J.~Gray, \emph{Useful Tools on Cubic},
+\href{\uturl/README.md}{current source guide},
+Sections 115--117; founding commit
+\href{https://github.com/Jason1649/Math/commit/60563e8404e03c6618a8d882fb823140d4d24f04}{\texttt{60563e84}}.
+The homogeneous Hankel estimate and two-clock argument are
+prior results used here.
+\bibitem{node}
+J.~Gray, \emph{How many products recover a field at a node?},
+\href{\repourl/research/dot/node-product-depth/README.md}{current note};
+founding commit
+\href{https://github.com/Jason1649/Math/commit/83c12098201896c005b7d7ee69ce9c566666ee49}{\texttt{83c12098}},
+12 December 2026.
+\bibitem{five}
+J.~Gray, \emph{Five coordinates can carry a field of degree nine},
+\href{\repourl/research/dot/field-from-five-coordinates/README.md}{source note},
+12 December 2026.
+\bibitem{tangent}
+J.~Gray, \emph{What a Short Tangent Forces}, current source,
+16 December 2026 snapshot,
+\href{\repourl/research/tensor-galois/diophantine/Tangent-Tensors.tex}{Sections 6--7 and the separate first-point selection investigation}.
+Section 6 deduces the local half-depth bound from Musta\c t\u a--Popa.
+Section 7 supplies the embedding-budget and polynomial-norm mechanism
+used in Section~\ref{an:section}; its affine-linear test is the one
+excluded in Theorem~\ref{ob:linear-failure}.
+\bibitem{golay1949}
+M.~J.~E.~Golay, \emph{Notes on Digital Coding},
+Proceedings of the IRE \textbf{37} (1949), 657,
+\href{https://doi.org/10.1109/JRPROC.1949.233620}{doi:10.1109/JRPROC.1949.233620}.
+The ternary code is classical. The relation between code distance,
+block-polar completion, and node product depth is developed here.
+\bibitem{matveev}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous
+rational linear form in the logarithms of algebraic numbers, II},
+Izvestiya: Mathematics \textbf{64} (2000), 1217--1269,
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{doi:10.1070/IM2000v064n06ABEH000314}.
+\bibitem{bg}
+Y.~Bugeaud and K.~Gy\H ory, \emph{Bounds for the solutions of
+Thue--Mahler equations and norm form equations},
+Acta Arithmetica \textbf{74} (1996), 273--292,
+\href{https://doi.org/10.4064/aa-74-3-273-292}{Theorem 3, equation (3.3)}.
+\bibitem{ari}
+C.~Ari and R.~Hildebrand, \emph{Hidden Convexity via Symmetric
+Displacement Covers: Mixed-Integer Quadratic Programming and
+Integer Cubic Programming in Fixed Dimension},
+\href{https://arxiv.org/abs/2609.18266v2}{arXiv:2609.18266v2},
+Theorem 1.2. This is the bounded optimization input cited in
+\cite{tools}; the running-time transfer here uses that input
+with its stated bit complexity. The primary text was not
+independently retrieved during preparation of this companion.
+\bibitem{aac}
+L.~Alp\"oge, Anonymous, and Claude, \emph{The 41 Announced Theorems
+in the Alp\"oge--Anonymous--Claude Lean Proofs} (independently
+verified in Lean~4 by A.~V.~Sutherland, December~16, 2026),
+Theorem~13 (\texttt{EffectiveSubspace}); cataloged in
+\texttt{Useful External Results/The-41-Announced-Theorems-in-the-Alpoge-Anonymous-Claude-Lean-Proofs.pdf}.
+\end{thebibliography}
+\end{document}
+
+

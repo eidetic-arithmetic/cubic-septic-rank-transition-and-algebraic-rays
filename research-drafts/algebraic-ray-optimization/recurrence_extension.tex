@@ -1,0 +1,245 @@
+\section{What a longer integer record decides}\label{sec:long-recurrence}
+
+A recurrence can be useful precisely when it destroys the advancing
+mode. The fixed remainder then has to be an integer. This gives an
+effective test that was absent from the slope-preserving filter of
+Proposition~\ref{prop:filter}. The extra readings in this section must
+be actual integer readings after one fixed denominator clearing.
+Products divided by a height-dependent power of the clock do not
+satisfy this requirement.
+
+\begin{lemma}[A fixed remainder after killing the clock]
+\label{rec:remainder}
+Let $\theta$ be a real algebraic number, let
+$P(X)=\sum_{j=0}^{d}p_jX^j\in\Z[X]$ satisfy $P(\theta)=0$,
+and suppose $t>0$, $C>0$, and
+\[
+ z_i=t\theta^i+b_i+e_i\in\Z,\qquad
+ |e_i|\le C t^{-1/2}\qquad(0\le i\le d+\ell-1).
+\]
+Put
+\[
+ v_i=\sum_{j=0}^{d}p_jb_{i+j},\quad
+ \delta=\max_{0\le i<\ell}\operatorname{dist}(v_i,\Z).
+\]
+If the $b_i$ are real algebraic and $\delta>0$, every such
+record satisfies the explicit bound
+\[
+                    t\le \left(\frac{C\|P\|_1}{\delta}\right)^2 .
+\]
+The number $\delta$, and a positive rational lower bound for it,
+are computable. If instead all $v_i$ are integers, then
+$t>(C\|P\|_1)^2$ forces the exact affine recurrences
+\[
+                    \sum_{j=0}^{d}p_jz_{i+j}=v_i
+                    \qquad(0\le i<\ell).
+\]
+\end{lemma}
+\begin{proof}
+The left side is an integer, the advancing term is zero, and its
+distance from $v_i$ is at most $C\|P\|_1t^{-1/2}$.
+This proves the first assertion. In the second assertion an
+integer of absolute value less than one is zero.
+For algebraic input, exact comparisons identify the nearest
+integer or integers, and root isolation gives a positive
+rational lower bound on each nonzero distance.
+\end{proof}
+
+\subsection{The exact obstruction for rational convolution filters}
+
+Here is a finite-dimensional formulation of what these tests can
+and cannot decide. Let $E$ denote forward shift of a sequence.
+Suppose the algebraic offset sequence $b=(b_i)_{i\ge0}$ is given
+by a monic homogeneous rational linear recurrence of order $s$,
+together with its first $s$ values in a specified real number
+field. The recurrence is part of the data and is proved for the
+actual offsets; fitting one to a short prefix does not establish
+the required later values. Let
+\[
+ {\cal A}_b=\{P\in\Q[X]:(P(E)b)_i\in\Q
+                         \text{ for every }i\ge0\}.
+\]
+This is a nonzero ideal of $\Q[X]$. Write $M_b$ for its monic
+generator. Thus $M_b=1$ exactly when the entire offset sequence
+is rational. The generator is effectively computable by rational
+linear algebra: expand in a field basis containing $1$, and
+annihilate the nonrational coordinates of the first $s$ shifted
+outputs. The supplied recurrence propagates those equations to
+every later index. Testing monic degrees $0,\ldots,s$ finds the
+least one.
+
+\begin{theorem}[The residual irreducible mode]\label{rec:module}
+Let $\theta$ be real irrational, let $F\in\Z[X]$ be its primitive
+minimal polynomial of degree $D$, and let $b$ and $M_b$ be as above.
+
+A rational convolution filter produces rational offsets precisely
+when its polynomial is divisible by $M_b$. Such a filter can
+preserve the advancing mode $\theta^i$ precisely when
+$F\nmid M_b$.
+
+More strongly, if $M_b\notin\{1,F/\operatorname{lc}(F)\}$, then
+one of the first $s$ values of $F(E)b$ is nonrational. Consequently
+any integer record with the explicitly bounded error
+\[
+       |z_i-t\theta^i-b_i|\le Ct^{-1/2}
+                  \qquad(0\le i<D+s)
+\]
+for $t>0$ and $C>0$ has the effective cutoff in
+Lemma~\ref{rec:remainder}, using
+$P=F$ and $\ell=s$.
+
+In the sole nontrivial remaining case
+$M_b=F/\operatorname{lc}(F)$, let $P\in\Q[X]$ satisfy
+$P(\theta)\ne0$. Then
+\[
+  P(E)b=c\theta^i+r_i\quad(c\in\R,\ r_i\in\Q\text{ for every }i)
+\]
+is possible if and only if
+\[
+               b_i=c'\theta^i+r'_i
+               \quad(c'\in\R,\ r'_i\in\Q\text{ for every }i)
+\]
+was possible already. Thus a slope-preserving rational
+convolution cannot repair this residual affine misalignment.
+\end{theorem}
+\begin{proof}
+The first assertion is the definition of the generator of
+$ {\cal A}_b$. Irreducibility of $F$ gives
+$P(\theta)\ne0$ if and only if $F\nmid P$, proving the stated
+criterion.
+
+If every value of $F(E)b$ were rational, then $M_b$ would divide
+$F$. The only monic possibilities are $1$ and
+$F/\operatorname{lc}(F)$. Moreover $F(E)b$ satisfies the same
+order-$s$ recurrence as $b$. Rationality of its first $s$ values
+would therefore imply rationality of all its values. This
+proves the bounded-window claim, after which
+Lemma~\ref{rec:remainder} applies.
+
+For the last assertion, coprimality gives $A,B\in\Q[X]$ with
+$AP+BF=1$. Since $F(E)b$ is rational, the hypothesized filtered
+identity implies
+\[
+ b=A(E)P(E)b+B(E)F(E)b
+   =cA(\theta)\theta^i+\text{a rational sequence}.
+\]
+Conversely a scalar clock shift and a rational sequence retain
+that form under any rational convolution. This proves both
+directions.
+\end{proof}
+
+The theorem is complete for the stated family of scalar
+rational convolution filters and a sufficiently long supplied
+record. It is not an impossibility theorem for other readings
+or for other arithmetic arguments. Even in the residual case,
+a rational nonintegral value of $F(E)b$ can give a cutoff; the
+module only records rationality. If those residual values are
+integral, a large record instead satisfies an exact affine
+$F$-recurrence.
+
+The residual case genuinely includes unaligned lines. Let
+$\theta$ be a real root of the irreducible polynomial
+$F=X^3-3X+1$, and put $\phi=\theta^2-2$.
+Reduction modulo $F(\theta)=0$ gives $F(\phi)=0$.
+The sequence $b_i=\phi^i$
+has $M_b=F$. Indeed $F(E)b=0$, while $b_1$ is irrational.
+It cannot have the form $c\theta^i+r_i$ with every $r_i$ rational.
+The zeroth entry would force $c\in\Q$, whereas the first would
+make $\theta^2-2-c\theta$ rational, contrary to the degree of
+$\theta$. This is an exact obstruction to rational convolution;
+no claim about all effective optimization follows from it.
+
+\subsection{Repeated modes are decidable from their fixed remainder}
+
+The tangent offset $i\theta^i$ from
+Section~\ref{sec:recurrence} was an obstruction to preserving the
+advancing mode while making the offset rational. It is not an
+obstruction once enough readings permit us to kill that mode.
+
+\begin{theorem}[An effective cutoff for every polynomial jet]
+\label{rec:jets}
+Let $\theta\ne0$ be real algebraic of degree $D\ge2$ with
+primitive minimal polynomial $F\in\Z[X]$. Let
+$p(U)\in\overline{\Q}[U]$ have real coefficients, degree $r\ge1$,
+and leading coefficient $a_r\ne0$. Suppose $t>0$, $C>0$, and
+\[
+ z_i=(t+p(i))\theta^i+e_i\in\Z,\qquad
+ |e_i|\le Ct^{-1/2}
+                    \quad(0\le i\le rD+1).
+\]
+Define
+\[
+ A=r!a_r\bigl(\theta F'(\theta)\bigr)^r,\qquad
+ \delta=\max\{\operatorname{dist}(A,\Z),
+                     \operatorname{dist}(A\theta,\Z)\}.
+\]
+Then $A\ne0$, $\delta>0$, and
+\[
+              t\le
+         \left(\frac{C\|F^r\|_1}{\delta}\right)^2
+       \le \left(\frac{C\|F\|_1^r}{\delta}\right)^2 .
+\]
+All quantities in this bound are effectively determined by the
+input. In particular $D+2$ integer readings suffice for the
+tangent offset $p(i)=i$.
+\end{theorem}
+\begin{proof}
+For any polynomial $q$,
+\[
+ F(E)(\theta^i q(i))
+       =\theta^i\sum_{j=0}^{D}f_j\theta^j q(i+j).
+\]
+Because $F(\theta)=0$, this reduces the degree of a nonconstant
+$q$ by one. Its leading coefficient is multiplied by
+$(\deg q)\theta F'(\theta)$. Iterating $r$ times gives the
+exact identity
+\[
+             F(E)^r(\theta^i p(i))=A\theta^i.
+\]
+The advancing term $t\theta^i$ is killed at the first application.
+Separability gives $F'(\theta)\ne0$, hence $A\ne0$.
+The two values $A$ and $A\theta$ cannot both be integers:
+their nonzero ratio would make $\theta$ rational.
+Apply Lemma~\ref{rec:remainder} with $P=F^r$ and $\ell=2$.
+\end{proof}
+
+For an entirely explicit example, take $\theta=2^{1/7}$ and
+$p(i)=i$. Since $F=X^7-2$, the two remainders are $14$ and
+$14\theta$. The rational inequalities
+\[
+              (309/280)^7<2<(31/28)^7
+\]
+give $15.45<14\theta<15.5$, so
+$\operatorname{dist}(14\theta,\Z)>9/20$.
+Every integer record satisfying
+\[
+             |z_i-(t+i)2^{i/7}|\le Ct^{-1/2},
+                         \qquad 0\le i\le8,
+\]
+therefore has $t<(20C/3)^2$.
+For a degree-nine generator, eleven actual integer readings
+settle the corresponding first-order jet. The original
+seven-reading degree-nine record is shorter, so this result
+does not silently remove its affine hypothesis.
+
+There is also a height bound on this cutoff. If $\theta$ and
+$a_r$ lie in a number field of degree $\kappa$, put
+$H=\max\{h(A),h(A\theta)\}$ for absolute logarithmic height.
+For one of $\alpha=A,A\theta$ the nearest-integer difference
+is nonzero. If $k$ is that nearest integer, then
+\[
+ h(\alpha-k)\le(\kappa+1)h(\alpha)+\log4,
+ \qquad
+ |\alpha-k|\ge e^{-\kappa h(\alpha-k)}.
+\]
+It follows that
+\[
+ \log t\le
+ 2\log C+2r\log\|F\|_1+
+                 2\kappa(\kappa+1)H+2\kappa\log4.
+\]
+This is an elementary norm estimate, not a Roth or Subspace
+Theorem input. Rational additional offsets can be subtracted
+beforehand after a fixed common denominator clearing; that
+fixed scaling must also be charged to $C$ and to the polynomial
+jet.

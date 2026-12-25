@@ -1,0 +1,544 @@
+\section{What differences of low points actually certify}
+\label{df:section}
+
+Two points close to the same critical line can be subtracted without
+knowing the affine center.  This removes the alignment obstruction from
+the \emph{difference}.  The error in that difference, however, is
+controlled by the earlier absolute height, whereas its new clock is the
+gap between the two heights.  Keeping these two quantities separate
+gives effective exclusion intervals and sparse counts.  It does not,
+by itself, give a last possible low point.
+
+We first extract a quantitative improvement from the homogeneous
+three-row argument of \cite{tools}.  The proof is included because the
+improvement, and especially the deficient ranks, determine the exact
+strength of the subtraction method.
+
+\subsection{An effective exponent below one half}
+
+\begin{theorem}[Strict power readings]
+\label{df:strict}
+Let $m\ge5$, let $\theta$ have primitive integral minimal polynomial
+$F$, and put
+\[
+ D=\deg F,\qquad 4\le D<3m/2,\qquad
+ H=\max(1,\|F\|_\infty),\qquad h=\log(3+H).
+\]
+There is an explicitly computable $0<c\le1$, with
+$\log(1/c)\le\operatorname{poly}(m)h$, such that for every integer
+$T\ge1$ and integers $z_1,\ldots,z_m$,
+\begin{equation}
+\label{df:homogeneous-bound}
+ \delta=\max_{1\le i\le m}|z_i-T\theta^i|
+ \ \ge\ cT^{-\kappa},
+ \qquad \kappa=\frac{D-1}{2D+1}<\frac12.
+\end{equation}
+No Thue estimate or effective Roth hypothesis is used here.
+\end{theorem}
+
+\begin{proof}
+Set $z_0=T$, $R=H+2$, and
+\[
+ \Lambda=H^{-m}\bigl((m+1)R^m\bigr)^{-(D-1)}.
+\]
+For an integral polynomial $P$ of degree at most $m$ with
+$P(\theta)\ne0$, the nonzero integral resultant gives
+\begin{equation}
+\label{df:liouville}
+ |P(\theta)|\ge\Lambda\|P\|_\infty^{1-D}.
+\end{equation}
+Indeed every conjugate of $\theta$ has modulus less than $R$.
+In the product formula for $\operatorname{Res}(F,P)$, the leading
+coefficient contributes at most $H^m$, and each other factor at most
+$(m+1)\|P\|_\infty R^m$.
+
+It suffices to treat $0<\delta\le1$.  The case $\delta>1$ follows
+after decreasing $c$ below one, and $\delta=0$ is impossible since
+$\theta$ is irrational.  Consider
+\[
+ {\cal H}_k=(z_{i+j})_{0\le i<k,\ 0\le j\le m+1-k}
+ \qquad(k=2,3).
+\]
+Each matrix is a rank-one matrix with entries of modulus at most
+$TR^m$, plus an error matrix with entries of modulus at most $\delta$.
+In an expanded $k$-minor, a nonzero term uses at most one column of
+the rank-one part.  Consequently
+\begin{equation}
+\label{df:minor-bound}
+ |\hbox{$k$-minor}|\le C_kT\delta^{k-1},
+ \qquad C_2=6R^m,\quad C_3=24R^m.
+\end{equation}
+
+Suppose first that $\mathcal{H}_3$ has rank three.  There is a nonzero
+integral relation among its first four columns with coefficient
+height at most $C_3T\delta^2$.  This statement also covers the case
+when those four columns have rank less than three: take a maximal
+independent subset among them, extend it to a three-column basis
+using other columns, and apply Cramer's rule to another column among
+the first four.  The coefficients along the extra basis columns
+vanish; all remaining coefficients are three-minors of the full
+matrix.  Applying the relation to the first row gives a nonzero
+polynomial $P$ of degree at most three, of height
+$A\le C_3T\delta^2$, for which
+\[
+ |P(\theta)|\le4A\delta/T.
+\]
+It is nonzero at $\theta$, since $D\ge4$.  Equation
+\eqref{df:liouville} therefore yields
+\begin{equation}
+\label{df:rank-three}
+ \delta^{2D+1}\ge \frac{\Lambda}{4C_3^D}T^{1-D}.
+\end{equation}
+
+Suppose next that $\mathcal{H}_3$ has rank at most two but
+$\mathcal{H}_2$ has rank two.  A primitive integral triple gives
+\[
+ a_0z_j+a_1z_{j+1}+a_2z_{j+2}=0\qquad(0\le j\le m-2).
+\]
+Write $P=a_0+a_1X+a_2X^2$, $A=\|P\|_\infty$, and $s=m-2$.
+The $s$ coefficient rows of
+\[
+ P,XP,\ldots,X^{s-1}P
+\]
+are vectors of length $m$.  They are independent modulo every prime,
+because $P$ is primitive and multiplication by a nonzero polynomial
+over a field is injective.  Their maximal minors have gcd one.
+Their rational annihilator is precisely the two-dimensional row
+space of $\mathcal{H}_2$.  Its two-minors are therefore a common
+nonzero \emph{integer} multiple, up to signs, of the complementary
+shifted minors.
+
+At least one shifted minor has modulus at least $(A/4)^s$.
+If $|a_0|\ge A/4$ or $|a_2|\ge A/4$, the leftmost or rightmost
+square suffices.  Otherwise $|a_1|=A$, and the central
+tridiagonal determinants satisfy
+\[
+ D_0=1,\qquad D_1=a_1,\qquad
+ D_j=a_1D_{j-1}-a_0a_2D_{j-2}.
+\]
+Since $|a_0a_2|<A^2/16$, induction gives
+$|D_j|\ge(A/2)|D_{j-1}|$.  Thus
+\[
+ A^s\le4^sC_2T\delta,\qquad
+ |P(\theta)|\le3A\delta/T.
+\]
+Combining these inequalities with \eqref{df:liouville} gives
+\begin{equation}
+\label{df:rank-two}
+ \delta^{D+s}\ge
+ (\Lambda/3)^s(4^sC_2)^{-D}T^{s-D}.
+\end{equation}
+The resulting exponent is
+\[
+ \kappa_2=\frac{D-m+2}{D+m-2}.
+\]
+It is at most $\kappa$: the sign of $\kappa-\kappa_2$ is the sign
+of $3m-8-D$, nonnegative for $m\ge5$ and integral $D<3m/2$.
+If $\kappa_2$ is negative, this rank is more restrictive still.
+
+Finally, if $\mathcal{H}_2$ has rank one, its second row is $a/b$
+times its first, where $\gcd(a,b)=1$ and $b>0$.  Hence
+\[
+ z_i=T(a/b)^i,\qquad b^m\mid T.
+\]
+The homogenization $F^{\mathrm{hom}}(a,b)$ is a nonzero integer.
+Because $|a/b-\theta|\le\delta/T\le1$, a derivative bound gives
+\[
+ 1\le |F^{\mathrm{hom}}(a,b)|
+ \le C_F b^D\delta/T,\qquad
+ C_F=D(D+1)HR^{D-1}.
+\]
+It follows that
+\begin{equation}
+\label{df:rank-one}
+ \delta\ge C_F^{-1}T^{1-D/m}.
+\end{equation}
+Here $\kappa_1=D/m-1\le\kappa$, since
+$3m-2D-1\ge0$ under the integral strict inequality $2D<3m$.
+
+For a completely explicit choice, take $c$ to be the minimum of
+\[
+ 1,\quad C_F^{-1},\quad
+ \left(\frac{\Lambda}{4C_3^D}\right)^{1/(2D+1)},\quad
+ \left((\Lambda/3)^s(4^sC_2)^{-D}\right)^{1/(D+s)}.
+\]
+Equations \eqref{df:rank-three}--\eqref{df:rank-one} prove the
+claim.  Their formulas also give the asserted logarithmic bound.
+\end{proof}
+
+\subsection{Exclusion intervals for an arbitrary affine center}
+
+\begin{theorem}[Difference gap and count]
+\label{df:gap}
+Use the data and constants of Theorem~\ref{df:strict}.
+Fix any $\beta=(\beta_1,\ldots,\beta_m)\in\R^m$ and $E\ge1$.
+Consider integral records $(n,z_1,\ldots,z_m)$ satisfying
+\begin{equation}
+\label{df:affine-tube}
+ n\ge n_0\ge1,\qquad
+ |z_i-\theta^i n-\beta_i|\le E n^{-1/2}.
+\end{equation}
+If two such records have clocks $n_1<n_2$, then
+\begin{equation}
+\label{df:gap-formula}
+ n_2-n_1\ge A n_1^p,\qquad
+ A=\left(\frac{c}{2E}\right)^{1/\kappa},\qquad
+ p=\frac1{2\kappa}=\frac{2D+1}{2D-2}>1.
+\end{equation}
+Put $\rho=(p+1)/2$ and choose
+\[
+ N_*=\max\{n_0,2,(2E+1)^2,A^{-2/(p-1)}\}.
+\]
+For $X\ge N_*$, the number of such records with clock in $[N_*,X]$
+is at most
+\begin{equation}
+\label{df:strict-count}
+ 1+\left\lfloor
+ \frac{\log(\log X/\log N_*)}{\log\rho}
+ \right\rfloor .
+\end{equation}
+In particular this number is $O_{m,D,\theta,E}(\log\log X)$.
+No algebraicity assumption on $\beta$ is needed.
+\end{theorem}
+
+\begin{proof}
+Let $q=n_2-n_1$.  The difference of the two records is integral
+and has homogeneous error at most
+\begin{equation}
+\label{df:subtraction-error}
+ E(n_1^{-1/2}+n_2^{-1/2})\le2E n_1^{-1/2}.
+\end{equation}
+Theorem~\ref{df:strict} bounds this error below by $cq^{-\kappa}$,
+which gives \eqref{df:gap-formula}.
+
+Above $N_*$, every coordinate in \eqref{df:affine-tube} lies
+in an interval of length less than one, so a clock gives at most
+one integral record.  Also $An^p\ge n^\rho$ there.
+For successive clocks, therefore, $n_{j+1}\ge n_j^\rho$.
+Taking logarithms repeatedly gives
+$\log n_j\ge\rho^{j-1}\log N_*$, which proves
+\eqref{df:strict-count}.
+\end{proof}
+
+\begin{remark}[What the subtraction has paid]
+\label{df:price}
+The new clock in \eqref{df:subtraction-error} is $q$, but the
+error is governed by $n_1$.  When $q$ is much larger than $n_1$,
+one cannot retain a fixed constant in front of $q^{-1/2}$.
+The certified conclusion is an interval \emph{without another
+point after a known point}, of length $An_1^p$.  It is not an
+upper bound for the next possible point.
+\end{remark}
+
+Here is the direct connection with the critical line of the
+optimization problem.  Suppose
+\[
+ x=a+td+e,\qquad \|e\|\le C t^{-1/2},
+\]
+and rational linear readings satisfy $L_i(d)=\theta^i$,
+$L_0(d)=1$.  Clear their denominators by a positive integer $M$,
+and set
+\[
+ n=ML_0(x),\qquad z_i=ML_i(x),\qquad
+ \beta_i=M\bigl(L_i(a)-\theta^iL_0(a)\bigr).
+\]
+For sufficiently large $t$, one has $n\asymp Mt>0$, and these
+integers satisfy \eqref{df:affine-tube}, with an effective new $E$.
+Thus the difference theorem does not require rational affine
+alignment.  When counting original lattice points, the clock is
+injective sufficiently far out: equal clocks give
+$t_2-t_1=O(t_1^{-1/2})$, and hence
+$x_2-x_1=O(t_1^{-1/2})$.  An integral difference with norm less
+than one is zero.  All these thresholds follow effectively
+from the supplied tube and reading constants.
+
+\subsection{The equality case and the two-field alternative}
+
+The endpoint of the homogeneous power theorem and the two-field
+theorem remain useful after subtraction, but their quantitative
+forms should be distinguished.
+
+\begin{proposition}[An endpoint gap from the Thue bound]
+\label{df:endpoint}
+Let $m\ge6$ be even and let $\theta$ have primitive integral minimal
+polynomial $F$ of degree $D=3m/2$, with $H,h$ as above.
+The unconditional endpoint
+estimate in \cite{tools}, using the effective Thue bound
+\cite{bg}, implies computable constants $c>0$ and
+$0<\kappa<1/2$ for which \eqref{df:homogeneous-bound} holds.
+Consequently the difference and counting conclusions of
+Theorem~\ref{df:gap} hold with $p=1/(2\kappa)>1$.
+The improvement over $1/2$ may be very small.
+\end{proposition}
+
+\begin{proof}
+The cited homogeneous estimate supplies a computable
+$A_0\le\exp(\operatorname{poly}(m)h)$, enlarged so that $A_0\ge4$,
+with
+\[
+ \log T\le A_0(B+1)
+\]
+whenever all errors are at most $e^B T^{-1/2}$ and $B\ge1$.
+Put
+\[
+ \kappa=\frac12-\frac1{A_0},\qquad Q_0=e^{2A_0},
+ \qquad B=\max\{1,\log(\delta\sqrt T)\}.
+\]
+If $T>Q_0$, the choice $B=1$ is impossible.  Substitution gives
+\[
+ \delta\ge e^{-1}T^{-\kappa}.
+\]
+For the remaining $T$, the first-coordinate Liouville bound
+\[
+ |z_1-T\theta|\ge C_F^{-1}T^{1-D}
+\]
+suffices.  To see this without another Diophantine input, if
+$|z_1/T-\theta|\le1$, the nonzero rational number $F(z_1/T)$
+has denominator dividing $T^D$, and the derivative bound used
+in \eqref{df:rank-one} applies.  If the distance exceeds one,
+the inequality is immediate.  Thus the claimed bound holds
+at all $T\ge1$ with
+\[
+ c=\min\{e^{-1},C_F^{-1}Q_0^{1-D}\}.
+\]
+The proof of Theorem~\ref{df:gap} now applies verbatim.
+\end{proof}
+
+\begin{proposition}[Two cubic fields give a refined sparse count]
+\label{df:two-fields}
+Let $\theta_1,\theta_2$ be real cubic numbers of signature $(1,1)$
+generating distinct fields, with minimal-polynomial logarithmic
+coefficient heights at most $h\ge1$.  There are effective constants
+$A\ge4$ and $0<c\le1$, depending only on this data, such that for
+two integral triples with common exact clock $T\ge1$,
+\begin{equation}
+\label{df:two-field-lower}
+ \max_{i=1,2;\ j=1,2}|z_{ij}-\theta_i^jT|
+ \ge cT^{-1/2}
+ \exp\!\left(\frac{\log T}{A\log(2+\log T)}\right).
+\end{equation}
+One can take $A\le e^{O(h)}$.
+
+For two corresponding affine triples with a common integer clock
+$n\ge n_0\ge1$ and errors at most $En^{-1/2}$, $E\ge1$, put
+\[
+ L=2\log(2E/c),\qquad U_*=16A^2(L+1)^2.
+\]
+If two clocks satisfy $n_2>n_1\ge e^{U_*}$, then
+\begin{equation}
+\label{df:two-field-gap}
+ \log n_2\ge\log n_1+
+ \frac{\log n_1}{A\log(2+\log n_1)}.
+\end{equation}
+Above a computable starting threshold, the number of records with
+clock at most $X$ is $O_{h,E}((\log\log X)^2)$.
+\end{proposition}
+
+\begin{proof}
+Keep the inequality in the proof of the two-clock theorem
+of \cite{tools} before its final simplification to a square.
+The unit reduction and the lower bound for a nontrivial product
+minus one \cite{matveev} give
+\begin{equation}
+\label{df:retained-log}
+ \log T\le A(1+B)\log(2+\log T)
+\end{equation}
+when the errors are at most $e^BT^{-1/2}$, $B\ge1$.
+The preparatory alternatives $\log T=O(h+B)$ are absorbed by
+enlarging $A$, still with $A\le e^{O(h)}$.  This is the same
+classical logarithmic-form input as in the original theorem.
+
+Take $U_0=16A^2$, $Q_0=e^{U_0}$, and
+$B=\max\{1,\log(\delta\sqrt T)\}$, where $\delta$ is the maximum
+error.  For $T>Q_0$, $B=1$ is impossible in
+\eqref{df:retained-log}, and hence
+\[
+ \delta\ge e^{-1}T^{-1/2}
+ \exp\!\left(\frac{\log T}{A\log(2+\log T)}\right).
+\]
+For $T\le Q_0$, let $C_1$ be the derivative constant for the
+minimal polynomial of $\theta_1$ used in the preceding proof.
+The cubic Liouville bound gives $\delta\ge C_1^{-1}Q_0^{-2}$.
+As $A\ge4$, the factor
+\[
+ T^{-1/2}\exp\!\left(\frac{\log T}{A\log(2+\log T)}\right)
+\]
+is at most one for $T\ge1$.  Thus \eqref{df:two-field-lower}
+holds everywhere with
+$c=\min\{e^{-1},C_1^{-1}Q_0^{-2}\}$.
+
+Subtract two affine records and put
+$q=n_2-n_1$, $u=\log n_1$, and $v=\log q$.
+Equation \eqref{df:subtraction-error} and
+\eqref{df:two-field-lower} imply
+\begin{equation}
+\label{df:log-gap-intermediate}
+ v-u\ge \frac{2v}{A\log(2+v)}-L.
+\end{equation}
+For $u\ge U_*$ this first gives $v\ge u-L\ge u/2$.
+If $v<u$, the positive term on the right is at least
+$u/(A\log(2+u))\ge2L$, a contradiction.  Thus $v\ge u$.
+Monotonicity of $v/\log(2+v)$ in
+\eqref{df:log-gap-intermediate} then gives
+\[
+ v\ge u+\frac{u}{A\log(2+u)}.
+\]
+The threshold assertion follows from
+$\log(2+u)\le\sqrt u$ for $u\ge4$ and the definition of $U_*$.
+Since $\log n_2=\log(n_1+q)\ge v$, this proves
+\eqref{df:two-field-gap}.
+
+For completeness, choose
+\[
+ N_*=\max\{n_0,e^{U_*},(2E+1)^2\}
+\]
+so that each clock permits at most one record.  For successive
+clocks write $w_j=\log\log n_j$.  By
+$\log(1+x)\ge x/2$ for $0\le x\le1$ and
+$\log(2+u)\le2\log u$ for $u\ge4$,
+\[
+ w_{j+1}-w_j\ge\frac1{4Aw_j},\qquad
+ w_{j+1}^2-w_j^2\ge\frac1{2A}.
+\]
+For $X\ge N_*$ the number of records is therefore at most
+\[
+ 1+\left\lfloor
+ 2A\bigl((\log\log X)^2-(\log\log N_*)^2\bigr)
+ \right\rfloor .
+\]
+\end{proof}
+
+The use of a common exact clock in
+Proposition~\ref{df:two-fields} causes no hidden alignment
+assumption when taking differences sufficiently far out.
+If the original two rational clocks have the same slope one,
+their difference on the tube is a fixed real constant plus
+$O(t^{-1/2})$, and, after clearing denominators, is an integer.
+If arbitrarily large records exist, this integer is eventually
+constant.  Differences of sufficiently large records therefore
+have equal exact clocks.  When the fixed offset is algebraic,
+the threshold is effective: if it is not integral, isolate its
+positive distance from the integers and the tube ends; if it
+is integral, error less than $1/2$ forces equality.
+
+\subsection{The full linear field gives a stronger norm estimate}
+
+\begin{proposition}[Full-field linear readings]
+\label{df:full-field}
+Suppose rational linear readings on the ray give a basis
+$b_0=1,b_1,\ldots,b_{D-1}$ of a number field $K\subset\R$ of
+degree $D\ge2$.  For integral homogeneous readings
+\[
+ z_0=T\ge1,\qquad |z_j-Tb_j|\le\delta\quad(1\le j<D),
+\]
+there is an effective constant $c>0$ such that
+\[
+ \delta\ge cT^{-1/(D-1)}.
+\]
+For arbitrary affine centers and errors $En^{-1/2}$, differences
+therefore have the gap
+\[
+ n_2-n_1\ge c' n_1^{(D-1)/2}.
+\]
+It is superlinear when $D>3$.
+\end{proposition}
+
+\begin{proof}
+Let $b_j^\vee$ be the trace-dual basis and form
+$\gamma=\sum_jz_jb_j^\vee$.  Its embeddings solve
+\[
+ \sum_\sigma \sigma(b_j)\sigma(\gamma)=z_j.
+\]
+The embedding matrix is invertible.  At the chosen real
+embedding, $\gamma=T+O(\delta)$; at every other embedding,
+$\sigma(\gamma)=O(\delta)$, with effective constants depending
+only on the basis.  A fixed positive integer $M$ clears the
+denominators of all $b_j^\vee$ into the ring of integers.
+Moreover $\gamma\ne0$, since $\Tr(\gamma)=z_0=T$.
+For $\delta\le1$, norm integrality therefore gives
+\[
+ 1\le|\Nm(M\gamma)|\le C T\delta^{D-1}.
+\]
+The case $\delta>1$ is immediate after decreasing $c$.
+Subtraction and \eqref{df:subtraction-error} give the final gap.
+\end{proof}
+
+This is the classical norm argument applied to differences.
+Its hypothesis is that the \emph{linear} reading space equals
+$K$.  The statement $V^k=K$ supplied by bounded product recovery
+does not establish that hypothesis: multiplication must first
+be charged for its change in the error.  At degree three the
+norm estimate is exactly at exponent $1/2$, so it supplies no
+superlinear difference gap.  This is consistent with the role
+of units in the original rank-three optimization argument.
+
+\subsection{A sharp boundary for the information used}
+
+\begin{proposition}[Shrinking tubes can contain infinitely many points]
+\label{df:real-center}
+Fix $m=5$ and $\theta=2^{1/7}$.  For every $E>0$ there exists
+a real affine center $\beta\in\R^5$ for which
+\eqref{df:affine-tube} has infinitely many integral records.
+Their successive clocks can be required to exceed any prescribed
+successive lower bounds.  The center can be chosen not to be an
+algebraic tuple.
+\end{proposition}
+
+\begin{proof}
+Eisenstein's criterion at $2$ makes $X^7-2$ irreducible.
+The numbers $1,\theta,\ldots,\theta^5$ are therefore rationally independent.
+Thus every tail of
+\[
+ n(\theta,\ldots,\theta^5)\pmod{\Z^5}
+\]
+is dense in the torus.  One can see the density directly:
+for each nonzero $k\in\Z^5$, the number
+$k_1\theta+\cdots+k_5\theta^5$ is irrational, and the normalized
+geometric sums of
+$\exp(2\pi i n(k_1\theta+\cdots+k_5\theta^5))$ tend to zero.
+Approximation of continuous functions by trigonometric
+polynomials gives equidistribution, and hence tail density.
+
+Choose a large $n_1$ and a small closed ball centered at a lift
+$b_1$ of its torus point, of radius less than
+$En_1^{-1/2}/4$.  Given the $j$th ball, tail density supplies
+an arbitrarily large $n_{j+1}$ whose lifted torus point
+$b_{j+1}$ lies in its interior.  Choose the new clock large
+enough and a new closed ball centered there, of radius less
+than $En_{j+1}^{-1/2}/4$, lying inside the preceding ball.
+The clocks may also be required to satisfy any given successive
+lower bounds.  The nested balls have a unique common point $b$.
+Writing
+\[
+ b_j=n_j(\theta,\ldots,\theta^5)-p_j,\qquad p_j\in\Z^5,
+\]
+and setting $\beta=-b$, one obtains
+\[
+ \|p_j-n_j(\theta,\ldots,\theta^5)-\beta\|
+   =\|b-b_j\|<En_j^{-1/2}.
+\]
+Finally enumerate the countable set of algebraic tuples.
+At stage $j$, choose the next ball inside an open portion of
+the current ball avoiding the $j$th such tuple.  Tail density
+still permits this choice.  The limit then avoids every
+algebraic tuple.
+\end{proof}
+
+The direction in Proposition~\ref{df:real-center} satisfies
+all degree conditions of Theorem~\ref{df:strict}, so its
+homogeneous arithmetic exclusion and all the difference gaps
+remain valid.  The counterexample identifies exactly what
+those data fail to control: very sparse returns to a specially
+chosen affine target.
+
+It is \emph{not} a counterexample with an algebraic center
+arising from rational cubic optimization.  In that setting
+the arithmetic origin of the center remains additional
+information.  An absolute stopping theorem must use that
+information, or another constraint that governs an isolated
+late occurrence.  Pairwise exclusion alone cannot exclude
+even a single late point.  Accordingly these results certify
+large empty intervals after known low points and quantify
+how sparse later points must be; they do not replace the
+separate investigation of first-point selection.
+

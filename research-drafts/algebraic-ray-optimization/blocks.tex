@@ -1,0 +1,527 @@
+\section{When the lower terms force their own affine clocks}
+\label{sec:blocks}
+\label{bl:section}
+
+The alignment condition can be removed completely for a family with an
+unbounded number of variables and exponentially large field degree.
+The reason is more specific than field recovery.  Every rational quadratic
+vanishing at the ray decomposes into polars of its ternary norm blocks.
+The remaining critical linear term then vanishes identically.  Different
+blocks acquire different rational clocks; the full critical line need not
+contain a rational point.
+
+Let $r\ge2$, let $p_1,\ldots,p_r$ be distinct primes different from $3$,
+and let $\lambda_1,\ldots,\lambda_r$ be positive rational numbers.  Write
+\[
+ \theta_i=p_i^{-1/3},\qquad
+ N_i(x,y,z)=x^3+p_i y^3+p_i^2z^3-3p_i xyz,
+\]
+and use the ordinary coordinates
+\begin{equation}\label{bl:top}
+ X=(x,y_1,z_1,\ldots,y_r,z_r),\qquad
+ C(X)=\sum_{i=1}^r\lambda_iN_i(x,y_i,z_i).
+\end{equation}
+The optimization domain in this section is $\N^{2r+1}$, where $0\in\N$.
+The lower homogeneous terms $Q,L,c$ in $f=C+Q+L+c$ are arbitrary and
+rational.  By the arithmetic--geometric mean inequality, $C\ge0$ on the
+orthant, and its nonzero zeros there form exactly the strictly interior ray
+\begin{equation}\label{bl:direction}
+ \R_{>0}d,\qquad
+ d=(1,\theta_1,\theta_1^2,\ldots,\theta_r,\theta_r^2).
+\end{equation}
+Indeed equality in the $i$th summand requires
+$x=p_i^{1/3}y_i=p_i^{2/3}z_i$.  When $x=0$, these conditions force $X=0$.
+
+\subsection{The complete kernel of the quadratic evaluation}
+
+\begin{lemma}[Independent blocks and their vanishing quadrics]
+\label{bl:kernel}
+The field $K=\Q(\theta_1,\ldots,\theta_r)$ has degree $3^r$, and the
+monomials $\prod_i\theta_i^{e_i}$, $0\le e_i\le2$, form a rational basis.
+In particular the coordinates of $d$ are rationally independent.
+The rational quadratic forms vanishing at $d$ have the following basis of
+$3r$ members:
+\begin{align*}
+ P_{i0}&=x^2-p_i y_i z_i, &
+ P_{i1}&=y_i^2-xz_i, &
+ P_{i2}&=p_i z_i^2-xy_i \qquad(1\le i\le r).
+\end{align*}
+Consequently, for every rational quadratic $Q$ with $Q(d)=0$, there are
+unique rational triples $b_i=(b_{i0},b_{i1},b_{i2})$ such that
+\begin{equation}\label{bl:polars}
+ Q(X)=-\sum_i\lambda_iD_{b_i}N_i(x,y_i,z_i).
+\end{equation}
+These triples are computable by rational linear algebra in polynomial bit
+time in the displayed data.
+\end{lemma}
+
+\begin{proof}
+Adjoin the cube roots of the primes successively.  The preceding
+compositum is unramified at the next prime $p_i$: its generating cubic
+discriminants are supported on $3$ and the preceding primes, and a
+compositum of unramified local extensions remains unramified.  Thus the
+normalized valuation of $p_i$ at a prime above it is one.  If an element of
+the preceding field cubed to $p_i$, its valuation would be $1/3$, which is
+impossible.  A cubic polynomial is reducible only if it has a root, so
+$T^3-p_i$ is irreducible over that field.  Each step therefore multiplies
+the degree by three, proving the basis assertion.
+
+Evaluation of quadrics at $d$ has image with basis consisting of $1$, the
+$2r$ individual readings $\theta_i,\theta_i^2$, and the four products
+$\theta_i^a\theta_j^b$ for each $i<j$, $a,b\in\{1,2\}$.  The tensor basis
+just proved makes these independent.  The image has dimension
+\[
+ 1+2r+4\binom r2=2r^2+1,
+\]
+whereas the space of quadrics in $2r+1$ variables has dimension
+$(2r+1)(r+1)$.  Its kernel therefore has dimension $3r$.  The displayed
+$P_{ij}$ vanish at $d$ and are independent: the monomials $y_i z_i,y_i^2$
+and $z_i^2$ respectively distinguish their coefficients.  They are the
+whole kernel.
+
+Finally
+\[
+ \partial_xN_i=3P_{i0},\qquad
+ \partial_yN_i=3p_iP_{i1},\qquad
+ \partial_zN_i=3p_iP_{i2}.
+\]
+If $Q=\sum_{i,j}q_{ij}P_{ij}$, take
+\[
+ b_{i0}=-\frac{q_{i0}}{3\lambda_i},\qquad
+ b_{i1}=-\frac{q_{i1}}{3\lambda_i p_i},\qquad
+ b_{i2}=-\frac{q_{i2}}{3\lambda_i p_i}.
+\]
+All computations and coefficient sizes are polynomial in the input.
+\end{proof}
+
+This kernel is larger than the space of global polar derivatives of $C$.
+That latter space has dimension $2r+1$: the $y_i,z_i$ derivatives are
+independent, and the one $x$ derivative adds an independent combination of
+the $P_{i0}$.  The quotient has dimension $r-1$.  It records the freedom
+to shift the clock in different blocks independently.  Requiring one
+rational translation of the whole cubic would discard exactly this useful
+freedom.
+
+\begin{proposition}[Criticality forces separate rational clocks]
+\label{bl:critical}
+Assume $Q(d)=0$, and take the triples from Lemma~\ref{bl:kernel}.
+There are an effectively computable rational linear form $R$ and rational
+constant $c'$ for which the exact polynomial identity
+\begin{equation}\label{bl:completed}
+ f(X)=\sum_i\lambda_iN_i\big((x,y_i,z_i)-b_i\big)+R(X)+c'
+\end{equation}
+holds.  The minimum of the transverse coefficient $g_d$ is precisely
+$R(d)$.  If this minimum is zero, then $R=0$ identically.  In that case the
+critical line has, in each block, the rational affine readings
+\begin{equation}\label{bl:clocks}
+ Z_{i0}=x-b_{i0},\qquad Z_{i1}=y_i-b_{i1},\qquad
+ Z_{i2}=z_i-b_{i2},
+ \qquad Z_{ij}=\theta_i^jZ_{i0}\ \text{on the line}.
+\end{equation}
+Every $Z_{i0}$ has slope one along $d$.
+\end{proposition}
+
+\begin{proof}
+Write $N_i(u)=B_i(u,u,u)$ with $B_i$ its symmetric polarization.  Set
+\[
+ R(X)=L(X)-3\sum_i\lambda_iB_i(b_i,b_i,(x,y_i,z_i)),
+ \qquad c'=c+\sum_i\lambda_iN_i(b_i).
+\]
+Expansion of each translated cubic proves \eqref{bl:completed}.
+Put $d_i=(1,\theta_i,\theta_i^2)$ and
+$H_i(u,u)=3B_i(d_i,u,u)$.  The form $H_i$ is positive semidefinite with
+kernel $\R d_i$, either by the norm factorization below or by expansion
+at its isolated nonnegative zero.  The coefficient of $t$ in $f(td+y)$ is
+\begin{equation}\label{bl:g}
+ g_d(y)=\sum_i\lambda_iH_i(y^{[i]}-b_i,y^{[i]}-b_i)+R(d),
+\end{equation}
+where $y^{[i]}=(y_0,y_{i,1},y_{i,2})$ retains the shared coordinate.
+The squares attain zero simultaneously.  For any real $s$, take
+\begin{equation}\label{bl:line}
+ y_0=s,\quad
+ y_{i,1}=b_{i1}+\theta_i(s-b_{i0}),\quad
+ y_{i,2}=b_{i2}+\theta_i^2(s-b_{i0}).
+\end{equation}
+Thus the minimum of \eqref{bl:g} is $R(d)$, with no compatibility loss
+between the blocks.  If $R(d)=0$, rational independence of the coordinates
+of $d$ implies that every coefficient of $R$ is zero.
+Formula~\eqref{bl:line} now gives \eqref{bl:clocks}.
+\end{proof}
+
+\subsection{The arithmetic estimate used by the clocks}
+
+For completeness we give the pure-cubic version of the two-clock estimate
+from \cite[the section on two cubic clocks]{tools}.  The quantitative
+input is the classical lower bound for a nontrivial product of powers
+minus one \cite{matveev}.  The argument does not use an effective
+subspace theorem or any of the additional arithmetic principles appearing
+elsewhere in the repository.
+
+\begin{lemma}[Two pure-cubic clocks]
+\label{bl:two-clocks}
+Let $p,q$ be distinct primes different from $3$, put
+$\vartheta_1=p^{-1/3}$ and $\vartheta_2=q^{-1/3}$, and write
+$h=\log(3+\max\{p,q\})$.  Suppose $B\ge1$, $T\ge2$, and there are
+integer triples $z_{ij}$, $i=1,2$, $0\le j\le2$, satisfying
+\[
+ |z_{i0}-T|\le e^B,\qquad
+ |z_{ij}-\vartheta_i^jz_{i0}|\le e^BT^{-1/2}
+ \quad(j=1,2).
+\]
+There is an absolute effective constant $A$ such that
+\begin{equation}\label{bl:two-bound}
+ \log T\le e^{Ah}(1+B)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $p_1=p,p_2=q$, $\alpha_i=p_i^{1/3}$ and $K_i=\Q(\alpha_i)$.
+The trace-dual construction has an especially simple expression here:
+\[
+ \gamma_i=\frac{z_{i0}+\alpha_i z_{i1}+\alpha_i^2z_{i2}}3\in K_i.
+\]
+Then $3\gamma_i$ is an algebraic integer.  At the real place,
+$\gamma_i=z_{i0}+O(e^{O(h+B)}T^{-1/2})$.  At either nonreal place the
+main terms cancel by $1+\omega+\omega^2=0$, so the corresponding
+absolute value is at most $e^{O(h+B)}T^{-1/2}$.  We may assume
+$\log T$ exceeds a sufficiently large absolute multiple of $h+B$;
+otherwise \eqref{bl:two-bound} already follows.  In particular both
+$\gamma_i$ are positive and comparable to $T$.  Their norms satisfy
+\begin{equation}\label{bl:norm-budget}
+ \frac1{27}\le |\Nm_{K_i/\Q}\gamma_i|\le e^{O(h+B)}.
+\end{equation}
+
+We spell out the weak effective unit bound needed here.  The discriminant
+of $K_i$ is at most $27p_i^2$.  In its Minkowski embedding, a symmetric
+box with side scales $A_0e^a,A_0e^{-a/2},A_0e^{-a/2}$ contains a nonzero
+algebraic integer when $A_0=e^{O(h)}$ is chosen sufficiently large.
+That integer has norm at most $e^{O(h)}$ and real absolute value between
+$e^{a-O(h)}$ and $e^{a+O(h)}$: the upper bound comes from the box and
+the lower bound from its nonzero integral norm.  There are at most
+$e^{O(h)}$ ideals of these norms, since their underlying rank-three
+integer subgroups are counted by Hermite normal forms of bounded index.
+Choose more boxes than this count, with the parameters $a$ spaced by a
+sufficiently large multiple of $h+1$.  Two resulting principal ideals
+coincide.  The quotient of their generators, squared if necessary, gives
+a unit $u_i$ with positive real value and
+\[
+ 1\le\log u_i\le e^{O(h)}.
+\]
+This proves the required bound directly; it does not require the
+fundamental unit.  Since $K_i$ has one real place and one complex pair,
+the other two absolute values of $u_i$ equal $u_i^{-1/2}$.
+
+Choose an integer $a_i$ such that
+$\gamma_i=\eta_i u_i^{a_i}$ and $1\le\eta_i<u_i$ at the real place.
+Then $|a_i|=O(1+\log T)$.  Multiplication by units does not increase the
+finite denominator $3$, and \eqref{bl:norm-budget} controls the two
+equal nonreal absolute values of $\eta_i$.  Thus the absolute
+logarithmic heights satisfy
+\[
+ h_{\rm abs}(u_i)\le e^{O(h)},\qquad
+ h_{\rm abs}(\eta_i)\le e^{O(h)}+O(B).
+\]
+The two real numbers $\gamma_1,\gamma_2$ are different.  Equality would
+put their common value in $K_1\cap K_2=\Q$, since the cubic fields are
+distinct.  All its conjugates would then have the same value, contradicting
+the real size comparable to $T$ and the small nonreal sizes.  Hence
+\begin{equation}\label{bl:close-ratio}
+ 0<\left|\frac{\gamma_1}{\gamma_2}-1\right|
+ \le \frac{e^{O(h+B)}}{T}.
+\end{equation}
+
+Apply the product-of-powers estimate to the three positive algebraic
+numbers $\eta_1/\eta_2,u_1,u_2$ with exponents $1,a_1,-a_2$, omitting
+any trivial factor.  Their compositum has degree at most nine.  The
+preceding height bounds and \cite{matveev} give
+\[
+ \log\left|\frac{\gamma_1}{\gamma_2}-1\right|
+ \ge -e^{O(h)}(1+B)\log(2+\log T).
+\]
+Combining this with \eqref{bl:close-ratio}, and solving the elementary
+inequality $u\le A_1\log(2+u)+A_2$, gives
+$\log T\le e^{O(h)}(1+B)^2$.  All constants used above are effective.
+\end{proof}
+
+\subsection{A complete classification for arbitrary lower terms}
+
+\begin{theorem}[Effective optimization bounds for independent norm blocks]
+\label{bl:main}
+For the top \eqref{bl:top} and arbitrary rational $Q,L,c$, put $q=Q(d)$.
+When $q=0$, form $R$ by Proposition~\ref{bl:critical} and put $\rho=R(d)$.
+The objective is unbounded below on $\N^{2r+1}$ exactly when $q<0$, or
+when $q=0$ and $\rho<0$.  In every other case it has a finite attained
+minimum, and every fixed integer sublevel is finite.
+
+If $S$ is the total binary input length, including a rational sublevel
+$H$, every integral point with $f(X)\le H$ in a bounded-below instance
+has at most $2^{S^{O(1)}}$ bits.  The classification and an explicit bound
+of this size are computable in deterministic exponential time.
+The point bound is unconditional and imposes no alignment promise on
+the lower terms.
+\end{theorem}
+
+\begin{proof}
+If $q<0$, round the nonshared coordinates of $md$ to integers, with the
+shared coordinate $x=m$.  The error is bounded.  Since $C$ and its first
+derivatives vanish at $d$, the cubic cost is $O(m)$, while
+$Q(X)=m^2q+O(m)$.  These values tend to minus infinity.
+
+We first record a quantitative bound for the positive case.  Put
+\[
+ e_i=(y_i-\theta_ix,z_i-\theta_i^2x),\qquad
+ t_e^2=\sum_i\|e_i\|^2.
+\]
+For $\alpha_i=p_i^{1/3}$ and $\omega=e^{2\pi i/3}$, the unshifted
+factorization is
+\[
+ N_i=(x+\alpha_i y_i+\alpha_i^2z_i)
+       |x+\omega\alpha_i y_i+\omega^2\alpha_i^2z_i|^2.
+\]
+If $u_i^2=\alpha_i^2e_{i1}^2+\alpha_i^4e_{i2}^2$, its squared factor
+is at least $u_i^2/2$.  The real factor is at least $x$ and at least
+$u_i/\sqrt2$: each of $|\alpha_i y_i-x|$ and
+$|\alpha_i^2z_i-x|$ is at most that real factor on the orthant.
+Using $\sum_i u_i^3\ge r^{-1/2}(\sum_i u_i^2)^{3/2}$ therefore gives
+\begin{equation}\label{bl:coercivity}
+ C(X)\ge\kappa(xt_e^2+t_e^3),\qquad
+ \kappa=\frac{\min_i\lambda_i}{8r}>0.
+\end{equation}
+Here $\alpha_i\ge1$ was used to replace the weighted errors by $t_e$.
+The logarithmic size of $\kappa^{-1}$ is polynomial in $S$.
+
+Expand $Q$ and $L$ at $xd$.  A rational number $B_0\ge1$ of polynomial
+bit length bounds all coefficients in the resulting estimates, so
+\[
+ f(X)\ge \kappa(xt_e^2+t_e^3)+qx^2
+       -B_0(xt_e+t_e^2+x+t_e+1).
+\]
+If $q>0$, complete the square in the $xt_e$ term, absorb the quadratic
+and linear functions of $t_e$ into half its positive cubic, and complete
+the remaining quadratic in $x$.  One obtains
+\begin{equation}\label{bl:positive-q}
+ f(X)\ge (q/2)x^2+(\kappa/2)t_e^3-E,
+\end{equation}
+where $\log(2+E)$ is polynomial in $S+\log^+(1/q)$.
+This proves boundedness of every real sublevel and gives the required
+coordinate bound once the lower estimate for a nonzero $q$ below is used.
+
+Suppose now $q=0$ and use \eqref{bl:completed}.  Let $a$ denote the point
+of \eqref{bl:line} with shared coordinate zero.  For the $i$th shifted
+block write
+\[
+ u=x-b_{i0},\quad v=y_i-b_{i1},\quad w=z_i-b_{i2},\quad
+ S_i=u+\alpha_i v+\alpha_i^2w,\quad
+ W_i=u+\omega\alpha_i v+\omega^2\alpha_i^2w.
+\]
+For all real $u,v,w$ one has the exact identities
+\begin{align}
+ N_i(u,v,w)&=S_i|W_i|^2,\label{bl:factor}\\
+ |W_i|^2&=\tfrac12\big((u-\alpha_i v)^2+
+               (u-\alpha_i^2w)^2+(\alpha_i v-\alpha_i^2w)^2\big).
+ \label{bl:square}
+\end{align}
+On the original orthant,
+$S_i\ge x-D_i$ for
+$D_i=|b_{i0}|+\alpha_i|b_{i1}|+\alpha_i^2|b_{i2}|$.
+Choose a rational $X_0\ge2\max_iD_i+2$ of polynomial bit length.
+For $x\ge X_0$ every shifted norm is nonnegative and
+$S_i\ge x/2$.  With $e'=X-xd-a$, whose shared coordinate is zero,
+\eqref{bl:square} gives a computable $\kappa'>0$ of polynomial bit
+length for which
+\[
+ \sum_i\lambda_iN_i((x,y_i,z_i)-b_i)\ge\kappa'x\|e'\|^2.
+\]
+Also $R(X)=\rho x+R(a)+R(e')$.  If $\rho>0$, completing the transverse
+square yields $f(X)\ge\rho x-E'$ for $x\ge X_0$, where
+$\log(2+E')$ is polynomial in $S$.  Thus $x$ is bounded on a sublevel.
+For bounded $x$, expand each shifted norm as a polynomial in $y_i,z_i$.
+Its leading terms are $p_i y_i^3+p_i^2z_i^3$; all remaining terms are
+quadratic or lower in those two variables.  Absorbing them into half the
+leading cubic gives effective bounds on every other coordinate, also
+after including the residual linear form $R$.  Their logarithms are
+polynomial in $S$, the bit length of the bound on $x$, and the level bits.
+
+If $\rho<0$, rational independence in Lemma~\ref{bl:kernel} implies that
+the sequence $(m\theta_i,m\theta_i^2)_i$ is dense modulo
+$\Z^{2r}$.  Its tails are dense as well.  For any sufficiently small
+fixed $\epsilon>0$, there are therefore arbitrarily large integers $m$
+and integral points $X=md+a+e'$ with $\|e'\|<\epsilon$.
+They eventually lie in the orthant.  Expansion of the translated norms
+shows that the coefficient of $m$ in their objective is
+$\rho+\sum_i\lambda_iH_i(e'^{[i]},e'^{[i]})$.
+Choose $\epsilon$ so this is at most $\rho/2<0$; the remaining terms
+are bounded.  The objective tends to minus infinity.  This use of
+Kronecker density establishes the classification without claiming a
+quantitative hitting time.
+
+It remains to treat $\rho=0$.  Proposition~\ref{bl:critical} gives
+$R=0$.  Put $H_0=H-c'$.  If $H_0<0$, the region $x\ge X_0$ contains
+no point of the sublevel.  Otherwise nonnegativity of all its summands
+and \eqref{bl:factor} give
+\[
+ |W_i|^2\le\frac{2H_0}{\lambda_i x}.
+\]
+Equation~\eqref{bl:square} then gives the precise errors
+\begin{align}
+ |y_i-b_{i1}-\theta_i(x-b_{i0})|
+   &\le2\theta_i\sqrt{H_0/\lambda_i}\,x^{-1/2},\label{bl:error1}\\
+ |z_i-b_{i2}-\theta_i^2(x-b_{i0})|
+   &\le2\theta_i^2\sqrt{H_0/\lambda_i}\,x^{-1/2}.
+ \label{bl:error2}
+\end{align}
+Clear all shift denominators by a positive integer $M$ of polynomial bit
+length.  The integers $z_{ij}=MZ_{ij}(X)$ from \eqref{bl:clocks}, with
+$T=Mx$, satisfy the hypotheses of Lemma~\ref{bl:two-clocks} for any two
+blocks.  A polynomial in $S$ suffices for $B$; the multiplication by $M$
+changes the error constant by $M^{3/2}$, whose logarithm is included.
+The two selected fields are distinct.  Since $h\le O(S)$, the lemma
+bounds $\log x$ by $2^{S^{O(1)}}$.  The error estimates bound all other
+coordinates.  For $x<X_0$, the separate cubic-dominance argument from
+the preceding paragraph gives polynomial-bit bounds.  This proves the
+critical all-points bound.  Boundedness below also follows directly:
+for large $x$ every shifted norm is nonnegative, and for bounded $x$
+the separate positive cubics have finite lower bounds.
+
+For completeness, the sign computations and positive-case budgets do
+not require a normal closure.  For a nonzero value $q=Q(d)$ or
+$\rho=R(d)$, a positive rational integer of polynomial bit length
+clears all denominators to make the value integral over $\Z$ in $K$.
+Every conjugate is bounded by $\exp(\operatorname{poly}(S))$, since the
+conjugates of each $\theta_i$ have absolute value at most one.  Its
+nonzero integral norm therefore proves
+\begin{equation}\label{bl:separation}
+ |q|\ \text{or}\ |\rho|
+ \ \ge\exp\big(-3^r\operatorname{poly}(S)\big).
+\end{equation}
+Equality is decided by the tensor-basis reduction, or by the explicit
+quadratic kernel and the coefficients of $R$.  For a nonzero value,
+interval evaluation of the cube roots to $3^r\operatorname{poly}(S)$
+bits determines its sign, by \eqref{bl:separation}.  These operations
+take deterministic exponential time.  They also supply rational positive
+lower bounds usable in \eqref{bl:positive-q} and in the $\rho>0$ case.
+All the asserted bounds consequently have singly exponential bit
+length.  Finally a rational polynomial on the integer orthant has its
+values in one discrete rational lattice; boundedness below on the
+nonempty domain therefore gives an attained minimum.
+\end{proof}
+
+\begin{corollary}[The inherited deterministic optimization algorithm]
+\label{bl:algorithm}
+If the bounded-cubic procedure cited in \S117 of \cite{tools}
+has the running time recorded there, the status, finite minimum,
+and an attaining point for the family \eqref{bl:top} with arbitrary
+rational lower terms are computable in deterministic exponential time.
+Without this imported running-time input, exhaustive enumeration in
+the proved box is an unconditional effective optimizer, with a
+doubly exponential upper bound on its running time.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{bl:main} decides unboundedness and supplies an explicit box
+containing every point at or below $f(0)$ in the bounded case.  The box
+has singly exponential bit length.  Apply the bounded-cubic procedure
+used there \cite{ari}, whose dimension and length dependence is the
+one recorded in \S117.  Coordinate restrictions recover an attaining
+point.  This corollary explicitly imports that optimization input; the
+all-points bound and classification in Theorem~\ref{bl:main} do not.
+\end{proof}
+
+\subsection{Two fixed fields give polynomial ordinary witnesses}
+
+\begin{corollary}[Polynomial witnesses and an oracle optimizer]
+\label{bl:fixed}
+Consider the critical normal form
+\[
+ f(X)=\sum_i\lambda_iN_i((x,y_i,z_i)-b_i)+c',
+ \qquad X\in\N^{2r+1},
+\]
+with rational shifts, positive rational weights, and two of the primes
+fixed once and for all, for example $p_1=2$ and $p_2=5$.
+Every integral point of every fixed rational sublevel has polynomially
+many bits in the total input and level length.  Threshold belongs to
+$\mathsf{NP}$, and the finite minimum and an attaining point are
+computable in $\mathsf{FP}^{\mathsf{NP}}$.
+The number of blocks and the full degree $3^r$ are unrestricted.
+\end{corollary}
+
+\begin{proof}
+In \eqref{bl:error1}--\eqref{bl:error2} and the denominator clearing, $B$
+is polynomial in the input and level bits.  Apply
+Lemma~\ref{bl:two-clocks} only to the two fixed blocks.  Its $h$ is now
+an absolute constant, so \eqref{bl:two-bound} is polynomial as well.
+The bounded-$x$ argument is already polynomial in bits.  This proves the
+ordinary witness bound without importing the bounded-cubic optimizer.
+
+The finite minimum has polynomially many bits too.  A shifted summand
+can be negative only when its real factor $S_i$ in \eqref{bl:factor} is
+negative.  Since the original variables are nonnegative and the real
+factor has positive coefficients, that condition bounds all three
+original block coordinates by quantities with polynomially many bits.
+On this box the absolute value of the summand is at most
+$\exp(\operatorname{poly}(S))$.  Otherwise the summand is nonnegative.
+Summing gives an explicit lower bound of polynomial bit length for
+$f$, and $f(0)$ supplies an upper bound for its minimum.
+
+After a common rational denominator is cleared, binary search over this
+integer value interval uses polynomially many threshold queries.  Each
+positive threshold answer has the polynomial ordinary witness just
+proved, so the queries lie in $\mathsf{NP}$.  Coordinatewise binary
+search inside the polynomial-bit incumbent box gives an attaining
+point; the threshold query remains in $\mathsf{NP}$ with these extra
+coordinate restrictions.  This establishes the stated oracle upper
+bound, without a hardness claim.
+\end{proof}
+
+For the designated pair, no search for units is necessary.  With
+$\alpha_2=2^{1/3}$ and $\alpha_5=5^{1/3}$ one may use
+\[
+ u_2=1+\alpha_2+\alpha_2^2,\qquad
+ u_5=41+24\alpha_5+14\alpha_5^2.
+\]
+Both have norm one, as direct substitution in the displayed norm form
+verifies, and both have real value greater than one.  Fundamental units
+are unnecessary in the proof of Lemma~\ref{bl:two-clocks}.
+
+Membership and conversion to this critical normal form are polynomial
+rational operations for the family in Lemma~\ref{bl:kernel}: test the
+explicit quadratic-kernel equations, compute $b_i$, and test $R=0$
+coefficientwise.  The fixed-pair point bound itself uses neither tensor
+independence nor primality for the additional blocks.  If the normal form
+is supplied directly, further positive pure-cubic norm blocks may be
+repeated or arithmetically dependent; the two distinguished fixed fields
+are the only fields used in the arithmetic estimate.
+
+\subsection{A critical line with no rational point}
+
+Take
+\begin{equation}\label{bl:example}
+ f(x,y,z,u,v)=N_2(x,y,z)+N_5(x-1,u,v),
+\end{equation}
+where the subscripts now indicate the prime.  Relative to its homogeneous
+top, its lower terms are
+\[
+ Q=-3x^2+15uv,\qquad L=3x,\qquad c=-1.
+\]
+Its critical line is
+\[
+ (t,2^{-1/3}t,2^{-2/3}t,
+       5^{-1/3}(t-1),5^{-2/3}(t-1)).
+\]
+There is no rational point on this line.  Rationality of the first two
+coordinates forces $t=0$, whereas rationality of the first and fourth
+forces $t=1$.  Nevertheless the clocks $x$ and $x-1$ are rational affine
+readings, and each accompanying pair aligns exactly with its own clock.
+The minimum of this particular example is simply $-1$ at the origin:
+for $x=0$ its other terms are nonnegative, and for $x\ge1$ both norm
+blocks have nonnegative arguments.  Its purpose is to distinguish the
+alignment conditions, not to exhibit a difficult minimum.
+
+The two-clock option of \S117 already permits such a line once its
+readings have been supplied.  The additional result here is that every
+critical rational perturbation of the independent-block top supplies
+these readings automatically.  This remains a theorem about the stated
+family, not a removal of alignment for an arbitrary isolated cubic node.
+Its connection with the node-product examples is exact: the field can
+require products of $r$ original readings to recover, while only the
+first two cubic blocks are needed for the effective return bound.

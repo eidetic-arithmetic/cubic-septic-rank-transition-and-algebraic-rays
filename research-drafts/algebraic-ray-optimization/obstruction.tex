@@ -1,0 +1,218 @@
+\section{A critical cubic beyond all affine-linear embedding tests}
+\label{ob:section}
+
+The dependent triple of norm blocks gives a concrete obstruction
+to more than the original choice of three readings. Put
+\[
+ \theta_1^3=\tfrac12,\qquad \theta_2^3=\tfrac15,\qquad
+ \theta_3=\theta_1\theta_2,\qquad
+ K=\Q(\theta_1,\theta_2),
+\]
+with all three real numbers positive. Use the coordinate order
+\[
+ X=(x,y_1,z_1,y_2,z_2,y_3,z_3)
+\]
+and the block cubics
+\[
+ N_p(x,y,z)=x^3+py^3+p^2z^3-3pxyz.
+\]
+The polynomial
+\[
+ f=N_2(x,y_1,z_1)+N_5(x,y_2,z_2)
+       +N_{10}(x,y_3,z_3)+xy_3-y_1y_2+\tfrac13z_3
+                                                        \tag{F}
+\]
+has direction
+\[
+ d=(1,\theta_1,\theta_1^2,\theta_2,\theta_2^2,
+                          \theta_3,\theta_3^2)
+\]
+and the following critical center in the chart \(a_0=0\):
+\[
+ a=\left(0,\frac{2\theta_1^2\theta_2}{9},
+          \frac{\theta_2}{18},
+          \frac{2\theta_1\theta_2^2}{9},
+          \frac{\theta_1}{45},
+          -\frac{2\theta_3^2}{9},-\frac1{90}\right).
+                                                        \tag{G}
+\]
+The exact criticality calculation for this example is the
+quadratic-completion calculation above. Here we isolate what
+the full affine-linear norm test can do with its line.
+
+Let \(L_0=K(\omega)\), where \(\omega^2+\omega+1=0\).
+The nine embeddings of \(K\) are indexed by \(G=\mathbf F_3^2\):
+\[
+ \sigma_g(\theta_1)=\omega^{g_1}\theta_1,\qquad
+ \sigma_g(\theta_2)=\omega^{g_2}\theta_2.
+\]
+We consider exactly the test from \cite[Section 7]{tangent}:
+an affine functional \(L(X)=\ell X+b\) with coefficients in
+the normal closure, with \(\ell\ne0\), and sets \(J\subseteq I\)
+of embeddings such that
+\[
+ \ell\,\sigma_g(d)=0\quad(g\in I),\qquad
+             L(\sigma_g(a))=0\quad(g\in J).
+\]
+Its norm exponent is negative only if
+\[
+                       2(9-|I|)<|J|.                   \tag{H}
+\]
+
+\begin{theorem}[Failure of every affine-linear budget]\label{ob:linear-failure}
+For the critical line \((d,a)\) in (G), no such functional
+and sets satisfy (H). This includes all choices of affine
+functional over the normal closure, not only the original
+three cubic triples.
+\end{theorem}
+\begin{proof}
+Write
+\[
+ \mathcal S=\{00,10,20,01,02,11,22\}\subset G,\qquad
+ d_s=\theta_1^{s_1}\theta_2^{s_2},\qquad
+                  \kappa=\theta_1\theta_2/9.
+\]
+The center has the particularly simple description
+\[
+ a_s=\kappa\mu_s d_s,\qquad
+       (\mu_{00},\mu_{10},\mu_{20},\mu_{01},
+                    \mu_{02},\mu_{11},\mu_{22})
+                       =(0,2,1,2,1,-2,-1).
+\]
+For \(\chi_s(g)=\omega^{s_1g_1+s_2g_2}\) and
+\(v_s=\ell_s d_s\), the slope function is
+\[
+               S(g)=\sum_{s\in\mathcal S}v_s\chi_s(g).
+\]
+Its Fourier coefficients at \(12\) and \(21\) vanish.
+
+A nonzero such function cannot be supported at one point,
+because the Fourier transform of a point mass is nonzero
+at every character. Suppose it is supported at two points
+\(i\ne j\), with values \(A,B\). The two missing-character
+conditions are
+\[
+ A\chi_{-12}(i)+B\chi_{-12}(j)=0,\qquad
+ A\chi_{-21}(i)+B\chi_{-21}(j)=0.
+\]
+They imply \(i-j=(h,h)\) for \(h\in\{1,2\}\), and then
+\(B=-A\). Thus if seven slopes vanish, translation and a
+nonzero scalar reduce the slope function to
+\(\delta_{00}-\delta_{11}\). If at most six slopes vanish,
+then \(|J|\le|I|\le6\le2(9-|I|)\), so (H) already fails.
+
+It remains to inspect the seven-zero case. Define
+\[
+ U(g)=\frac19\sum_{s\in\mathcal S}\mu_s\chi_s(g).
+\]
+For \(S=\delta_{00}-\delta_{11}\), Fourier inversion shows
+that the center value before adding the affine constant,
+divided by the nonzero factor \(\kappa\), is
+\[
+                  H(g)=\chi_{11}(g)
+                                \bigl(U(g)-U(g-11)\bigr).
+\]
+The exact values are
+\[
+\begin{array}{c|r|c}
+ g&S(g)&H(g)\\ \hline
+ 00& 1&(\omega+2)/3\\
+ 01& 0&0\\
+ 02& 0&\omega^2\\
+ 10& 0&0\\
+ 11&-1&(\omega+2)/3\\
+ 12& 0&-1\\
+ 20& 0&\omega^2\\
+ 21& 0&-1\\
+ 22& 0&(\omega+2)/3
+\end{array}
+\]
+These values follow by substituting
+\[
+ 9U(g)=2\omega^{g_1}+\omega^{2g_1}
+       +2\omega^{g_2}+\omega^{2g_2}
+       -2\omega^{g_1+g_2}-\omega^{2(g_1+g_2)}
+\]
+and reducing with \(\omega^2+\omega+1=0\).
+Among the seven zero slopes, the multiplicities are
+\(2,2,2,1\). Adding one affine constant can therefore
+annihilate at most two of these center values. A translation
+of the two-point support multiplies the translated table
+by a common nonzero scalar; interchanging the support
+points does the same after a translation. The multiplicities
+are unchanged. Hence \(|J|\le2\) whenever \(|I|=7\),
+whereas (H) requires \(|J|\ge5\). This proves the theorem.
+\end{proof}
+
+Products of independently chosen affine functionals do not
+repair this particular test: their embedding exponents add,
+as observed in \cite{tangent}. The theorem does not exclude
+higher-degree tests with cancellation, different arithmetic
+readings, unit comparisons, or an effective bound obtained
+directly from the sublevel equation. It identifies a genuine
+critical input at which every affine-linear embedding-budget
+test stops.
+
+\subsection{What the recovered field asks for on this example}
+\label{ob:products}
+
+The degree-two product list exposes the full field \(K\).
+Use the seven original exponent positions, followed by \(12\) and
+\(21\), and take
+\[
+ W=\left(q,y_1,z_1,y_2,z_2,y_3,z_3,
+                    \frac{y_1z_2}{q},\frac{z_1y_2}{q}\right).
+\]
+Along \(X=qd+a+O(q^{-1/2})\), the corresponding slopes are
+\(d_s\), and the affine offsets are
+\(\kappa\mu_s d_s\), where the two added values are
+\[
+                          \mu_{12}=\mu_{21}=3.
+\]
+The trace-dual basis to the nine \(d_s\) is
+\(1/(9d_s)\), so put
+\[
+                       \gamma=\frac19\sum_{s\in G}\frac{W_s}{d_s}.
+\]
+This element has trace \(q\). For the embeddings other than
+\(00\), the pullback offsets \(b_g=\widetilde\sigma_g^{-1}(c_g)\)
+used in Proposition~\ref{an:optimal} have the following
+minimal-polynomial groups over \(K\):
+\[
+\begin{array}{c|c|c|c}
+ g&b_g&\text{minimal polynomial}&\text{group size}\\ \hline
+ 01,02,10,20&0&T&4\\
+ 12,21&-\kappa&T+\kappa&2\\
+ 11,22&\displaystyle\pm\kappa(1+2\omega)/3
+                     &T^2+\kappa^2/3&2
+\end{array}
+\]
+Indeed their Fourier formula is
+\[
+ \frac{b_g}{\kappa}
+  =\frac{\chi_{-11}(g)}9
+               \sum_{s\in G}\mu_s\chi_{-s}(g).
+\]
+Since \(K\subset\R\), the last displayed quadratic is
+irreducible over \(K\). It follows that
+\[
+                           R_{\mathrm{aff}}=4.
+\]
+In particular \(P(T)=T\) gives
+\[
+                  0<|N_{K/\Q}\gamma|\le Cq^{-1},
+        \qquad \mathcal D_K(\gamma)\ge C^{-1}q.
+\]
+Nonvanishing follows from \(\Tr\gamma=q\), even before
+using a large-\(q\) root bound.
+
+A uniform bound \(\mathcal D_K(\gamma)\le Aq^\rho\) with
+\(\rho<1\) would therefore supply an effective cutoff for
+this critical tube. For ordinary common denominators the
+sufficient condition is instead \(\Delta_q\le Aq^{\rho_0}\)
+with \(\rho_0<1/9\). No such uniform bound is proved here.
+The example replaces an unspecified affine-center obstacle
+by explicit equations, an exact failure certificate for all
+linear norm tests, and a numerical target for the remaining
+ideal divisibility.
+

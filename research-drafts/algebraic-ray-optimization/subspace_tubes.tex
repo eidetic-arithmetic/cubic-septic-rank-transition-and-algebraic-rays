@@ -1,0 +1,240 @@
+\section{One-shot effective cutoffs for shifted tubes via EffectiveSubspace}
+\label{st:section}
+
+Theorem~\ref{ob:linear-failure} proved that the seven-coordinate
+critical cubic $f_{\mathrm{obs}}$ in~(F) defeats every
+affine-linear embedding-budget test over the normal closure.
+This section resolves $f_{\mathrm{obs}}$---and every shifted
+algebraic tube of $\Q$-linear span dimension $r_d > 1 + 1/\beta$---by
+a single application of the Lean-verified effective Schmidt
+Subspace Theorem (\texttt{EffectiveSubspace}, Theorem~13 of
+Alp\"oge--Anonymous--Claude, verified December~16, 2026~\cite{aac}).
+The proof requires neither real-logarithm independence~(S) nor
+Noetherian dimension descent.
+
+\subsection{The general shifted-tube theorem}
+\label{st:main}
+
+\begin{theorem}[One-shot shifted-tube last height]\label{st:cutoff}
+Let $K \subset \R$ be a real number field, let
+$d = (d_0,\dots,d_{m-1}) \in K^m$ and
+$a = (a_0,\dots,a_{m-1}) \in K^m$, and set
+\[
+ r_d = \dim_{\Q}\operatorname{span}_{\Q}(d_0,\dots,d_{m-1}) \ge 2.
+\]
+Let $\beta > 0$ be a rational number satisfying
+\begin{equation}\label{st:margin}
+ \beta(r_d - 1) > 1
+ \qquad\Longleftrightarrow\qquad
+ r_d > 1 + \frac{1}{\beta}.
+\end{equation}
+Assuming \texttt{EffectiveSubspace}~\cite{aac}, for every rational
+$\epsilon > 0$ there exists an effectively computable constant
+$C = C(d,a,\beta,\epsilon) > 0$ such that every
+$X \in h^{-1}\Z^m$ ($h \in \Z_{\ge 1}$) and every real $q \ge 2$
+with $\|X - qd - a\|_\infty \le B q^{-\beta}$ ($B \ge 1$) satisfy
+\begin{equation}\label{st:bound}
+ q \;\le\; C \cdot
+ h^{\frac{r_d+1}{\beta(r_d-1)-1}+\epsilon} \cdot
+ B^{\frac{r_d-1}{\beta(r_d-1)-1}+\epsilon}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Select $r_d$ indices $i_0,\dots,i_{r_d-1}$ such that
+$d_{i_0},\dots,d_{i_{r_d-1}}$ are $\Q$-linearly independent, with
+$d_{i_0}\ne 0$. Projecting $X$, $d$, and $a$ onto these $r_d$
+coordinates preserves membership in $h^{-1}\Z^{r_d}$ and the tube
+inequality $\|X - qd - a\|_\infty \le B q^{-\beta}$. After
+relabelling, we assume $m = r_d$ and that $d_0,\dots,d_{r_d-1}$ are
+$\Q$-linearly independent with $d_0 \ne 0$.
+
+Put $\tilde d_i = d_i/d_0$ and $\tilde a_i = a_i - \tilde d_i a_0$
+for $1 \le i \le r_d - 1$. Eliminating $q$ via
+$X_0 - q d_0 - a_0 = \delta_0$ gives
+\begin{equation}\label{st:elim}
+ |X_i - \tilde d_i X_0 - \tilde a_i|
+ \;\le\; \bigl(1 + |\tilde d_i|\bigr) B q^{-\beta}
+ \qquad (1 \le i \le r_d - 1).
+\end{equation}
+Notice that $\frac{1}{1+\beta} < \frac{r_d-1}{\beta(r_d-1)-1}$
+always holds under~\eqref{st:margin}, because
+$(r_d - 1)(1+\beta) - (\beta(r_d-1) - 1) = r_d > 0$.
+Thus if $B q^{-\beta} \ge \frac{|d_0|}{4(1+\|\tilde d\|_\infty)} q$
+or $\|a\|_\infty \ge \frac{|d_0|}{4} q$, then
+$q \le C_0(d,a)(1 + B^{1/(1+\beta)})$ and~\eqref{st:bound} holds
+immediately. Assume otherwise, so $|X_0| \asymp_d q$ and
+$\|X\|_\infty \asymp_d q$.
+
+Homogenize to $Z = (h X_0,\dots,h X_{r_d-1}, h) \in \Z^{r_d+1}$,
+and divide $Z$ by $g = \gcd(Z) \in \Z_{\ge 1}$ to form the
+primitive integer vector $Z' = Z/g$ with last coordinate
+$h' = h/g \le h$. Replacing $h$ by $h'$ only strengthens~\eqref{st:bound},
+so assume $\gcd(Z)=1$, whence the logarithmic affine height of $Z$
+is $h_{\mathrm{aff}}(Z) = \log\|Z\|_\infty = \log(hq) + O_d(1)$.
+
+Let $L_0 / \Q$ be the Galois closure of
+$\Q(\tilde d_1,\dots,\tilde d_{r_d-1},\tilde a_1,\dots,\tilde a_{r_d-1})$
+inside $\C$, of degree $D = [L_0:\Q]$, with fixed real embedding
+$\tau_0$ on $K \subset L_0$. Define $r_d + 1$ linear forms over
+$L_0$ on $\C^{r_d+1}$ by
+\[
+ L_0^{\mathrm{lin}}(Z) = Z_0, \qquad
+ L_i^{\mathrm{lin}}(Z) = Z_i - \tilde d_i Z_0 - \tilde a_i Z_{r_d}
+ \quad (1 \le i \le r_d - 1), \qquad
+ L_{r_d}^{\mathrm{lin}}(Z) = Z_{r_d}.
+\]
+Their coefficient matrix is lower-triangular with unit diagonal
+(after placing $Z_0, Z_{r_d}$ first), so they are linearly
+independent over $L_0$. At each infinite place $w$ of $L_0$, choose
+an embedding $\tau_w : L_0 \hookrightarrow \C$ representing $w$ and
+an automorphism $\sigma_w \in \operatorname{Gal}(L_0/\Q)$ with
+$\tau_w \circ \sigma_w = \tau_0$, and assign the linearly
+independent frame
+$\sigma_w(L_0^{\mathrm{lin}}),\dots,\sigma_w(L_{r_d}^{\mathrm{lin}})$
+at~$w$ (with no finite places, $T = \emptyset$).
+
+Because $Z \in \Z^{r_d+1}$ is fixed by every $\sigma_w$, we have
+$w(\sigma_w(L_k^{\mathrm{lin}})\cdot Z) = |L_k^{\mathrm{lin}}(Z)|_{\R}$
+and $\|Z\|_w = \|Z\|_\infty$ at every infinite place $w$ of $L_0$.
+Since $\sum_{w \mid \infty} n_w = D$ and~\eqref{st:elim} gives
+$|L_i^{\mathrm{lin}}(Z)|_{\R} \le C_1 h B q^{-\beta}$ for
+$1 \le i \le r_d - 1$, the normalized Subspace product is
+\[
+ \operatorname{LHS}(Z)
+ = \left(
+    \frac{|Z_0|}{\|Z\|_\infty}
+    \cdot \prod_{i=1}^{r_d-1} \frac{|L_i^{\mathrm{lin}}(Z)|_{\R}}{\|Z\|_\infty}
+    \cdot \frac{h}{\|Z\|_\infty}
+   \right)^D
+ \le \Bigl(C_2 B^{r_d-1} q^{-r_d - \beta(r_d-1)}\Bigr)^D.
+\]
+Choose $n \in \Z_{\ge 1}$ so large that $\delta = \frac{1}{n+1}$
+satisfies $\delta < \min\bigl(\tfrac12(\beta(r_d-1)-1),\, \epsilon_0\bigr)$,
+where $\epsilon_0 > 0$ is chosen so that
+$\frac{r_d+1+\delta}{\beta(r_d-1)-1-\delta} \le \frac{r_d+1}{\beta(r_d-1)-1}+\epsilon$
+and
+$\frac{r_d-1}{\beta(r_d-1)-1-\delta} \le \frac{r_d-1}{\beta(r_d-1)-1}+\epsilon$.
+Since $\|Z\|_\infty \le C_3 h q$, whenever $q$ exceeds the bound
+\begin{equation}\label{st:trigger}
+ q^{\beta(r_d-1)-1-\delta}
+ \;\ge\; C_2 C_3^{r_d+1+\delta}\, h^{r_d+1+\delta}\, B^{r_d-1},
+\end{equation}
+we have
+$\operatorname{LHS}(Z) \le \exp\bigl(-(r_d+1+\delta) D\, h_{\mathrm{aff}}(Z)\bigr)$.
+If moreover $h_{\mathrm{aff}}(Z)$ exceeds the explicit threshold
+$\operatorname{singleBound}(r_d+1, R, D, n)\cdot(1 + h_{\mathrm{list}} + \log|\operatorname{disc} L_0|)$
+of \texttt{EffectiveSubspace} (which depends only on $d,a,\beta,\epsilon$,
+not on $h,B,q$), then \texttt{EffectiveSubspace} produces a nonzero
+vector $y \in L_0^{r_d+1}$ with $y \cdot Z = 0$ and
+\[
+ h_{\mathrm{aff}}(y) \;\le\; 4^{r_d+1}(r_d+2)^2\bigl(1 + h_{\mathrm{list}}\bigr) =: H_0(d,a).
+\]
+Expand $y = \sum_{j=1}^D e_j v^{(j)}$ in a fixed $\Q$-basis
+$e_1,\dots,e_D$ of $L_0$ with $v^{(j)} \in \Q^{r_d+1}$. Since
+$Z \in \Q^{r_d+1}$ and $y \ne 0$, some coefficient vector
+$v^{(j)} = (\ell, c_0) \in \Q^{r_d+1}\setminus\{0\}$ satisfies
+$\ell \cdot X + c_0 = 0$ and has projective rational height bounded
+by an effective constant $H_1(d,a)$ independent of $h,B,q$.
+
+Finally, $\ell \ne 0$ (otherwise $c_0 = 0$). Because
+$d_0,\dots,d_{r_d-1}$ are $\Q$-linearly independent,
+$\ell \cdot d \ne 0$. Since $\ell$ has height at most $H_1(d,a)$
+and $\ell \cdot d \in K^\times$ has degree at most $[K:\Q]$,
+Liouville's inequality gives an effective positive lower bound
+$|\ell \cdot d| \ge c_1(d,a) > 0$ depending only on $d$ and $a$.
+Substituting $X = qd + a + \delta_X$ into $\ell \cdot X + c_0 = 0$
+yields
+\[
+ c_1(d,a)\, q
+ \;\le\; |\ell \cdot d|\, q
+ \;\le\; |\ell \cdot a + c_0| + \|\ell\|_1 B q^{-\beta},
+\]
+whence $q \le C_4(d,a)(1 + B^{1/(1+\beta)})$. Combining the
+threshold case, the failure of~\eqref{st:trigger}, and the
+hyperplane case proves~\eqref{st:bound}.
+\end{proof}
+
+\subsection{Resolution of \texorpdfstring{$f_{\mathrm{obs}}$}{f\_obs}, dependent norm blocks, and sharpness}
+\label{st:corollaries}
+
+For critical tubes of bounded-below cubics, the transverse quadratic
+Hessian along an isolated ordinary ray gives $\beta = 1/2$, with
+$B \asymp (1 + \max(0,b))^{1/2}$ on the sublevel $f(X) \le b$.
+Condition~\eqref{st:margin} becomes
+\[
+ r_d > 1 + \frac{1}{1/2} = 3
+ \qquad\Longleftrightarrow\qquad
+ r_d \ge 4,
+\]
+with explicit $(h,B)$-exponents
+$\bigl(\tfrac{2(r_d+1)}{r_d-3},\,\tfrac{2(r_d-1)}{r_d-3}\bigr)$
+and sublevel $(h,1+b_+)$-exponents
+$\bigl(\tfrac{2(r_d+1)}{r_d-3},\,\tfrac{r_d-1}{r_d-3}\bigr)$.
+
+\begin{corollary}[Resolution of the concrete obstruction $f_{\mathrm{obs}}$]\label{st:fobs}
+For the seven-coordinate critical cubic
+$f_{\mathrm{obs}} = N_2 + N_5 + N_{10} + xy_3 - y_1y_2 + \tfrac13 z_3$
+of Theorem~\ref{ob:linear-failure}, $d = (1,\theta_1,\theta_1^2,\theta_2,\theta_2^2,\theta_1\theta_2,\theta_1^2\theta_2^2)$
+has $r_d = 7$ over $K = \Q(\theta_1,\theta_2)$ (Galois closure
+$L_0 = K(\omega)$ of degree~$18$). Assuming \texttt{EffectiveSubspace},
+every point $X \in h^{-1}\Z^7_{\ge 0}$ on the critical tube
+$\|X - qd - a\|_\infty \le B q^{-1/2}$ satisfies
+\[
+ q \;\le\; C_\epsilon\, h^{4+\epsilon}\, B^{3+\epsilon},
+\]
+and every point with $f_{\mathrm{obs}}(X) \le b$ satisfies
+$q \le C'_\epsilon\, h^{4+\epsilon}(1+\max(0,b))^{3/2+\epsilon}$.
+In particular, optimizing $f_{\mathrm{obs}}$ over $\Z_{\ge 0}^7$
+admits an effective finite box without real-logarithm
+independence~(S) and without any affine-linear embedding-budget test.
+\end{corollary}
+
+\begin{corollary}[Removing the code-distance restriction on dependent blocks]\label{st:allblocks}
+Let $C = \sum_{i=1}^r \lambda_i N_{m_i}(x,y_i,z_i)$ with
+$\lambda_i > 0$, $r \ge 2$, and pairwise distinct cube-free classes
+$m_i \bmod (\Q^\times)^3$ (none equal to~$1$). For \emph{every}
+rational lower perturbation $f = C + Q + L + c$ that is bounded
+below on the orthant---regardless of the minimum distance of the
+ternary relation code $\ker A$ in Theorem~\ref{cb:code}---the unique
+positive zero ray of $C$ has $r_d \ge 5 \ge 4$. Assuming
+\texttt{EffectiveSubspace}, every critical-tube point satisfies
+$q \le C_\epsilon h^{6+\epsilon} B^{4+\epsilon}$ (improving to
+$\bigl(\tfrac{2(r_d+1)}{r_d-3}, \tfrac{2(r_d-1)}{r_d-3}\bigr)$ as
+$r_d$ grows), giving an effective finite optimizer on the orthant
+without~(S).
+\end{corollary}
+
+\begin{proof}
+Two distinct non-unit cube-free classes $m_1, m_2$ generate two
+distinct pure cubic subfields $\Q(\theta_1) \ne \Q(\theta_2)$ inside
+$K \subset \R$, so $[\Q(\theta_1,\theta_2):\Q] = 9$ and the five
+elements $1, \theta_1, \theta_1^2, \theta_2, \theta_2^2$ are
+$\Q$-linearly independent (their exponents in $\mathbf F_3^2$ are
+$00,10,20,01,02$). Hence $r_d \ge 5$. Along the unique positive ray
+of $C$, the transverse Hessian of $C$ is positive definite on each
+block, so $f(X) \le b$ forces $\|X - qd - a\|_\infty \ll (1+\max(0,b))^{1/2} q^{-1/2}$
+for the unique critical center $a \in K^{2r+1}$ (if $Q(d)=0$ and
+the linear drift vanishes; otherwise boundedness or coercivity is
+decided by the signs of $Q(d)$ and the linear drift). Applying
+Theorem~\ref{st:cutoff} with $\beta = 1/2$ and $r_d \ge 5$ yields
+the cutoff.
+\end{proof}
+
+\begin{remark}[Recovery of septic exponents, sharpness at $r_d=3$, and constant size]
+At $r_d = 6$, $\beta = 1/2$, Theorem~\ref{st:cutoff} directly
+reproduces the sharp $(14/3, 10/3)$ shifted septic exponents of
+Paper~14 without passing through a Vojta-to-Subspace reduction or
+Noetherian descent. At $r_d = 3$, $\beta = 1/2$, condition~\eqref{st:margin}
+hits the exact boundary $\beta(r_d-1) = 1$, which is sharp: on a
+single ternary cubic norm form $N_p(x,y,z) = 1$ ($r_d = 3$, $a = 0$),
+the unit group of $\mathcal O_{\Q(\sqrt[3]{p})}^\times$ produces
+infinitely many integer points with $\|X - qd\|_\infty \ll q^{-1/2}$.
+Finally, because \texttt{singleBound} in \texttt{EffectiveSubspace}
+is doubly exponential in the dimension, Corollary~\ref{st:fobs}
+resolves \emph{effective} finiteness and optimization on
+$f_{\mathrm{obs}}$, whereas obtaining a practical or polynomial
+cutoff still motivates the intrinsic ideal-denominator target
+$\mathcal D_K(\gamma) \ll q^\rho$ ($\rho < 1$) of
+Section~\ref{ob:products}.
+\end{remark}

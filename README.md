@@ -71,3 +71,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Cubic-Septic-Last-Height-Rank-T
 The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Research draft — algebraic-ray optimization
+
+- [Effective Optimization at Algebraic Rays](research-drafts/algebraic-ray-optimization/README.md), original 16–17 December 2026 research; public archival draft 25 December 2026. The shifted-tube application uses the numerical EffectiveSubspace input and treats dependent blocks without the distance-five condition on the specified critical branch. It does not establish unconditional general rank-six optimization. The earlier independent [integer-grid conditional Lean implication](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/main/research-drafts/integer-grid-shifted-tubes) records the exact missing transverse row-cover inputs.

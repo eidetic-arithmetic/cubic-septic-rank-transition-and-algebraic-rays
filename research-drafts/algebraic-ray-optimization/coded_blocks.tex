@@ -1,0 +1,491 @@
+\section{Arithmetic dependence without losing the affine clocks}
+\label{cb:section}
+
+Full independence of the block fields is stronger than the optimization
+argument requires.  The lower terms first ask about quadratic relations
+at the ray.  Relations that require five or more blocks can change the
+field and its product depth while leaving every quadratic completion in
+Section~\ref{bl:section} intact.  We give an exact criterion, construct
+dependent families satisfying it, and exhibit a critical dependent family
+outside it for which none of the original cubic triples can be centered
+by rational affine constants.
+
+\subsection{The exact degree-two multiplication criterion}
+
+Let $K_i\subset\R$ be cubic fields in a common real number field $K$.
+Choose $K_i=\Q\oplus U_i$, where $U_i$ has basis $u_i,v_i$, and let
+$N_i(x,y_i,z_i)$ be rational ternary norm forms whose singular rays are
+$\R(1,u_i,v_i)$.  A nonzero rational scalar multiplying a norm form is
+allowed.  All blocks share $x$, and put
+\[
+ d=(1,u_1,v_1,\ldots,u_r,v_r),\qquad
+ \mathcal P_i=\{D_bN_i:b\in\Q^3\}.
+\]
+The relevant multiplication map is
+\begin{equation}\label{cb:mu}
+ \mu_2:\Q\oplus\bigoplus_i U_i\oplus
+             \bigoplus_{i<j}(U_i\otimes_{\Q}U_j)\longrightarrow K,
+ \qquad (c,(u_i),(w_{ij}))\longmapsto
+             c+\sum_i u_i+\sum_{i<j}\operatorname{mult}(w_{ij}).
+\end{equation}
+Its domain is a direct sum of vector spaces; injectivity is a condition
+on their images in the common field.
+
+\begin{proposition}[Exactly the quadratic information needed]
+\label{cb:criterion}
+Every rational quadratic form vanishing at $d$ is a sum of block
+polars if and only if $\mu_2$ is injective.  In the injective case the
+decomposition is unique, the coordinates of $d$ are rationally
+independent, and
+\[
+ \dim_\Q\mathcal I_2(d)=3r,\qquad
+ \dim_\Q V^2=2r^2+1,
+ \quad V=\operatorname{span}_{\Q}(1,u_i,v_i:1\le i\le r).
+\]
+Suppose additionally that the transverse quadratic form of every
+positively weighted block is positive semidefinite with kernel its
+singular ray.  For every rational lower perturbation with $Q(d)=0$,
+the completion of Proposition~\ref{bl:critical} is then valid with
+these blocks.  If its transverse minimum is zero, the residual
+rational linear form is zero and the blocks supply separately centered
+rational affine readings.
+\end{proposition}
+
+\begin{proof}
+Quadratic evaluation in one block maps onto $K_i$: already
+$x^2,xy_i,xz_i$ evaluate to the basis $1,u_i,v_i$.
+Its kernel therefore has dimension three.  The three polar derivatives
+belong to that kernel and are independent.  Indeed over a splitting
+field a norm form is a product of three independent linear forms;
+its three directional derivatives are independent combinations of the
+three distinct pair-products.  A direction whose derivative is zero
+must consequently be zero.
+
+The $3r$ block polars remain independent after the common coordinates
+are identified.  If a sum of block quadrics is zero, the terms involving
+$y_i$ or $z_i$ force its $i$th summand to be a multiple of $x^2$.
+That summand vanishes at $(1,u_i,v_i)$, so the multiple is zero.
+
+Modulo these $3r$ polars, every quadratic has a unique representative
+in the span of $x^2$, the $xy_i,xz_i$, and the four cross-products
+between each distinct pair of blocks.  Evaluation on this quotient is
+precisely \eqref{cb:mu}.  Thus there are no further vanishing quadrics
+exactly when $\mu_2$ is injective.  Its domain has dimension
+$1+2r+4\binom r2=2r^2+1$, which proves the dimension assertions and
+also rational independence of the original coordinates.
+
+Write the resulting quadratic as
+$Q=-\sum_i\lambda_iD_{b_i}N_i$, with rational $b_i$.
+Cubic translation gives
+$f=\sum_i\lambda_iN_i(X^{[i]}-b_i)+R+c'$.
+The transverse squares simultaneously vanish on
+\[
+ x=s,\qquad y_i=b_{i1}+u_i(s-b_{i0}),\qquad
+ z_i=b_{i2}+v_i(s-b_{i0}).
+\]
+Their minimum is therefore $R(d)$.  At a zero minimum the rational
+independence just proved gives $R=0$.  This is the same completion
+mechanism as in Proposition~\ref{bl:critical}; it uses no independence
+of products of three or more original readings.
+\end{proof}
+
+For an algebraically presented field the map \eqref{cb:mu} is an exact
+rational linear-algebra test.  The criterion identifies the precise
+hypothesis of this completion mechanism.  Failure of injectivity by
+itself does not show that every critical perturbation loses its clocks,
+or that every possible effective method fails.
+
+\subsection{Cubic radicals and a finite code}
+
+Let $\pi_1,\ldots,\pi_s$ be distinct primes different from $3$, and let
+$A=(a_{ji})$ be an $s$ by $r$ matrix over $\mathbb F_3$ of row rank $s$.
+Use representatives $a_{ji}\in\{0,1,2\}$ and set
+\begin{equation}\label{cb:radicands}
+ m_i=\prod_{j=1}^s\pi_j^{a_{ji}},\qquad
+ \theta_i=m_i^{-1/3},\qquad
+ K=\Q(\pi_1^{1/3},\ldots,\pi_s^{1/3}),\qquad
+ V=\operatorname{span}_{\Q}(1,\theta_i,\theta_i^2:1\le i\le r).
+\end{equation}
+Write $\mathcal K_A=\ker A\subseteq\mathbb F_3^r$ and let
+$\delta(A)$ be the least Hamming weight of a nonzero element of
+$\mathcal K_A$, with $\delta(A)=\infty$ when that kernel is zero.
+Let $\mathcal B_k$ be the vectors in $\mathbb F_3^r$ of Hamming weight
+at most $k$.
+
+\begin{theorem}[Code distance controls completion; covering radius
+controls recovery]\label{cb:code}
+The field generated by the $\theta_i$ is $K$, and $[K:\Q]=3^s$.
+For every $k\ge0$,
+\begin{equation}\label{cb:hilbert}
+                 \dim_\Q V^k=|A(\mathcal B_k)|.
+\end{equation}
+Consequently the least product depth at which $V^k=K$ is
+\begin{equation}\label{cb:covering}
+ \max_{u\in\mathbb F_3^s}\min\{
+        \operatorname{wt}(e):Ae=u\},
+\end{equation}
+the covering radius of $\mathcal K_A$.
+
+For the shared pure-cubic blocks
+\[
+ N_{m_i}(x,y_i,z_i)
+       =x^3+m_i y_i^3+m_i^2z_i^3-3m_i xy_i z_i,
+\]
+every rational quadratic vanishing at
+$d=(1,\theta_1,\theta_1^2,\ldots,\theta_r,\theta_r^2)$ has a unique
+block-polar completion if and only if $\delta(A)\ge5$.
+More generally, $A$ is injective on $\mathcal B_k$ if and only if
+$\delta(A)\ge2k+1$, with the evident convention when $2k\ge r$.
+\end{theorem}
+
+\begin{proof}
+The independent-prime argument of Lemma~\ref{bl:kernel} gives degree
+$3^s$ and the rational basis
+\[
+ \eta^u=\prod_j\pi_j^{-u_j/3},\qquad
+                       u\in\{0,1,2\}^s.
+\]
+Multiplication of two such basis monomials adds their exponent vectors
+modulo three and introduces only a nonzero rational factor.
+The column $a_i$ of $A$ gives $\theta_i=\eta^{a_i}$; its square is a
+nonzero rational multiple of $\eta^{2a_i\bmod3}$.
+Since the columns span $\mathbb F_3^s$, rational multiples of products
+of the $\theta_i$ recover every $\eta_j=\pi_j^{-1/3}$.
+This proves the field assertion.
+
+A product of at most $k$ original readings is a nonzero rational
+multiple of $\eta^{Ae}$ for some $e$ of weight at most $k$.
+Conversely every such $e$ is realized by taking the first or second
+reading from each nonzero coordinate of $e$.  Distinct syndromes give
+distinct members of the independent prime-radical basis.  This proves
+\eqref{cb:hilbert}.  The fibers of $A$ are the cosets of $\mathcal K_A$,
+so the least weight in a fiber is its distance from the code.  Taking
+the largest such distance proves \eqref{cb:covering}.
+
+The difference of two vectors of weight at most $k$ has weight at most
+$2k$.  Conversely a vector of weight at most $2k$ can be written as the
+difference of two vectors of weight at most $k$ by partitioning its
+support.  Thus a collision on $\mathcal B_k$ is equivalent to a
+nonzero codeword of weight at most $2k$.
+
+For $k=2$, the reduced quadratic monomials in the proof of
+Proposition~\ref{cb:criterion} correspond exactly to $\mathcal B_2$.
+They are independent precisely when $\delta(A)\ge5$.  The block
+polars themselves remain independent for every $A$.  Consequently a
+collision gives an additional quadratic relation, while absence of
+collisions gives exactly the original $3r$ block polars.
+\end{proof}
+
+The coefficients lost when exponents are reduced modulo three must be
+retained in an implementation: this is equality of rational spans,
+not equality of raw monomial values.  No factorization of algebraic
+integers or construction of a normal closure is needed to test the
+criterion.  Enumerating and sorting the
+$|\mathcal B_2|=2r^2+1$ syndromes tests it with polynomial work in
+the displayed matrix.  A failed test returns an explicit relation
+supported on at most four blocks.
+
+\subsection{The optimizer survives high-order arithmetic dependence}
+
+\begin{theorem}[Effective optimization for dependent cubic blocks]
+\label{cb:optimizer}
+Assume $r\ge2$ and $\delta(A)\ge5$ in
+\eqref{cb:radicands}.  Let $\lambda_i>0$ be rational and put
+\[
+ C(X)=\sum_{i=1}^r\lambda_iN_{m_i}(x,y_i,z_i),\qquad
+ f=C+Q+L+c\quad\hbox{on }\N^{2r+1},
+\]
+with arbitrary rational lower terms.  Every conclusion of
+Theorem~\ref{bl:main} holds for this family.  In particular the
+signs of $Q(d)$ and, when $Q(d)=0$, of the completed residual value
+$R(d)$ decide boundedness below.  Every fixed sublevel of a
+bounded-below instance is finite and has a computable bound of
+$2^{S^{O(1)}}$ bits per coordinate, where $S$ is the input and level
+length.  Finite enumeration gives an unconditional effective optimizer;
+the deterministic exponential running-time transfer retains exactly
+the bounded-cubic input of Corollary~\ref{bl:algorithm}.
+
+If two designated radicands are fixed as $2$ and $5$, then on the
+critical branch $Q(d)=0$, $R=0$, every sublevel has polynomial-size
+ordinary witnesses, threshold belongs to $\mathsf{NP}$, and the value
+and an attaining point belong to $\mathsf{FP}^{\mathsf{NP}}$.
+The number of other blocks and their high-order dependencies are
+unrestricted subject to the displayed code criterion.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{cb:code} supplies the exact quadratic kernel and full
+rational envelope used in Lemma~\ref{bl:kernel}.  The explicit
+polars there remain
+\[
+ x^2-m_i y_i z_i,\qquad y_i^2-xz_i,\qquad
+ m_i z_i^2-xy_i.
+\]
+The rational completion, simultaneous minimizing line, and vanishing
+of the critical residual therefore follow verbatim from
+Proposition~\ref{bl:critical}.
+
+Each $m_i$ is a positive cube-free integer greater than one: a zero
+column would contradict $\delta(A)\ge5$.  The norm factorization,
+coercivity, and shifted square-root estimates in the proof of
+Theorem~\ref{bl:main} use positivity of the radicands and their bit
+lengths, not primality.  They apply without change.
+
+The cubic fields of two different columns are distinct.  Otherwise
+the rational spans of $1,\theta_i,\theta_i^2$ and
+$1,\theta_j,\theta_j^2$ would coincide, contradicting their
+independence in the degree-two test.  The proof of
+Lemma~\ref{bl:two-clocks} applies to these radicands as well: the
+trace-dual expression still has denominator three, and the field
+discriminant is at most $27m_i^2$.  Its only field-theoretic
+requirements are nontriviality, signature $(1,1)$, and distinctness.
+Thus it gives the same all-points bound after denominator clearing.
+For the fixed pair $2,5$, its field-height cost is constant and
+Corollary~\ref{bl:fixed} gives the stated polynomial witnesses and
+oracle optimizer.
+
+Finally all algebraic signs can be certified in the independent
+prime-radical field $K$.  The nonzero-norm lower bound in
+\eqref{bl:separation} now uses degree $3^s$ in place of $3^r$.
+Since $s\le r$, this is within the same bit budget.  Equality on the
+critical branch is tested by the explicit quadratic-kernel equations
+and the rational coefficients of $R$, without expanding that field.
+These observations account for every use of prime independence in
+Theorem~\ref{bl:main}; no stronger independence has been retained.
+\end{proof}
+
+\subsection{Explicit dependent families and depth two}
+
+For every $r\ge5$ take
+\[
+             A=[I_{r-1}\mid\mathbf1].
+\]
+Its kernel is generated by $(-1,\ldots,-1,1)$, so
+$\delta(A)=r$.  The first $r-1$ radicands may be any distinct primes
+different from three, and the last is their product.  Thus all these
+dependent families satisfy Theorem~\ref{cb:optimizer}.  The first
+example with fixed pair $2,5$ is
+\[
+                 (m_1,\ldots,m_5)=(2,5,7,11,770).
+\]
+Its field has degree $81$, although it has five cubic blocks.
+The product depth for the whole family is exactly
+\[
+                         r-\lceil r/3\rceil.
+\]
+Indeed scaling one coordinate identifies the kernel with the ternary
+repetition code.  The distance from a word to that code is $r$ minus
+the largest of the three symbol counts.  Its maximum is
+$r-\lceil r/3\rceil$, attained by balancing those counts.
+
+A more compressed example uses the classical perfect ternary code of
+Golay \cite{golay1949}.  We include a short proof of the needed code
+properties, so that the application does not rest on a code table.
+Let
+\begin{equation}\label{cb:conference}
+ D=\begin{pmatrix}
+ 0&1&1&1&1&1\\
+ 1&0&1&-1&-1&1\\
+ 1&1&0&1&-1&-1\\
+ 1&-1&1&0&1&-1\\
+ 1&-1&-1&1&0&1\\
+ 1&1&-1&-1&1&0
+ \end{pmatrix}.
+\end{equation}
+Direct multiplication gives $D^2=5I_6$.  Let $D_*$ be the five by six
+matrix obtained by deleting the first row and set
+\begin{equation}\label{cb:golay-matrix}
+ A=[I_5\mid D_*]\pmod3
+ =\begin{pmatrix}
+ 1&0&0&0&0&1&0&1&2&2&1\\
+ 0&1&0&0&0&1&1&0&1&2&2\\
+ 0&0&1&0&0&1&2&1&0&1&2\\
+ 0&0&0&1&0&1&2&2&1&0&1\\
+ 0&0&0&0&1&1&1&2&2&1&0
+ \end{pmatrix}.
+\end{equation}
+
+\begin{proposition}[Eleven clocks, degree $243$, recovery at depth two]
+\label{cb:golay}
+For \eqref{cb:golay-matrix}, the code $\ker A$ has minimum distance
+five and covering radius two.  Hence the associated norm-block ray
+has $23$ rationally independent coordinates, field degree $243$,
+and product dimensions
+\[
+              \dim V^0=1,\qquad \dim V=23,
+                         \qquad \dim V^2=243.
+\]
+It satisfies the full automatic-completion and optimization theorems.
+Taking the base primes $(2,5,7,11,13)$ gives the explicit radicands
+\[
+ (2,5,7,11,13,10010,385385,286286,37180,9100,26950).
+\]
+\end{proposition}
+
+\begin{proof}
+Over $\mathbb F_3$, the length-twelve code
+$\mathcal E=\{(a,Da):a\in\mathbb F_3^6\}$ is self-orthogonal,
+because $I_6+D^TD=6I_6=0$.  Every nonzero entry has square one, so
+every codeword has weight divisible by three.  A nonzero codeword has
+both halves nonzero since $D$ is invertible.  Weight three would force
+one half to have weight one and the other weight two.  This is
+impossible: every column of $D$, and of $D^{-1}=2D$, has five nonzero
+entries.  The minimum distance is therefore at least six, and it is
+six by taking $a$ to be a coordinate vector.
+
+Delete the first coordinate of $a$.  The punctured code still has
+dimension six and has minimum distance at least five.  It has a
+weight-five word by taking $a$ to be the deleted coordinate vector.
+Since $a=2D(Da)$, its punctured words $(x,b)$ satisfy
+$x+D_*b=0$.  They are therefore exactly $\ker A$, which also has
+dimension six.
+
+Distance five makes the $1+2\cdot11+4\binom{11}{2}=243$ syndromes
+of weight at most two distinct.  There are exactly $3^5=243$
+syndromes in total, so every syndrome has such a representative.
+Some have no representative of weight at most one, since only
+$23$ of those exist.  Thus the covering radius is exactly two.
+Theorem~\ref{cb:code} proves every stated arithmetic conclusion;
+the displayed radicands follow directly from the columns of $A$.
+\end{proof}
+
+\begin{proposition}[Fewest coordinates for quadratic recovery in degree $243$]
+\label{cb:quadratic-minimal}
+Let a rational cubic, restricted to the $n$-dimensional rational
+carrier of a nonrational zero ray, have an ordinary node there.
+Write $V$ for the normalized coordinate span and $K=\Q(V)$ for
+its field, of degree $D$. If $V^2=K$, then
+\[
+                         D\le\frac{n(n-1)}2.
+\]
+Consequently quadratic recovery of a degree-$243$ field at such a node
+requires at least $23$ coordinates.  The node of
+Proposition~\ref{cb:golay} attains this least coordinate count.
+\end{proposition}
+
+\begin{proof}
+The hypothesis on the restriction holds in particular for an isolated
+locally nonnegative cubic ray: the transverse Hessian is positive
+definite and remains so on the carrier. Work in that carrier.
+Its $n$ directional derivatives of the
+cubic are rational quadrics vanishing at the node.  They are
+independent: a rational direction $b$ with $D_bC=0$ satisfies
+$\operatorname{Hess}C(d)b=0$, so ordinaryness gives $b\in\R d$.
+The ray is nonrational, hence $b=0$.  Quadratic evaluation therefore
+has a kernel of dimension at least $n$.  If its image is $K$, dimension
+counting gives
+$D\le\binom{n+1}{2}-n=n(n-1)/2$.
+For $n=22$ the upper bound is $231<243$, while the explicit example
+has $n=23$ and degree $243$.
+\end{proof}
+
+The minimum is for recovery by products of at most two readings.
+It is not a minimum carrier for a degree-$243$ node without that
+restriction: five independent cubic blocks already realize that
+degree in eleven coordinates, with product depth five.
+
+The finite code is classical.  The arithmetic conclusions use a
+different correspondence: minimum distance says whether the quadratic
+relations still force rational block clocks, while covering radius is
+exactly the number of original readings needed to recover the whole
+field.  Recovery at depth two does not by itself supply integral
+normalized product readings.  The denominator obstruction of
+Section~\ref{pr:sec} remains a separate issue.
+
+\subsection{A critical dependent triple without the original affine clocks}
+
+The distinction in Proposition~\ref{cb:criterion} is visible on an
+actual critical rational cubic, not only on a dimension count.
+Put
+\[
+ \theta_1=2^{-1/3},\qquad \theta_2=5^{-1/3},\qquad
+ \theta_3=\theta_1\theta_2=10^{-1/3},
+\]
+and take $X=(x,y_1,z_1,y_2,z_2,y_3,z_3)$ and
+\begin{equation}\label{cb:critical-example}
+ f(X)=N_2(x,y_1,z_1)+N_5(x,y_2,z_2)+N_{10}(x,y_3,z_3)
+                         +xy_3-y_1y_2+\tfrac13z_3.
+\end{equation}
+
+\begin{proposition}[A genuine failure of rational block alignment]
+\label{cb:critical-obstruction}
+The cubic \eqref{cb:critical-example} is bounded below on the real
+orthant.  Its leading form has one strictly positive zero ray, with
+positive definite transverse Hessian; $Q(d)=0$, and the minimum of
+$g_d$ is zero.  Nevertheless none of the three original triples
+$(x,y_i,z_i)$ can be made exactly aligned on its critical line by
+adding rational affine constants.  In particular the critical line
+has no rational point.
+\end{proposition}
+
+\begin{proof}
+The norm-factorization argument applies to all three radicands.
+Their common ray is
+$d=(1,\theta_1,\theta_1^2,\theta_2,\theta_2^2,\theta_3,\theta_3^2)$.
+Its seven coordinates are independent members of the nine-dimensional
+prime-radical basis.  For $Q=xy_3-y_1y_2$, one has $Q(d)=0$.
+
+Use the transverse chart $x=0$ for the offset.  In a block with
+parameter $m_i$ and $\alpha_i=m_i^{1/3}$, the quadratic coefficient is
+\[
+ H_i(v,w)=3\alpha_i^2v^2-3m_i vw+3\alpha_i^4w^2.
+\]
+If the corresponding derivatives of $Q$ at $d$ are $b_i,c_i$, then
+the amount by which minimization lowers the constant term is
+\begin{equation}\label{cb:schur}
+ \nu_i=\frac19\bigl(\theta_i^2b_i^2+
+                \theta_i^3b_ic_i+\theta_i^4c_i^2\bigr),
+\end{equation}
+and the minimizing pair is
+\[
+ a_{y_i}=-\frac{2\theta_i^2b_i+\theta_i^3c_i}{9},\qquad
+ a_{z_i}=-\frac{\theta_i^3b_i+2\theta_i^4c_i}{9}.
+\]
+These formulas follow by inverting the displayed two by two quadratic
+matrix.  Here $(b_1,b_2,b_3)=(-\theta_2,-\theta_1,1)$ and all $c_i=0$.
+Consequently
+\[
+ \sum_i\nu_i=\frac19(\theta_1^2\theta_2^2+
+                 \theta_2^2\theta_1^2+\theta_3^2)
+               =\tfrac13\theta_3^2=L(d).
+\]
+Thus $g_d$ has zero minimum, and its critical line is $a+\R d$, where
+\begin{equation}\label{cb:bad-center}
+ a=\left(0,\frac{2\theta_1^2\theta_2}{9},\frac{\theta_2}{18},
+            \frac{2\theta_1\theta_2^2}{9},\frac{\theta_1}{45},
+           -\frac{2\theta_3^2}{9},-\frac1{90}\right).
+\end{equation}
+
+The first block could have rational affine constants only if
+$a_{y_1}=b_1'-\theta_1b_0'$ for rational $b_0',b_1'$.
+Its right side lies in $\Q(\theta_1)$ whereas its left side does not:
+otherwise $\theta_2$ would belong to that field.  The second block is
+excluded in the same way.  For the third block, rationality of
+$a_{z_3}=b_2'-\theta_3^2b_0'$ forces $b_0'=0$; then its irrational
+$a_{y_3}$ cannot equal the rational $b_1'$.
+There is also no rational point on the full line: its first coordinate
+would make its parameter rational, and then the first block's $y$
+coordinate remains outside $\Q(\theta_1)$.
+
+It remains to justify boundedness rather than infer it merely from
+criticality.  Away from a sufficiently small cone about the unique
+zero ray, the positive leading cubic dominates all lower terms.
+In that cone write $X=td+y$ with $y_0=0$ and
+$\|y\|\le\epsilon t$.  The exact identity is
+\[
+           f(X)=t\sum_iH_i(y^{[i]}-a^{[i]})+f(y).
+\]
+For bounded $y$ the right side has a uniform lower bound because the
+quadratic term is nonnegative.  For $\|y\|$ greater than a fixed
+constant, positive definiteness bounds its first term below by
+$ct\|y\|^2$, while $|f(y)|\le C\|y\|^3+C$.
+Choose $\epsilon<c/(2C)$.  The cubic error is absorbed, leaving a
+uniform lower bound also in this region.  Compactness handles the
+remaining bounded set.  This proves boundedness on the entire orthant.
+\end{proof}
+
+This proposition excludes rational centering of the three original
+cubic triples.  It does not assert that every possible rational
+readout, polynomial combination, or effective optimization method is
+excluded.  The point of the example is narrower and exact: criticality
+alone does not repair the loss of the block-completion hypothesis.

@@ -1,0 +1,13 @@
+Exact rank rows (blocks, field degree, quadrics, image, kernel, polar defect):
+  (1, 3, 6, 3, 3, 0)
+  (2, 9, 15, 9, 6, 1)
+  (3, 27, 28, 19, 9, 2)
+  (4, 81, 45, 33, 12, 3)
+  (5, 243, 66, 51, 15, 4)
+Exact rational completions: 36; nonkernel and residual controls: 6
+No-global-rational-center rank obstruction: 5 -> 6
+Dependent third radical: cross-block relation outside local polar span
+Integral unit orbit: 32 exact levels = 108; product identities: 6
+Exact gcd versus rational LCD: 1120; orbit denominator checks: 32
+Offset filter: 6 identities; raw Hankel identity: 1; gap exponent cases: 7200
+PASS: exact symbolic and finite checks; analytic theorems remain paper proofs.

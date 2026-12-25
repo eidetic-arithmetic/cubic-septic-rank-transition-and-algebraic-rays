@@ -1,0 +1,76 @@
+\section{Primitive content forces large product denominators}
+\label{ve:section}
+
+The denominator obligation has a sharp elementary obstruction.
+It already appears before choosing a field basis.
+
+\begin{proposition}[The full product denominator]\label{ve:exact}
+Let \(w=(q,w_1,\ldots,w_m)\in\Z^{m+1}\), \(q\ge1\), and
+let \(g=\gcd(q,w_1,\ldots,w_m)\). For \(k\ge1\), take all
+monomials \(w^\nu\) of total degree \(k\). The exact least
+common denominator of their normalized values is
+\[
+ \Delta_{\mathrm{all}}(w;k)
+   =\operatorname{lcm}_{|\nu|=k}
+                         \operatorname{den}\frac{w^\nu}{q^{k-1}}
+   =\frac{q^{k-1}}{\gcd(q^{k-1},g^k)}.                    \tag{E}
+\]
+In particular, a primitive vector has
+\(\Delta_{\mathrm{all}}(w;k)=q^{k-1}\).
+\end{proposition}
+\begin{proof}
+The gcd of all degree-\(k\) monomial values is \(g^k\).
+Prime by prime, the least valuation among them is \(k\)
+times the least valuation among the coordinates; a pure power
+of a coordinate attaining that minimum realizes it. The
+standard common-denominator formula now gives (E).
+\end{proof}
+
+\begin{corollary}[A low homogeneous value can force maximal denominators]
+\label{ve:sublevel}
+Let \(F\in\Z[X_0,\ldots,X_m]\) be homogeneous of degree \(s\),
+and suppose \(0<|F(w)|\le B\). Then
+\[
+ \Delta_{\mathrm{all}}(w;k)
+                       \ge B^{-k/s}q^{k-1}.
+\]
+For an integral cubic this reads \(B^{-k/3}q^{k-1}\).
+\end{corollary}
+\begin{proof}
+Homogeneity gives \(g^s\mid F(w)\), so \(g^s\le B\).
+The denominator in (E) is at most \(g^k\).
+\end{proof}
+
+For a nonnegative rational cubic on the orthant, multiply by a fixed coefficient
+denominator before applying the corollary. If its only
+nonzero zero ray in the orthant is irrational, every nonzero
+integral point of the orthant has positive cubic value.
+Hence on each bounded homogeneous sublevel the denominator
+of the full normalized product list has the largest possible
+power \(q^{k-1}\), up to a fixed factor. In particular the
+ordinary cubic unit orbit in Proposition~\ref{pr:sharpness},
+for which
+\[
+            4X_0^3+2X_1^3+X_2^3-6X_0X_1X_2=108,
+\]
+has
+\[
+       108^{-k/3}q^{k-1}
+          \le\Delta_{\mathrm{all}}(w;k)\le q^{k-1}
+\]
+along an unbounded sequence. Nodality and a bounded cubic
+value therefore do not themselves force cancellation in the
+full normalized product record.
+
+This is an obstruction to a specified representation, not
+to all field recovery. A selected field basis may discard
+many monomials, and the denominator ideal of one recovered
+element can be smaller than the corresponding rational
+common denominator, as Lemma~\ref{an:ideal} explains. The
+example also has field degree three and uses redundant higher
+products. It does not contradict the higher-degree finiteness
+theorems. Its exact conclusion is that an argument retaining
+the entire product list cannot infer a small common
+denominator merely from primitive content, ordinary nodality,
+and a low homogeneous value.
+

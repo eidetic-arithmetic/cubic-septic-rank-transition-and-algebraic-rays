@@ -34,10 +34,12 @@ $$
  f={}&\sum_j N_j(x-b_j,y_j,z_j)+G+\ell x,\\
  G={}&\sum_i(\pi_i u_i y_{p_i}y_{q_i}
                +\pi_i^2 v_i z_{p_i}z_{q_i}),\qquad
- \ell=\tfrac23\kappa\, u\cdot v .                                 \tag{2}
+ \ell=\tfrac29\kappa\, u\cdot v .                                 \tag{2}
 \end{aligned}
 $$
-For an explicit instance take $s=3$, primes $(2,5,7,11)$, $u=(1,1,-2)$, $v=(1,-2,1)$, $B=(-8/9,2/9,0)$ and $b_{q_i}=0$. Then $\ell=-1$.
+For an explicit instance take $s=3$, primes $(2,5,7,11)$, $u=(1,1,-2)$, $v=(1,-2,1)$, $B=(-8/9,2/9,0)$ and $b_{q_i}=0$. Then $\ell=-1/3$.
+
+**Correction, 26 December.** In (2) the mixed contribution to the completed minimum is $-2\kappa(u\cdot v)/9$. The earlier coefficient $2/3$ in place of $2/9$ left a nonzero drift, equal to $-2/3$ in the example. The two constraints in (1) and the stationary shifts in (3) are unchanged. The [exact check](check_dependent_complexity.py) includes the drift in all three radical coordinates.
 
 Indeed $G(d)=0$. In a block $j$ in pair $i$ write $y_j=\theta_j(x-b_j+Y_j)$ and $z_j=\theta_j^2(x-b_j+Z_j)$. The contribution to the coefficient of $x$ besides $\ell$ is
 $$

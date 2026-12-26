@@ -90,3 +90,7 @@ Part of the Eidetic Arithmetic release program.
 ## December 26, 2026 UTC — successive exponents for unit-generated rows
 
 - [Sharp one-row and seven-row exponents](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md#december-26-2026-utc--the-exact-successive-exponents-for-unit-generated-rows) — fixed-field bounded-length unit combinations, exact exponent one for the first six independent tests and one half for seven; quantitative tradeoff under cited arithmetic input. Not an unrestricted rank-six stopping theorem.
+
+## December 26, 2026 — correction and growing dependent-block complexity
+
+- **[Erratum to the six-block neutral example](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/ERRATUM-2026-12-26.md)** — equation (2) uses the corrected coefficient \(2/9\), with \(\ell=-1/3\) in the printed example; earlier drift was not zero. Archive retained and exact independent stationary checks pass. [Dependent block complexity and rank results](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md#december-26-2026-1641-utc--active-rank-growing-dependent-blocks-and-complexity), under stated assumptions and arithmetic inputs.

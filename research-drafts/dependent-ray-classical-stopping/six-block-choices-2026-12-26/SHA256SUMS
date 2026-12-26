@@ -1,6 +1,6 @@
-2e84d604629ff6e0d8ca6221335e2a9c1ef7b44f1fbdb556920c5e2222338569  ./README.md
+1bd744a9e902060de5850b9474fca3b6775181e21e9bf498a63dc04193df724a  ./README.md
 968b73d581165821cb254d757651944c3baf9c4febd94b1ea5d0397c055d4538  ./REPLAY.txt
-2f25eeb75ec3ae5a7efa6348034076b625be98ad95a37475b24db5273f234721  ./SOURCE-BLOBS.tsv
+ba485cafd553fb6f347f0d621e2881428f3aa3e47d9f7c283a7fc880f3849fa6  ./SOURCE-BLOBS.tsv
 bd30cc499b6d667597dea1d0930812fdbbafad41d7487aab25d4adbcdad77cce  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py
 0ef0d0fa48e5dac8ec200238ef09ad2675af5519abaa17470afecc6d659d5ada  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fourth.py
 adab81b7c798c02eb57b9156e33b03bf66ced927c47e1606a73c075459317a95  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_pairs.py
@@ -8,7 +8,7 @@ ff2b4d14b25d8cd5da63c0216c30343f8ce68375f188aad4689831bc2c7c369c  ./source/paper
 5b7298ace0082b68ab2143ff8513379782fdef4a35d707a0abfaf8773032f246  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/fourth.md
 821d39a9041ed94b2051bfdab738a592dc084ed1a24be045b8eb22be300925c6  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/pairs.md
 39f82dc849a6e600ecf572a7f6a9bcc4c50100e531fb93a720cfe36d350dc739  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/rows.md
-f632df24bfab663c8bef727a85f5b51c9a530a9dba8bc5a597a221e504f9a3e9  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/triple.md
+8322ecebe58420743715df5a06aef478a89f53e9a263bcbefe9f3076563c8562  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/triple.md
 529c789882e501ca24fc2315b74cae60fc462cd206f4aa158c79640b5b6fe1ee  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/quadratic.md
 2651a651dd91ab4281480b573660a9a441ef65d2d3b66e56264a58d31ed5b954  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/seven-units.md
 f80fe01e5eee4df6aead55b171bc542b2014b7495b39a354cca558431dc37ee3  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/unit-rows.md
@@ -18,3 +18,17 @@ d20fe7cf5b4ac8f1a5caa22a77bab5147fd02740e4f1720d63fc8819a5f9b893  ./source/paper
 e6d58c834306dd93db0c943770f2f96632f6caf5ecf7f8282063528d6b358e7a  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/residue.md
 99f02aa37aff6f5e37166920958d77763585ccf7aaff89ba14f5ce9bf9855985  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/cubic-flags/sieve-explicit.tex
 96883d010f232a58e1f4820cb89f0260033335883b327d7a67dfaa3862a197c9  ./REPLAY-2026-12-26-1249.txt
+0acfd40736b5654d3bc5d21807526aa298710036e56c4915d4c594e02fa151c1  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/active-rank.md
+30f93df110d93a96c1fbdeb4551e924d0323523b18b0221a47b1c21b6d2beedd  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/all-pairs.md
+50fe8d5e41926abc7d8ef8f2b3b3bc240241d99319e0aa62acf475315374bcde  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/dependent-heights.md
+eb5636380f8e4cfdeb5e76e928c67031f4813b584444790bf317c8b6080ed7e7  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/dependent-complexity.md
+b153b1f5bc6c82ef371609c4451b7f5e412f6f8d3929c4987f96cd2765fdd337  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/orthant-distance-four.md
+0143049531d218fdbeed0b1b20222e81fdd2cdc703bc1e690c74bf7debc9a0db  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/orthant-hardness.md
+1e82dcc86f931cd125e29aa6d68197ee88fa4019c58b5d45dce442d80eab2752  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/dense-projections.md
+b78951e3692656f8a35c06f8e061ebc88fb157304cc8c2fb3b1f1b7fcb584a4d  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_active_rank.py
+81b7a6b4ca1100afaa92eab89eaf93ab7ad6cfd26555aed0a122354ed65adc78  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_all_pairs.py
+ba312dd552cee2d34f1845dd55917081d6d50b67a07cff66850c39f85f4e02b8  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_dependent_complexity.py
+bce2942c575e5259b4f8f14ba97b37593b2dbc18c8b6f2f8c3bb4f93de857cd2  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_orthant_four.py
+bd45f5c8131869338b9fd50a9a70e6614d4ea6bd8136d2345069587a851bd3c7  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_orthant_hardness.py
+1879b3a3c23eaad8345cce94014c5f90bb7feb74a24dbc37997490e79894f7d7  ./ERRATUM-2026-12-26.md
+97ff5af698961a96da2e321d2679f6364f64019812b014544e0658e8b9e4344d  ./REPLAY-2026-12-26-1649.txt

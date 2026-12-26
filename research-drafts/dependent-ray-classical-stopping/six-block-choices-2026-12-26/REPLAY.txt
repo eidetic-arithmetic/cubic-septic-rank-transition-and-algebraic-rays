@@ -9,3 +9,16 @@ Slot coefficients passed.
 ```
 
 These checks cover finite support and coefficient identities, not the general arithmetic/height proofs or Lean formalization.
+
+## Later continuation: Witt heights and Cartesian arrays (26 December 2026 UTC)
+
+All six exact original scripts executed with Python 3 -B and assertions enabled. Existing exact public imports `check_cartesian.py` and `check_orthant_hardness.py` loaded for the Cartesian check.
+
+- `check_witt_binary.py`: 1262 Witt ratios and two equations including nonzero remainders; 324 formal divided derivatives; auxiliary degree/jet budgets 9–2000.
+- `check_witt_affine.py`: 16, 48, 192 rational points and 272, 1968, 37056 two-slot lifts at p=17,41,193; saturation, lifting, differential and numerical checks passed.
+- `check_dense_hardness.py`: two 40-block and one 121-block cases, 3120 and 29040 positive crosses, exact optimum weights 8, 68719476737, 7.
+- `check_cartesian_products.py`: 134595 minors, isotropy, orthogonality, translations, both radical cancellations and exponent gap.
+- `check_pole_interpolation.py`: four projected-jet cases at n=9,27; kernel dimensions 3,0,0,0.
+- `check_pole_positivity.py`: both Hermitian tests and all principal minors, four rational residue evaluations, final rank 10.
+
+All passed; not a full arithmetic proof audit or Lean formalization.

@@ -80,3 +80,7 @@ Part of the Eidetic Arithmetic release program.
 
 - [Rank-ten jump law and higher-rank unit families](research-drafts/rank-ten-jump-law/README.md) — original dated source, exact proof notes, finite verification and scope limits.
 - [Classical effective stopping on dependent cubic rays](research-drafts/dependent-ray-classical-stopping/README.md) — original dated source, exact proof notes, finite verification and scope limits.
+
+## December 26, 2026 — further dated research drafts (08:42 UTC)
+
+- [Classical stopping for rank-six shifted triangles and dependent blocks](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.

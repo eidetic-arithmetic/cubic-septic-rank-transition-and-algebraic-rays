@@ -1,0 +1,5 @@
+Public relative path	Source path	Git blob SHA
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/unit-phase.md	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/unit-phase.md	76f627ed5928a5c79b0644fecd7a73c86d3b3ad8
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_phase.py	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_phase.py	9949c5db707e12ab25198d6bcafd6c6a34b2bc42
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/opposite-products.md	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/opposite-products.md	f72bd6eacdd7661a3de057bac9351c5d3377a1be
+source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py	papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py	bae612adad731b7613b88f5ea802d0e88afbf744

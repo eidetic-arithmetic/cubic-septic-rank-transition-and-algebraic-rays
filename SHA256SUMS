@@ -9,7 +9,7 @@ f313c98e0b4bc448595c51f04edcc6090efc8a02713273a31d29f58ca0f19825  ./Lean/AXIOM-A
 e6a11b62e2f3df4ba47a2c97a4928599ce92656454da9242818d8cb1de93b0c7  ./Lean/lake-manifest.json
 86391a1b31065e1fee820f8333d6c6db9ef14ec602f952ce286a16643bd17de1  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-ce4627649f2a636977da49427823f738f0e8dd98fcf80a190a60d8c4c66e81f9  ./README.md
+dfad073262f6438536769a9a47e25b9f726063f2716043a10ef8140bbd4ca887  ./README.md
 5e2ca5510817bb074f35dce98c55957143e20512cc4c6979496e83aeb90675f4  ./papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.pdf
 e6a0ba1870de5023f9941dc56085ce86fae21f6810d8acc7d41b917b24cd6a7d  ./papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex
 228a4a9bf20fc086465a354016eab729dfb8a6d6a35672d95ed71021ce9bc18f  ./papers/cubic-septic-rank-transition-and-algebraic-rays/PROOF-AUDIT.md
@@ -40,3 +40,15 @@ cbe677af9bfc387e55c2890baf409b718a9c8e37610ef43c611b57bfc73bfcdf  ./research-dra
 4fe76a744d93ff144bc83919fb55f79a85f79fa919e1e09a27bbaad1367486b1  ./research-drafts/algebraic-ray-optimization/SOURCE-BLOBS.tsv
 e1cedc582f504b0f3dfc08fc11555f0a825a21ee26d559ab82032e4f39c8d75c  ./research-drafts/algebraic-ray-optimization/REPLAY.md
 3a7d2593415b794c1c8e6932eeb17a83fbac64fc8bdd5e7539f7a571bc95de2b  ./research-drafts/algebraic-ray-optimization/SHA256SUMS
+19a28522338c073893b724360bb3c0aada21986b4c996a676a397903a43e111d  ./research-drafts/rank-ten-jump-law/source/papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/peaks.md
+22bed06f6a52ddce12747cb985019cf48df674ea8a6473607938ef337ef7ee6b  ./research-drafts/rank-ten-jump-law/source/papers/09-Cubic-Integer-Minimization/Infinity-and-Finite-Search/check_peaks.py
+0a8a407949de6b3e6d47dcb6c783edf9521d707af941167db85a5ab5daa60ba3  ./research-drafts/rank-ten-jump-law/README.md
+ba157ea0c38b1e070d53a6d4f4dd625e42fea6316f059a503baa91e51576b451  ./research-drafts/rank-ten-jump-law/SOURCE-BLOBS.tsv
+63a002e7fc763948f658e096470061d20f43ba3af494915d0dda019784fee468  ./research-drafts/rank-ten-jump-law/SHA256SUMS
+6aae5ab8cb1f89a20379db7e975ba7025fce465cfc22f72e588693958513d8ea  ./research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/unit-phase.md
+16c3aff7d6de674d24f88da253b7a812d3c6e3697658224aed4bf92cbd6ab96e  ./research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_phase.py
+1be551d1cfffc78be744925e789146d6027ed2d9c999a5cf4e397b8036441b54  ./research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/opposite-products.md
+bd30cc499b6d667597dea1d0930812fdbbafad41d7487aab25d4adbcdad77cce  ./research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py
+03453c9554e1cf20d644d3bea4394c6686857f90b65ab3991b90fc622c09494e  ./research-drafts/dependent-ray-classical-stopping/README.md
+8da5ea5f4b8167d90876915c3b6bef4eb041ec74b8481b45680bf8a711027de9  ./research-drafts/dependent-ray-classical-stopping/SOURCE-BLOBS.tsv
+f2a146ebd77b553d7ce6758bca0191463ee1a0a8f9ffe18ac770ee043975686b  ./research-drafts/dependent-ray-classical-stopping/SHA256SUMS

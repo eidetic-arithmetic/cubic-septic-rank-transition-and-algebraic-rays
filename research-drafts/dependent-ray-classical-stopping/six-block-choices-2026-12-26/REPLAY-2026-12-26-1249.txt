@@ -1,0 +1,9 @@
+Fresh assertion-enabled replay, 26 Dec 2026 UTC; pinned Math 5c4d7833eec64c3614aa95c1365febabb65be841. All source inputs verified byte-for-byte (Git blob identity), then executed in memory with Python -B, no source edits. Finite checks only.
+
+six-next/dec26/check_seven_units.py: exit 0
+6 2 1260 36
+4 3 504 36
+mixed pivot passed
+
+six-next/dec26/check_unit_rows.py: exit 0
+36 leading and 126 joint rank checks passed, equality (3,3,3)

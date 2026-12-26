@@ -30,3 +30,5 @@ Ternary collision test and checks on 21 trees and both six-block patterns passed
 ```
 
 These finite checks are not proofs of the general theorems or a substitute for independent review. The SHA256 manifest covers this package; the source blob register records exact source identities.
+
+[26 December continuation: six-block stopping, quadratic lifts and successive unit-row exponents](six-block-choices-2026-12-26/README.md).

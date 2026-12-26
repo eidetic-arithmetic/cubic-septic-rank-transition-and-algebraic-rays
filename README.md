@@ -74,7 +74,7 @@ Part of the Eidetic Arithmetic release program.
 
 ## Research draft — algebraic-ray optimization
 
-- [Effective Optimization at Algebraic Rays](research-drafts/algebraic-ray-optimization/README.md), original 16–17 December 2026 research; public archival draft 25 December 2026. The shifted-tube application uses the numerical EffectiveSubspace input and treats dependent blocks without the distance-five condition on the specified critical branch. It does not establish unconditional general rank-six optimization. The earlier independent [integer-grid conditional Lean implication](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/main/research-drafts/integer-grid-shifted-tubes) records the exact missing transverse row-cover inputs.
+- [Effective Optimization at Algebraic Rays](research-drafts/algebraic-ray-optimization/README.md), original 16–17 December 2026 research; public archival draft 25 December 2026. The shifted-tube application uses the numerical EffectiveSubspace input and requires the actual direction rank; [Corollary 12.3 has a counterexample to its printed distinct-class hypothesis](research-drafts/algebraic-ray-optimization/COROLLARY-12-3-NOTICE.md). It does not establish unconditional general rank-six optimization. The earlier independent [integer-grid conditional Lean implication](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/main/research-drafts/integer-grid-shifted-tubes) records the exact missing transverse row-cover inputs.
 
 ## December 26, 2026 — dated research-draft continuation
 
@@ -94,3 +94,7 @@ Part of the Eidetic Arithmetic release program.
 ## December 26, 2026 — correction and growing dependent-block complexity
 
 - **[Erratum to the six-block neutral example](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/ERRATUM-2026-12-26.md)** — equation (2) uses the corrected coefficient \(2/9\), with \(\ell=-1/3\) in the printed example; earlier drift was not zero. Archive retained and exact independent stationary checks pass. [Dependent block complexity and rank results](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md#december-26-2026-1641-utc--active-rank-growing-dependent-blocks-and-complexity), under stated assumptions and arithmetic inputs.
+
+## December 26, 2026 — shared products and dense block continuations
+
+- [Shared products and simultaneous curves](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md#december-26-2026--shared-products-and-dense-curves) — structural classification under stated private-coordinate/uniqueness and independence hypotheses, fixed-size height scale under cited joint prime count, polynomial bit bounds for specific full-projective weight families. No general arbitrary-rank or rank-six classical cutoff.

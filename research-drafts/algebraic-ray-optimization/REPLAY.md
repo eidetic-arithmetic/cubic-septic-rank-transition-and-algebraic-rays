@@ -1,5 +1,7 @@
 # Fresh targeted verification — 25 December 2026 UTC
 
+**Historical receipt:** the line claiming a rank bound for all distinct blocks is not a valid input-rank test. See the [26 December correction](COROLLARY-12-3-NOTICE.md). A new exact regression code checks inverse classes and 100 integral unit-orbit points; the original transcript below is preserved.
+
 Original source copied without edits. The six local Python scripts were run with Python 3 and `-B`; all exited 0. Exact algebra and finite checks, not a proof of the universal arithmetic claims.
 
 ```text

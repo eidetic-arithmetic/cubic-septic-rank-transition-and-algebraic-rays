@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,73,91}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Shared products at neutral cubic contact}}
+\pagestyle{myheadings}\markright{\small\textsc{Shared products at neutral cubic contact}\hfill\textsc{December 2026}\qquad}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}\newcommand{\K}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rev}{4af523f036f7ab077ecc895ad5786189b2fadef4}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Cubic integer minimization \quad / \quad Research manuscript \quad / \quad 26 December 2026}}\par
+\vspace{13pt}
+{\LARGE\bfseries Shared products at neutral cubic contact}\par
+\vspace{7pt}
+{\large Chord identities, interaction graphs and the last grid height}
+\end{center}
+\begin{abstract}
+A product of two signed cubic blocks may have many representations.
+We allow arbitrarily many such products to share a core of blocks.
+Whenever the additional pairs have independent private coordinates and the two signed sums of each chosen core pair have unique core representations, every private block can interact only with its mate. The core itself may have arbitrary other collisions. For a core with no dependencies on six or fewer columns we obtain an exact classification of the possible underlying interaction graphs as the allowed products vary. Each component is a path, a cycle or a clique. In particular every branching tree is excluded and cliques of every order occur.
+
+A second argument eliminates the translating scalar from two rational projections. It gives the full moving-grid exponents on dense Cartesian systems, including the known examples defeating every small-field projection. The optimization bound uniform in dimension follows for the private extensions. A uniform bound on minimum degree for all neutral systems is false.
+\end{abstract}
+
+\section{The model and the two questions}
+In a ternary vector space label a basis by independent positive rational cube classes. The real radical field is the direct sum of its rational lines $K_v$, with $K_vK_w=K_{v+w}$ and $K_0=\Q$. One may take inverse cube roots of distinct primes as generators. The direct sum follows by adjoining a cube root of unity and using the independent cubic characters. Independence of rational cube classes persists in that quadratic extension by the norm. Write $a_i$ for the column of block $i$, $\theta_i=m_i^{-1/3}\in K_{a_i}$, and
+\[
+ C=\sum_{i=1}^r\lambda_i(x^3+m_i y_i^3+m_i^2 z_i^3-3m_i x y_i z_i),
+ \qquad d=(1,(\theta_i,\theta_i^2)_i).
+\]
+All $m_i,\lambda_i$ are positive rationals. Take $r\ge2$, rational lower terms $f=C+Q+L+c$ of degrees $2,1,0$, and $n=2r+1$. Unless otherwise specified every set of at most three columns is independent (distance at least four). Write $S=\{0,\pm a_i\}$ and $V=\bigoplus_{v\in S}K_v$. The two slots have labels $a_i,-a_i$. A cross term joins distinct blocks, and its degree below means the sum of the slot labels. A neighbor is a block joined by a nonzero cross term.
+
+We require $Q(d)=0$ and minimum zero for the coefficient of $t$ in $f(td+e)$ on $e_x=0$. Call this \emph{neutrality} and denote the unique minimizing $e$ by $u$. The two questions are which interactions can survive, and whether enough arithmetic information remains to bound the last point of a grid on a sublevel. They have different answers for sparse and dense systems.
+
+\paragraph{Reduction to the slots.}
+Let $G$ consist of the cross terms of $Q$. Each degree is outside $S$ and the terms there sum to zero at $d$. The remainder $Q-G$ is absorbed by separate rational translations of the cubics. Indeed the block polars eliminate $y_i^2,xy_i,y_i z_i$, leaving $x^2,xz_i,z_i^2$ with independent evaluations. Write $b_i$ for the translation subtracted from $x$ in block $i$ and set
+\[
+ P_i=\theta_i G_{y_i}(d),\quad T_i=\theta_i^2 G_{z_i}(d),\quad
+ c_i=(9\lambda_i)^{-1}.
+\]
+Each evaluation enters one slot at each endpoint. Completing the form
+$3\lambda_i(v^2-vw+w^2)+P_iv+T_iw$ in the translated and normalized transverse variables gives
+\begin{align}
+ W&=\sum_i\bigl[b_i(P_i+T_i)+c_i(P_i^2+P_iT_i+T_i^2)\bigr]\ \in V,
+ \label{drift}\\
+ u_{y_i}/\theta_i&=-b_i-c_i(2P_i+T_i),\qquad
+ u_{z_i}/\theta_i^2=-b_i-c_i(P_i+2T_i).
+ \label{offset}
+\end{align}
+This is the reduction of \cite{base}. In \eqref{offset} we have removed rational translations of the nonshared coordinates. They do not affect the rational projections used below. The residual linear term and the differential of $G$ on these translations have values in $V$. Conversely \eqref{drift} suffices when the rational linear term is free, since evaluation onto $V$ is surjective. These formulas are unchanged by interchanging slots together with their labels and normalizations.
+
+\section{A local form of the chord argument}\label{chord}
+We isolate how much of the one-product proof survives other interactions. Use independent $h,e_1,\ldots,e_s$, $s\ge2$, with $e_{-i}=-e_i$. The paired columns are $e_i-h,e_{-i}-h$, summing to $h$. Besides $\pm h$ the internal collisions have degrees $e_i-e_j$ for $|i|\ne |j|$. The readings $x_{ij}\in K_{e_i-e_j}$ are taken on $(e_i-h)-(e_j-h)$, with $x_{-j,-i}=-x_{ij}$. This follows by comparing private coordinates, or directly by observing that a relation has equal coefficients within each pair and these coefficients sum to zero.
+
+Write $w_i=w_{-i}$ for the sum of the two $c$'s in pair $i$ and $d_i=-d_{-i}$ for the difference of their $b$'s. Put $B_i=\sum_j x_{ij}$, excluding the same absolute index. The difference readings in block $i$ are $B_i,-B_{-i}$. Their contribution, including translations, is
+\[
+ \sum_{i>0}\{w_i(B_i^2-B_iB_{-i}+B_{-i}^2)+d_i(B_i-B_{-i})\}.
+\]
+For distinct absolute indices, the coefficients at $e_j-e_i$, $-e_i-e_j-e_k$ and $-e_i$ respectively give the equations
+\begin{align}
+0&=(w_i+w_j)x_{ij}^2+(d_i+d_j)x_{ji}+\sum_k w_k x_{jk}x_{ki},\label{edge}\\
+0&=w_i x_{ij}x_{ik}+w_j x_{ji}x_{jk}+w_k x_{ki}x_{kj},\label{tri}\\
+0&=\sum_{\substack{j>0\\j\ne |i|}}(2w_i-w_j)x_{ij}x_{i,-j}.\label{bal}
+\end{align}
+The sum in \eqref{edge} uses both signs outside the displayed absolute indices. Equal-slot products carry factor two, opposite slots factor one. In \eqref{tri} the common factor two has been divided out. For a single product the common terms cannot contribute, by their $h$ coordinate.
+
+\begin{lem}[One balance equation per triangle suffices]\label{local}
+Assume \eqref{edge} and \eqref{tri} for all signs. On every three absolute indices require \eqref{bal} at both signs of at least two of them, with its full sum over the system. Then all $x_{ij}$ vanish.
+\end{lem}
+\begin{proof}
+We give the algebra, including the four-point identity of \cite{chord} and the weaker balance hypothesis. Put $y_{ij}=w_iw_jx_{ij}$, $q_i=1/w_i$, and
+\[
+ D_{ij}=y_{ij}y_{ji},\quad S_{ij}=y_{ij}^3+y_{ji}^3,\quad
+ F_{ij}=y_{ij}^3-y_{ji}^3,\quad
+ \Delta_{ijk}=y_{ij}y_{jk}y_{ki}-y_{ji}y_{kj}y_{ik}.
+\]
+On an occupied edge $S,F$ are nonzero by distinct real radical lines. Multiply \eqref{edge} by $x_{ij}$, subtract the reversal and rescale. Use \eqref{tri} also with all signs reversed. This gives
+\begin{align}
+0&=(q_i+q_j)F_{ij}+\sum_k q_k\Delta_{ijk}, \label{alt}\\
+0&=y_{ij}y_{ik}+y_{ji}y_{jk}+y_{ki}y_{kj}
+ =y_{ji}y_{ki}+y_{ij}y_{kj}+y_{ik}y_{jk}.\label{two}
+\end{align}
+Draw the arrow $i\to j$ for $y_{ij}\ne0$. If it is single, a nonzero $\Delta$ requires $j\to k\to i$. If either of these is double, \eqref{two} forces both double and $y_{jk}y_{ki}=y_{ij}^2$. Then $\Delta=F_{ij}$. Positivity in \eqref{alt} requires a directed triangle of singles. Two outgoing singles to distinct absolute indices violate \eqref{two}. Both $k$ and $-k$ cannot complete this triangle either, since $j\to-k$ gives $k\to-j$ in addition to $k\to i$. Thus the triangle is unique. Writing $P=y_{ij}y_{jk}y_{ki}$, its three equations have the form $C_{ij}y_{ij}^3=-q_kP$ with $C_{ij}>0$. Multiplication is impossible.
+
+All surviving edges are double. Two steps close whenever the three absolute indices differ. In a shortest path of length three the first four vertices would therefore be $i,j,-i,-j$, with the first and last already adjacent. Hence a component contains every edge between different absolute indices in it. It either uses one sign per index or is invariant under negation. By \eqref{alt} it needs at least three absolute indices.
+
+\paragraph{Two chords.}
+Choose a clique with distinct absolute indices and call one vertex $0$. Write $u_i=y_{0i}$, $v_i=y_{i0}$, and $D_i,S_i,F_i$ for the corresponding edge quantities. The system
+\[
+ v_i y_{ij}+v_j y_{ji}=-u_i u_j,\qquad
+ u_j y_{ij}+u_i y_{ji}=-v_i v_j
+\]
+cannot have $D_i=D_j$, since compatibility would give $(u_i u_j)^3=D_i^3$ and $u_j=v_i$ on distinct lines. Thus
+\[
+ y_{ij}=(v_i v_j^2-u_i^2u_j)/(D_i-D_j).
+\]
+Let $\alpha=(S_i-S_j)/(D_i-D_j)$, $\beta=S_i-\alpha D_i$, and $T=(F_i+F_j)/(D_i-D_j)$. Substitution gives
+\begin{equation}\label{sub}
+ S_{ij}=\alpha D_{ij}+\beta,\quad F_{ij}=F_i+T(D_{ij}-D_i),
+ \quad\Delta_{0ij}=F_i-TD_i .
+\end{equation}
+For the first sum of \eqref{two} the substitution gives the identity
+\[
+ (D_i-D_j)(D_i-D_k)(D_j-D_k)
+ \sum_{\cyc} y_{ij}y_{ik}
+ =u_i u_j u_k\det[(S_l,D_l,1)^{\mathsf t}]_{l=i,j,k}.
+\] Thus $\alpha,\beta$ work throughout the clique. In a component with both signs of at least four indices, changing one sign preserves a triangle and therefore the line. Reversing all signs negates $S$ while keeping $D$, impossible.
+
+
+\paragraph{Both signs of three indices.}
+Only these three indices enter \eqref{bal} within this component. With $r_{ij}=y_{ij}/y_{ji}$, division using the two signs in \eqref{bal} gives
+$r_{ij}r_{i,-j}=r_{ik}r_{i,-k}$ unless $w_j=w_k=2w_i$. At most one index is exceptional. We therefore have at least one balanced index $i$.
+
+Write $A=r_{ij}$, $B=r_{jk}$, $C=r_{ki}$ and $R=ABC$. Dividing \eqref{two} by $y_{ij}y_{jk}y_{ki}$ shows that $(1/y_{jk},1/y_{ki},1/y_{ij})$ is orthogonal to $(1/C,1/A,1/B)$ and $(1/A,1/B,1/C)$. These vectors are independent since the ratios are on distinct lines. Their cross product gives a nonzero $E$ with
+\[
+ y_{ij}=E\,A^2/(A^3-R)
+\]
+and its cyclic versions. All denominators are nonzero since the perpendicular vector has no zero coordinate. Balance keeps $R$ unchanged on flipping $i$, and the fixed edge $jk$ then keeps $E$ unchanged. Compare the two signs of $k$ on the fixed edge $ij$, doing so for both signs of $i$. The same two fractions $E_\pm/(X-R_\pm)$ agree at two distinct $X=r_{\pm i,j}^3$. Clearing denominators proves equality of both parameters. Comparing the signs of $j$ on $ki$ gives the same conclusion. Thus all flips preserve $E,R$. Total reversal takes $R$ to $1/R$ and gives $y_{-i,-j}/y_{ij}=-1/A$. The formula gives $-R/A$ for $R=\pm1$, forcing $R=1$. Every $\Delta$ vanishes, contrary to \eqref{alt}. This step is why one may lose the equation at a shared index.
+
+\paragraph{Four vertices.}
+On an oriented triangle \eqref{sub} says $F=tD+\Delta$ cyclically with alternating slope $t$. The distinct $D$'s are the roots of
+\begin{equation}\label{cubic}
+ 4D^3+(tD+\Delta)^2-(\alpha D+\beta)^2=0.
+\end{equation}
+For completeness write $(D_1,D_2,D_3)=(A,B,C)$ and $(F_1,F_2,F_3)=(x,y,z)$. Put $T=(x+y)/(A-B)$, $U=(x+z)/(A-C)$, $V'=(y+z)/(B-C)$. Vieta gives $D_{12}=(\alpha^2-T^2)/4-A-B$, and analogously $D_{13}$. Using \eqref{sub}, expansion yields
+\begin{align*}
+ &4(A-B)^2(A-C)^2(B-C)
+ \{F_{12}+F_{13}-(T+V'-U)(D_{12}-D_{13})\}\\
+ &\qquad=[2Ax+Ay+Az-Bx-Bz-Cx-Cy]
+ \sum_{\cyc}(B-C)(-4A^3+\alpha^2 A^2-x^2).
+\end{align*}
+The final parentheses equal $-2\alpha\beta A-\beta^2$, so the cyclic sum vanishes. The adjacent difference $D_{12}-D_{13}$ is nonzero. We have proved
+\[
+ t_{ij\ell}+t_{jk\ell}+t_{ki\ell}=t_{ijk}.
+\]
+This polynomial verification includes singular cubics.
+
+\paragraph{The remaining clique.}
+With one sign per index, put $q=\sum q_i$ over this clique and $s_{ij}=F_{ij}/D_{ij}$. By \eqref{alt},
+$q s_{ij}=\sum_{k\ne i,j}q_k t_{ijk}$.
+Alternation gives $\sum_{j\ne i}q_j s_{ij}=0$. Adding around a triangle and using the four-vertex identity gives $\sum_{\cyc}s_{ij}=t$. Hence $2t+\Delta\sum_{\cyc}1/D_{ij}=0$. Taking the negative logarithmic derivative of \eqref{cubic} at zero gives $\beta(\alpha\Delta-t\beta)=0$. If $\beta\ne0$, $F/S$ is constant on the triangle and so is $y_{ij}/y_{ji}$, impossible. Thus $\beta=0$ and $\alpha\ne0$.
+
+Write $P,Q'$ for the forward and reverse triangle products. Vieta gives $4PQ'=-(P-Q')^2$, so $P=-Q'$. Consequently $r_{ij}=-z_i/z_j$ for real nonzero $z_i$ by fixing a base vertex. Their absolute values are distinct. Now
+\[
+ s_{ij}=\alpha\,\frac{z_i^3+z_j^3}{z_i^3-z_j^3}.
+\]
+At a vertex maximizing $|z_i|$ all terms have the same strict sign, contradicting the positive weighted sum zero.
+\end{proof}
+
+\section{Several products on an arbitrary core}\label{overlap}
+Start with any distance-four core of $m$ columns spanning $U$. Choose a simple graph on them. On each chosen edge orient its endpoints by signs as $a,b$ and set $h=a+b$. Require that both $a+b$ and $a-b$ have unique unordered signed representations in the core. To $h$ attach $s_h\ge1$ private pairs
+\[
+             p_{h,l},\quad h-p_{h,l}\qquad (1\le l\le s_h),
+\]
+where all $p_{h,l}$ are independent modulo $U$. Set $P=\sum_h s_h$ so $r=m+2P$. There is no restriction on the degree, cycles or intersections of the chosen edges at core vertices.
+
+\begin{thm}[Private pairs]\label{main}
+Every neutral quadratic on this system has only the following cross terms.
+\begin{enumerate}
+\item Within each private pair only its two terms at $\pm h$ may occur.
+\item In the core one may use the chosen representations at $\pm h$ and the original core collisions.
+\end{enumerate}
+The condition for realizing any such list by rational lower terms is exactly coefficient cancellation at each signed degree and the linear feasibility test in \eqref{test} below. The sparsity conclusion also holds with both choices $a+b,a-b$ attached to the same pair of blocks, provided their two core weights are equal whenever both choices are used.
+\end{thm}
+\begin{proof}
+Any relation using a private column uses both columns of that pair with equal coefficients. A relation of length at most four using two private pairs requires their centers equal up to sign. One private pair requires the specified two core columns by uniqueness. This proves distance four and lists all new collisions, including those in the two-choice version. In each group the core representation and the private pairs form the system of Section~\ref{chord}, with $e_0=a+h=b-a$ for the core pair and $e_l=p_{h,l}+h$ for the others. These are independent with $h$. Here $0$ denotes one absolute index with two formal signs.
+
+Fix this group. Every test in \eqref{edge}, \eqref{tri} and every private test in \eqref{bal} has a nonzero private coordinate and lies outside $S$. Indeed a single private coordinate in a slot is accompanied by $\pm h$, not by zero or $\pm e_0$. Other groups cannot supply that private coordinate. A mixed contribution from outside the group must meet a difference of degree $\pm e_l\pm e_0$ at a core endpoint. To affect a tested degree its second label must be zero or $\pm e_0$, by comparing the private and core coordinates. Zero is absent and $\pm e_0$ cannot occur by uniqueness unless the opposite choice was attached. In that case the two difference readings on the core endpoints are negatives and occupy opposite slots relative to the group orientation. The $\pm e_0$ core reading also uses opposite slots at those endpoints. Thus the two mixed coefficients have the same slot factor and cancel when $c_a=c_b$. Terms with two external factors have no private coordinate of this group.
+
+The singleton test at $e_0$ can be lost. All required private singleton tests remain, so Lemma~\ref{local} applies. This eliminates every difference. The remaining claims follow from the collision list and square completion.
+\end{proof}
+
+\paragraph{An unrestricted feasibility criterion.}
+Here is a useful formulation of the last step for \emph{any} distance-four system. Fix candidate cross terms satisfying $G(d)=0$ and project to $K/V$, where $K$ is the radical field. With brackets denoting this quotient, form the rational columns and target
+\begin{equation}\label{test}
+ M_i=[P_i+T_i],\qquad
+ t=-\Big[\sum_i c_i(P_i^2+P_iT_i+T_i^2)\Big],\qquad
+ \rk M=\rk[M\mid t].
+\end{equation}
+The rank equality is necessary and sufficient for completion with free translations and linear term. If they are prescribed, use their actual values in the square completion. With explicit radical labels one needs only degrees appearing in these sums. Thus the test uses polynomially many rational operations and polynomial bit size for explicit generators, by clearing the products of input denominators and using minors. No search through the whole field basis is needed. The test decides extension of fixed coefficients, not existence with a prescribed zero pattern.
+
+\section{Which shared interactions actually occur?}\label{graphs}
+Suppose now that every set of at most six core columns is independent. Use one choice per edge. The \emph{active core graph} retains a chosen edge only when its core representation has a nonzero coefficient in at least one orientation. A double edge has both. An edge with only one is called single. These words refer to readings, not parallel edges.
+
+\begin{thm}[Classification as the allowed products vary]\label{class}
+Every connected component of the active core graph is an isolated vertex, a path, a cycle, or a clique. A component containing a double edge is a clique with at most one single edge. Every graph in the stated list, including arbitrary disjoint unions, occurs on such a core with suitable choices of products and at most three private pairs per chosen product. All core weights may be equal.
+\end{thm}
+\begin{proof}
+Lift a core vertex $i$ to its two signs, with labels $a_{-i}=-a_i$. Write $x_{ij}$ for the reading at $a_i-a_j$ on this pair, zero when absent. Now $x_{-j,-i}=x_{ij}$, with a plus sign. Set $y_{ij}=c_i c_j x_{ij}$. Coefficients at $-a_i-a_j-a_k$ give precisely \eqref{two}: the only possible terms are equal-slot products centered at one of the three vertices. Indeed all possible contributions use at most three core indices, so comparison involves at most six. Private blocks contribute only constants and single-edge degrees. The two equations follow on reversing signs. The opposite-slot product of a two-step path instead gives a degree on its two outer vertices.
+
+With only singles, no two outgoing singles are possible at a signed vertex by the first equation of \eqref{two}, and likewise for incoming singles. Hence the ordinary degree is at most two, giving the first alternatives. If $ij$ is double and $jk$ is present, choose signs along the path. Then $ik$ must be present with these signs. If $jk$ is single, $ik$ must be double. Indeed two singles at a vertex have to form a directed path. Then for singles $i\to j\to k$ the first sum reduces to $y_{ki}y_{kj}$ and the second to $y_{ik}y_{jk}$, so $y_{ik}=0$ and $ik$ cannot be double. Thus every vertex reached from a double has a double neighbor, and the doubles connect the whole component.
+
+Fix a signed root. Along a path of doubles, adjacency to the root propagates by the preceding closure, so the root sees every vertex. The signs are unique since only one projective choice is allowed per pair. Applying this argument from any root gives a clique. To see the signs are globally consistent, propagate from the fixed root along a spanning tree of doubles. Each tree edge agrees with the assigned signs by closure. For a nontree edge $v_0v_l$ take the tree path $v_0,\ldots,v_l$. Starting from its sign at $v_0$, closure successively forces $v_0v_2,\ldots,v_0v_l$ with the assigned signs. Uniqueness settles consistency.
+
+It remains to count singles in this clique. Two adjacent singles would have to lie on a directed triangle of singles by \eqref{two}. A double neighbor of one of its vertices outside the triangle has doubles to all three. Use that neighbor as vertex $0$ in \eqref{sub}. The three incident $D$'s are distinct by the same compatibility argument as before. The determinant identity puts the three singles on one line $S=\alpha D+\beta$. They all have $D=0$, forcing equal nonzero cubes on distinct lines. Thus singles form a matching. If two disjoint singles occur, use their four endpoints, taking the tail of one single as vertex $0$. All three $u_i$ are nonzero, one $D_i$ is zero and the other two are distinct and nonzero. The substitution and determinant identities still apply. Again the singles have equal cubes, impossible.
+
+
+\paragraph{Realization.}
+For each nontrivial component allow all its differences $a_i-a_j$ as centers, even between nonadjacent vertices, with three private pairs each. On a path or cycle orient singles consecutively, with arbitrary nonzero readings on the corresponding radical lines. There are no products using the same slot at a vertex. For a clique take nonzero $z_i\in K_{-a_i}$ and set
+\[
+                  y_{ij}=\frac{z_i^2z_j}{z_j^3-z_i^3}.
+\]
+This has degree $a_i-a_j$ and is everywhere nonzero. For three vertices the first sum of \eqref{two}, divided by $z_i z_j z_k$, is
+$\sum_{\cyc}t_i/((t_j-t_i)(t_k-t_i))=0$ with $t_i=z_i^3$. The second sum vanishes by the same common-denominator calculation (or replace every $z_i$ by $1/z_i$, which transposes the readings). Mixed signs across the lift give at most one edge when the signs are not all alike. Thus the only remaining nonconstant drift degrees are among the allowed differences.
+
+At a center choose generators $g,g^2$ of the opposite lines, $g^3\in\Q^\times$. If the core readings in these units are $A,B$, use private lists
+\[
+ (1,0,-1-A),\qquad (0,1,-1-B).
+\]
+They cancel the two sums. The first two private translation sums give independent coefficients at these two degrees, so solve for them after all squares and core products have been evaluated. No other center is affected. The constant is supplied by a rational linear term in $x$. One may ensure every private pair is touched by replacing the two initial ones by generic nonzero rationals and adjusting the last entries. This proves the assertion.
+\end{proof}
+
+For example, a triangle-free allowed graph has active degree at most two, and any adjacent active edges there must be single. In contrast a complete graph can be entirely double. Its explicit realization lies on $S=D$ in \eqref{sub}. The positive-weight contradiction in the one-product problem used \eqref{alt}. At the core edges the private translation sums now pay the two drift equations separately, so that subtraction is unavailable.
+
+\section{Consequences uniform in the number of blocks}\label{uniform}
+Use explicit binary rational input of length $L_0$, including the full-rank rational affine lattice and rational subpolyhedron of the nonnegative orthant. Neutrality and the structural hypotheses are promises. For the height statement take $H\ge2$ bounding $r$, individual multiplicative heights of $m_i,\lambda_i$ and lower coefficients, and the absolute sublevel threshold.
+
+\begin{cor}\label{height}
+For every nonempty family of private pairs in Theorem~\ref{main}, on the grid $M^{-1}\Z^n$ every point of the given sublevel satisfies
+\[
+            \|X\|_\infty\le H^{C_\epsilon} M^{6+\epsilon}.
+\]
+More generally replace $6$ by $2(k+1)/(k-1)$ for fixed $2\le k\le 2P$. Every nonempty feasible instance attains its minimum. Each coordinate of every optimizer has $O(L_0)$ bits. Strict and weak thresholds are strongly $\NP$-complete, exact value and lexicographically least optimizer are $\FP^{\NP}$-complete under polynomial-time metric reductions, and parity on nonempty instances with integer minimum is $\mathsf P^{\NP}$-complete.
+\end{cor}
+\begin{proof}
+There are $2P$ blocks of degree at most one, regardless of the rest of the core. Apply \cite{height}, Theorem 1, with $b=1$. To clarify the uniformity, after dividing $y_i,z_i$ by $\theta_i,\theta_i^2$, let $D$ be the maximum deviation from $x$. The orthant cubic dominates $\tfrac12\min_i\lambda_i\max(x,D)D^2$, and the lower terms cost $H^{O(1)}(xD+D^2+x+D+1)$. Hence $D\le H^{O(1)}$. The exact identity
+\[
+ f(xd+u+w)=x q(w)+f(u+w),\qquad w_x=0,
+\]
+with $q$ the sum of the positive transverse binary forms, gives $\|w\|_\infty\le H^{O(1)}x^{-1/2}$ for $x\ge1$. Project onto $x$ and $k$ selected blocks. The offsets there use only those blocks and their mates by differentiation of the original quadratic, so field degree is at most $3^{2k}$ and logarithmic heights are $O_k(\log H)$. On the augmented integer vector of projected coordinates multiplied by $M$, with $M$ appended, the forms for $Mx,M$ and the $2k$ errors have product at most
+$H^{O_k(1)} M^{2k+2}x^{1-k}$.
+The effective real-place estimate and bounded-height rational exceptions of \cite{places,height} give the claimed power. On an exception take a small integral normal. Its directional coefficient cannot vanish by independence, and has a fixed-degree height lower bound. This is where the bounded local field enters.
+
+For the lattice, a common denominator costs $O(L_0)$ bits. A feasible incumbent of size $2^{O(L_0)}$ follows by homogenizing $X=v+B(z^+-z^-)$ together with the inequalities and nonnegativity constraints. Clear denominators by rows. The product of nontrivial row norms is $2^{O(L_0)}$, so primitive integral extreme rays have this size by minors. At homogenizing coordinate one, decompose into at most the ambient dimension many rays and subtract integer parts of coefficients on rays with homogenizing coordinate zero. The two integer parts of the lattice parameter stay integral and the remaining lift has the asserted size. Its value gives a finite incumbent sublevel. Clearing the objective denominator on the grid and binary searching the value and then the coordinates with bounded certificates proves the upper claims as in \cite{cost}.
+
+For hardness, the single-product instances in \cite{cost} are already in our family. Take one pair as the two core blocks and the rest private. The corrected linear term of \cite{err} is essential: for unit weights and lists $u',v'$ it is $2g^3(u'\cdot v')x/9$ in addition to the translated cubics. For the basic lists $(1,1,-2),(1,-2,1)$ and $g^3=1/2$ this gives $-x/3$. The reductions use $x=0$ on the optimizing slice. Their output length obstruction also transfers. These lower bounds use the union of the stated instances, without claiming hardness of each individual graph.
+\end{proof}
+
+\paragraph{How little rank is needed.}
+Even one attached pair suffices when the rest of the core has no short relations. More generally take an arbitrary distance-four core and add two new independent core columns and one private pair on their sum. This preserves every old interaction and allows vanishing new coefficients. There are also low-rank examples with all blocks touched. Take an even $m$ and choose $m$ core vectors greedily outside the spans of all sets of at most five predecessors. Dimension $O(\log m)$ suffices by counting the forbidden vectors. Use a perfect matching and two private pairs per edge with the three-pair construction of \cite{err}. Then $r=3m$ and the rank is $m+O(\log m)$, strictly below half for large $m$. Large active cliques are obtained independently from Theorem~\ref{class}.
+
+\section{The full scale for a fixed size}\label{scale}
+For any real scalar $\alpha$ let
+\[
+ W_\alpha=\{z\in\Q^n:z\cdot(u-\alpha d)\in\Q\},\qquad
+ e=(n-3)/2,\qquad \mathcal S=M^{(n+1)/e}B^{(n-1)/e}.
+\]
+We use the projection theorem of \cite{grid,height}. If
+\begin{equation}\label{threshold}
+        4\dim W_\alpha\le3(n+1)\qquad\hbox{for every }\alpha,
+\end{equation}
+then the largest $T=X_0\ge2$ with
+\[
+ X\in m'^{-1}\Z^n,\quad M\le m'\le2M,\quad
+ \|X-Td-u\|_\infty\le B T^{-1/2},\quad B\ge1
+\]
+has scale $\mathcal S(MB)^{o(1)}$ for fixed data. Indeed the competing scale at dimension $a>3$ is $M^{2a/(a-3)}B^{2(a-1)/(a-3)}$. Its $M$ exponent is no smaller precisely when $4a\le3(n+1)$, and its $B$ exponent is always no smaller for $a\le n$. The lower estimate allows any fixed open patch in the interior of the normalized error box and least denominator $m'$. For fixed dimension the upper estimate costs $H^{C_\eta}(MB)^\eta$, and the lower estimate at scale $\mathcal S(MB)^{-\eta}$ applies once $MB\ge H^{C'_\eta}$ for small fixed rational $\eta>0$. This is the uniformity argument of \cite{height}: after \eqref{threshold}, its dual lattice proof uses only independence, fixed dimension, bounded field degree and logarithmic heights $O_n(\log H)$, all valid here. On fixed rational sublevels strictly above $f(u)$ the height exponent in $M$ is $(n+1)/e$ up to arbitrarily small loss. Use the positive transverse form for the upper bound and an inner error box about zero for the lower. The latter lies in the orthant for large $T$. Uniformity here includes the height of the threshold.
+
+\begin{thm}\label{privategrid}
+For the private extension of Theorem~\ref{main}, suppose every private pair is touched and $2P\ge m-1$. Then \eqref{threshold} holds. In particular this covers every all-touched instance of the simple graph family of Theorem~\ref{class}.
+\end{thm}
+\begin{proof}
+If $\dim W_\alpha\le4$ the claim is immediate. Otherwise for each private pair some nonzero row in $W_\alpha$ avoids its four slots. Express $\alpha$ from that row using $z\cdot d\ne0$. By Theorem~\ref{main} the expression lies in the field omitting that private generator. Intersecting gives $\alpha\in K_U=\bigoplus_{v\in U} K_v$.
+
+For a private pair $p,q=h-p$, write $A,D$ for the actual readings in $K_h,K_{-h}$. Modulo rational translations the four entries of $u-\alpha d$ lie in two distinct cosets of $U$, different also from those of other pairs. In the first coset their ratios to their directional entries are
+\[
+ -b_p-\alpha-c_p(2A+D),\qquad -b_q-\alpha-c_q(A+2D).
+\]
+In the other coset exchange $p,q$. If each coset has a nonzero entry they give rank at least two modulo $\Q$. If the first vanishes then $b_p=b_q$ and either $A\ne0,D=0,c_q=2c_p$, or $D\ne0,A=0,c_p=2c_q$. In either case the other two ratios are nonzero rational multiples of the same radical. Their directional labels are distinct, hence the two entries are independent. The other case is symmetric. Thus $n-\dim W_\alpha\ge2P\ge(r-1)/2$, as claimed. In the simple graph family a touched core vertex must use a chosen edge, so $m\le2P$.
+\end{proof}
+
+
+\section{Eliminating the shift from two rows}\label{cart}
+The next criterion imposes no incidence hypothesis. It is useful when the field generated by even two complete readings is too large for a uniform argument. Index the coordinates by $S$, write $d_v$ for the corresponding directional entry, and choose a generator $\gamma_g$ of each external line $K_g$, $g\notin S$. Decompose
+\[
+ u(z)=z\cdot u=u_S(z)+\sum_{g\notin S}\gamma_g\ell_g(z),\qquad
+ d(z)=z\cdot d,\qquad u_S(z)\in V.
+\]
+Here the $\ell_g$ are rational forms. Let $E$ be the set of nonzero external forms, indexed by degree.
+
+\begin{prop}[Elimination by translations of the support]\label{elim}
+For $W=W_\alpha$, put $c=\operatorname{codim} W$. Suppose some external forms have already been shown to vanish on $W$ and delete their indices from $E$. For $h\in E$ suppose there is a set $J\subset S$ of size $>c$ such that for every $v\in J$,
+\begin{enumerate}
+\item $h+v\notin S+S$,
+\item if $g+w=h+v$ with $g\in E,w\in J$, then $(g,w)=(h,v)$,
+\item every $\ell_g$ with $g\in E$ and $h+v-g\in S$ vanishes on the entire coordinate space $\Q^J$.
+\end{enumerate}
+Then $\ell_h$ vanishes on $W$. In particular if this deletion exhausts $E$ using sets of size at least $(r-1)/2$, and the original external matrix has rank at least $(r-1)/2$, then \eqref{threshold} holds.
+\end{prop}
+\begin{proof}
+For $z,z'\in W$ the scalar cancels:
+\[
+                 u(z)d(z')-u(z')d(z)\in V .
+\]
+Indeed each of $u(z)-\alpha d(z)$ and $u(z')-\alpha d(z')$ is rational. Take $0\ne z'\in W\cap\Q^J$. At degree $h+v$ only $\gamma_h\ell_h(z)d_v z'_v$ survives by the three conditions. Choosing $v$ with $z'_v\ne0$ proves the assertion. Failure of \eqref{threshold} means $c<(r-1)/2$, so complete deletion would contradict rank.
+\end{proof}
+
+\begin{thm}[Cartesian systems with missing cells]\label{cartth}
+Take any subset $I$ of a rectangle of labels $a_{ik}=e_i+f_k$ with the row and column vectors independent. Write $r=|I|$. Suppose deleting any two rows and any two columns leaves at least $(r-1)/2$ cells of $I$, and every block is touched. Then \eqref{threshold} holds for every neutral shift, with arbitrary positive weights and \emph{all} quadratic collisions allowed. In particular this holds on every full $N$ by $T$ rectangle with $N,T\ge7$.
+\end{thm}
+\begin{proof}
+The row and column coordinates rule out a three-term relation. The cross degrees are easily enumerated. Two positive slots give a repeated sum only at opposite corners of a proper rectangle, using the other diagonal. For a positive and a negative slot a difference using two different rows and two different columns is unique, so can never occur. The remaining differences are within a row or column. Negatives give the reversed choices.
+
+For a reading on signed slots $a,b$, \eqref{offset} contributes at the two external labels $b-a,a-b$ on the slots themselves. On the reversed slots it contributes at the directional labels $b,a$. Each same-slot contribution has nonzero factor $-2c_i$ times the directional entry and the reading. For a fixed slot and external degree the partner is unique. Thus the entire external list has the following types, with their negatives:
+\begin{align}
+ &e_j-e_i+f_l-f_k &&(i\ne j,\ k\ne l),\label{six}\\
+ &-e_i-e_j+f_k &&(i\ne j),\label{five}\\
+ &e_i-f_k-f_l &&(k\ne l).\label{fiveb}
+\end{align}
+The row at \eqref{six} uses only the positive slot $ik$ and negative slot $jl$. The row at \eqref{five} uses only the positive slots $ik,jk$. The row at \eqref{fiveb} uses only the positive slots $ik,il$. Reversing a label interchanges the slot signs in these descriptions (for \eqref{six} it also exchanges the endpoints when written again in that form). Each row has support at most two, and the union of their supports has size at least $r$ because every block is touched. A row basis must cover this union, so the rank is at least $\lceil r/2\rceil$.
+
+Assume $c<(r-1)/2$. For \eqref{six} take $J$ to be the positive slots off rows $i,j$ and columns $k,l$. For $v=e_u+f_w$ there, $h+v$ has three different row indices and three different column indices. It lies outside $S+S$. Any decomposition as another external label plus a slot needs type \eqref{six} and a positive slot, since there are two positive signs in each triple. The negative row and column must be $i,k$. Thus the external form uses just positive slot $ik$ and a negative slot, and vanishes on $\Q^J$. If the added slot belongs to $J$ it must be $uw$. This verifies all three conditions. It eliminates every label of type \eqref{six}, including their negatives by swapping endpoints.
+
+Next use \eqref{five}. Delete rows $i,j$ and column $k$ in choosing positive slots $J$. The test degree has three distinct row indices with signs $-,-,+$ and two distinct positive column indices. Among the remaining forms only \eqref{five} plus a positive slot can give this. Its negative rows must be $i,j$, so the form vanishes on $\Q^J$. The added slot in $J$ is uniquely determined by its positive row and the column different from $k$. Negate the entire test for the reverse label, and exchange rows and columns for \eqref{fiveb}. Proposition~\ref{elim} now gives the contradiction. Finally $(N-2)(T-2)\ge (NT-1)/2$ for $N,T\ge7$.
+\end{proof}
+
+\subsection*{Removing the size restriction for full rectangles}
+The next argument uses both signs at once. We first record a fact that does not require a Cartesian system.
+
+\begin{lem}[Affine grading]\label{affine}
+Suppose a ternary functional takes value one on every block label. If $c=\operatorname{codim}W_\alpha<r$, then $\alpha$ lies in the subfield of grade zero. Put $W^0=W_\alpha\cap\{z_0=0\}$. On $W^0$ the grade-zero part of $u(z)$ vanishes modulo $\Q$. For either sign, the corresponding grade of $u(z)$ equals $\alpha$ times the directional reading of that sign and depends only on that part of $z$.
+\end{lem}
+\begin{proof}
+A positive slot in \eqref{offset} has grades $1$ and $0$, and a negative slot grades $-1$ and $0$. Rational translations are harmless. There is a nonzero row in $W_\alpha$ on positive slots alone. Dividing its shift less a rational by its directional reading gives grades $0,-1$ for $\alpha$, since the inverse of a homogeneous element has opposite grade. The negative slots similarly give $0,1$. The grading is direct, proving the assertion. Comparing grades on $W^0$ proves the rest.
+\end{proof}
+
+\begin{thm}[Every full rectangle]\label{full}
+On the full $N$ by $T$ Cartesian system, every all-touched neutral shift satisfies \eqref{threshold}, with no lower bound on either side length.
+\end{thm}
+\begin{proof}
+Assume $c<(r-1)/2$. By Lemma~\ref{affine}, using total row degree, all forms of type \eqref{six} vanish on $W^0$. Write $U_+,U_-$ for the two projections of $W^0$ on its $r$ positive and $r$ negative slots. Their codimensions sum to at most $c$ since $\dim W^0\ge2r-c$. On each projection the corresponding signed part of the offset equals $\alpha$ times its directional reading.
+
+Suppose $N\ge4$. For any form of type \eqref{five} and any positive row $z\in U_+$, take $0\ne z'\in U_+$ supported off rows $i,j$. This is possible since $(N-2)T\ge r/2$. Cross-multiply the two grade-one identities to remove $\alpha$. Choose $uw$ with $z'_{uw}\ne0$. The coefficient at
+\[
+                 -e_i-e_j+e_u+f_k+f_w
+\]
+uses only forms of type \eqref{five} with row pair $i,j$, by the three distinct row indices. In the product with the offset of $z'$ all these forms vanish. In the other product there may be two choices of column. To isolate them, group the whole coefficient at row label $-e_i-e_j+e_u$ over the field $K_F$ generated by the column radicals. It is the product of the complete $(-e_i-e_j)$ row component of the positive offset of $z$ and the $e_u$ component of the direction of $z'$. The latter is nonzero by column independence of the radical lines. Thus the former vanishes and comparing all column labels eliminates every form at this row pair. Negating proves the same on $U_-$. This argument includes $w=k$.
+
+Suppose $N=3$. Over $K_F$ the two projected directional spaces lie in the three-dimensional spans of the row radicals with the corresponding signs. A proper $K_F$-span on either side costs at least $T$ rational dimensions: a nonzero linear functional on that span's ambient space vanishing there has rank at least $T$ on the full rational slot space by restricting to one row with nonzero coefficient. Both sides cannot pay this cost since $c<3T/2$. Suppose by reversing signs that the negative side spans fully.
+
+By the negative offset formulas, multiplication by $\alpha$ sends that entire span into the $K_F$-span with row labels
+\[
+             \{-e_j:1\le j\le3\}\ \cup\
+             \{e_j+e_k:1\le j<k\le3\}.
+\]
+Indeed negative offsets have these row labels by \eqref{five}--\eqref{fiveb} and the directional terms. Hence each row label $v$ of $\alpha$ must have $v-e_i$ in this set for every $i$. The intersection is $\{0,e_1+e_2+e_3\}$. To see it, the possibilities from one $i$ are zero, a difference, or the full sum. A nonzero difference fails at the third index. The full sum times a positive directional row would give labels $-e_i+e_j+e_k$ with three distinct indices. These are different for the three inputs and absent from the positive offsets. Since $U_+\ne0$, that component of $\alpha$ vanishes. Thus $\alpha\in K_F$ and no component of type \eqref{five} or its negative can occur on the respective projection.
+
+For $N,T\ge3$, interchange the roles of rows and columns to eliminate \eqref{fiveb} as well. All external forms now vanish on $W^0$. Their rank on the $2r$ slots is at least $\lceil r/2\rceil$ by the support count of Theorem~\ref{cartth}, contradicting codimension at most $c$ there. If one side has length two, orient the two rows as $e_1+f_k,-e_2-f_k$. These are independent pairs over the single common product $e_1-e_2$ in the sense of Section~\ref{chord}. Use the first pair as core and the others as private in Theorem~\ref{privategrid}. A side of length one has no collisions, hence no all-touched instance.
+\end{proof}
+
+The argument requires no genericity of the nonzero coefficients. In particular \cite{cart} gives, for even $N\ge900$ and $T=2N-1$, equal-weight examples with $N-1$ neighbors at every block in which every two independent rational rows have joint normalized slope and intercept degree exceeding $3^{\lfloor\sqrt N/30\rfloor}$. Theorem~\ref{full} gives the full fixed-size scale even there. The following elementary construction suffices for the graph obstruction alone.
+
+\begin{prop}[No unrestricted minimum-degree bound]\label{dense}
+At distance four there are equal-weight neutral systems of unbounded minimum degree. More generally any simple graph on $N$ vertices can occur as the disjoint union of identical copies of itself on a Cartesian system.
+\end{prop}
+\begin{proof}
+Give each directed edge $ij$ a different rational vector $v_{ij}$ in the sum-zero hyperplane of $\Q^T$, mutually orthogonal and with all entries nonzero. Take $T=2|E_{\rm graph}|+1$ for a graph with an edge. Such a basis starts with the columns $(1,\ldots,1,-j,0,\ldots,0)$ with $j$ initial ones. A rational orthogonal transformation fixing the all-ones vector avoids all coordinate hyperplanes: for instance reflect in a rational sum-zero vector $b$. Each forbidden entry after clearing $b\cdot b$ is a nonzero polynomial since an initially zero entry can be changed by choosing both the corresponding $b$ entry and the dot product nonzero, and an initially nonzero one preserved by taking $b$ perpendicular to the column. Avoid the finite product of zeros.
+
+Write $\theta_{ik}=E_i F_k$ for radicals on the basis lines and $g_{ij}=E_i/E_j$. Use readings $v_{ij,k}g_{ij}$ on $y_{ik}z_{jk}$, realized by rational coefficients since the degree agrees. Each list sums to zero. At weight one orthogonality over $k$ leaves only squares, and at $g_{ij}$ the equation is
+\[
+              (b_i+b_j)\cdot v_{ij}
+              =-\tfrac29\|v_{ji}\|^2\,g_{ji}^2/g_{ij}.
+\]
+Here $b_i$ is the vector of common-coordinate translations along row $i$. The right side is rational. Assign half to each endpoint, possible by orthogonality. This proves neutrality and gives exactly the claimed support. The edgeless case needs no terms. Complete graphs and growing $N$ disprove a universal minimum-degree bound.
+\end{proof}
+
+\section{Scope and verification}
+Theorem~\ref{main} tolerates unrestricted old core collisions away from the two signed representations being extended. Theorem~\ref{class} adds local independence to classify the graph. Proposition~\ref{dense} rules out the same classification or even two bounded-degree vertices for arbitrary distance-four systems. Proposition~\ref{elim} is an unrestricted sufficient criterion for the full scale. Its application to Cartesian systems does not give a coefficient-height exponent independent of the dimension. A polynomial bound in the total input length for every optimizer of every distance-four system remains open here. The later full-projective results \cite{later} concern a different geometry with three-term dependencies.
+
+The pinned proof was compared with the later notes below. The original signed coefficient and chord checks, three-pair support checks and corrected complexity checks were replayed. The supplementary script checks the four-point identity by clearing denominators, verifies the clique formula and checks the actual degree supports in overlapping and Cartesian test systems. Finite checks supplement the arguments, and do not certify the arithmetic input.
+
+\begin{thebibliography}{10}\small
+\bibitem{chord} \href{https://github.com/Jason1649/Math/commit/0174abc860df8b9f5c67275661b8ede2459479bc}{Jason1649/Math, commit 0174abc860}, \emph{Neutral dependence with arbitrarily many representations}, especially (3)--(10). See also \src{pairs.md}{Three pairs with a common product}, §4.
+\bibitem{base} \href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/opposite-products.md}{When zero drift removes the extra products}, §2, and \src{active-rank.md}{The rank forced by neutral dependence}, §2.
+\bibitem{height} \src{dependent-heights.md}{Uniform heights from a few blocks}, Theorems 1 and 3, including the uniform lower-bound proof.
+\bibitem{places} \href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/varying-places.md}{Linear approximation at an arbitrary finite set of places}, real-place case, using \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L1223-L1257}{OpenAI's joint prime count}.
+\bibitem{cost} \src{dependent-complexity.md}{The cost of an actual optimizer on dependent blocks}, corrected single-product reduction. See also the distinct \src{orthant-distance-four.md}{ordinary-orthant reduction}.
+\bibitem{err} \src{triple.md}{The first six blocks can lose every affine norm}, §1, correction to (2).
+\bibitem{grid} \src{grid.md}{How high can a shifted ray return on a variable grid?}, Theorem 1 and §4.
+\bibitem{cart} \src{cartesian-obstruction.md}{No pair of readings over a polynomial-degree field}, construction (2)--(3) and its simultaneous field obstruction.
+\bibitem{later} \src{one-curve.md}{One-curve alternative}, \src{ternary-lines.md}{equal-weight theorem}, and \src{sparse-fourier.md}{polynomial codimension for unequal weights}. Repository links other than the original commit and the external arithmetic input refer to snapshot \texttt{4af523f036}.
+\end{thebibliography}
+\end{document}

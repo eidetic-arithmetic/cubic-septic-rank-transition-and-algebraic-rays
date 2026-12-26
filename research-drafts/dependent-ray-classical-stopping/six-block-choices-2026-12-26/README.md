@@ -26,3 +26,7 @@ Original relative links in the preserved source point into the original working 
 - [unit-phase.md](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/754fe8144cafd96b906636e721f5a45707ec0455/research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/unit-phase.md) — `76f627ed5928a5c79b0644fecd7a73c86d3b3ad8`.
 - [check_collisions.py](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/754fe8144cafd96b906636e721f5a45707ec0455/research-drafts/dependent-ray-classical-stopping/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py) — `bae612adad731b7613b88f5ea802d0e88afbf744`.
 - [triangle.md](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/blob/a0a759185ce67bf1590ed49d59dc57bd908ad7ca/research-drafts/rank-six-height-and-triangular-shifts/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/general/triangle.md) — `edbd6a2d58e5bcc43b54cc33a798823f3d32ace3`.
+
+## Fresh verification
+
+[Finite exact replay](REPLAY.txt) passed all provided checks. The verification is scoped to those identities, not an independent audit of the main proof.

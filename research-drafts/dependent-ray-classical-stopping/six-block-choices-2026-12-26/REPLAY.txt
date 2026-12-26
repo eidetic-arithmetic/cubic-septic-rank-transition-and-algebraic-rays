@@ -1,0 +1,11 @@
+# Fresh finite regression replay — 26 December 2026
+
+The original `check_fourth.py` and `check_pairs.py` were run with Python 3 `-B` and SymPy, using the byte-identical public predecessor `check_collisions.py`, now copied to its expected relative location. Exit status zero.
+
+```
+Both incidence ranks, collisions, fourth-point sums and six equations passed.
+Counter({'edge': 3222, 'triple': 804, 'triangle': 36, 'weights': 32, 'full': 1})
+Slot coefficients passed.
+```
+
+These checks cover finite support and coefficient identities, not the general arithmetic/height proofs or Lean formalization.

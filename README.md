@@ -84,3 +84,5 @@ Part of the Eidetic Arithmetic release program.
 ## December 26, 2026 — further dated research drafts (08:42 UTC)
 
 - [Classical stopping for rank-six shifted triangles and dependent blocks](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.
+
+- [Quadratic-lift norm obstruction in the same six-block collection](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/quadratic.md) — 26 December 2026 UTC. Exact proof retains the equal block-weight and distinct-coefficient-pair hypotheses; no lattice cutoff or general rank-six decision claimed. Related [variable-grid and simultaneous witness law drafts](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/main/research-drafts).

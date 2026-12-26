@@ -30,3 +30,7 @@ Original relative links in the preserved source point into the original working 
 ## Fresh verification
 
 [Finite exact replay](REPLAY.txt) passed all provided checks. The verification is scoped to those identities, not an independent audit of the main proof.
+
+## December 26, 2026, 08:43 UTC — arbitrary quadratic lifts on the dependent three-pair end
+
+[Quadratic readings cannot recover a unit on three pairs](source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/quadratic.md) extends the previously published affine-norm obstruction to all nonconstant polynomials of degree at most two over any number field, with corresponding coefficient conjugates. It assumes the equal weights in the specified stationary construction and distinct ordered coefficient pairs (automatic for three pairs when the two lists span the sum-zero plane). It also holds on open patches of the limiting ellipsoid on levels above contact. This rules out an affine reading on a quadratic lift that would have a bounded nonconstant norm there. It is an obstruction on a real tube, **not** a lattice cutoff, not a prohibition on moving-denominator arguments and not a proof of undecidability. Exact prior triple/pairs proofs are already in this collection at the pinned blobs. The contextual reference to the external Gemini note is unchanged; that note is not supplied or a proof dependency. No new script was supplied with the source, no independent analytic or Lean audit. Source checkpoint 80a9cb67c4 and exact snapshot 7d33ba0673d4e027c8ffe1d0657c0d049c215332.

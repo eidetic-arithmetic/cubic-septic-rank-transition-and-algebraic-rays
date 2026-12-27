@@ -74,3 +74,7 @@ papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_late_li
 papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/late-complexity.md	3e7c278c1d78699f21a88065c0400492f7832b94	36426f0cbaee9494e1382649cd82dfae30f4f10d
 papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/late-stars.md	dd87e28b00ae36b06240bf47feddff251e6e02aa	36426f0cbaee9494e1382649cd82dfae30f4f10d
 papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_late_stars.py	7316608f54dc2d7f0a0599c3e478eab498c426b9	36426f0cbaee9494e1382649cd82dfae30f4f10d
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/canonical-late.md	f9135ecdeb52fc6b80df14146f642f609c7f2151	efda039a7376c42c8fdf0dda249317fec3a9b50c
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/late-codes.md	2df2ef2e3a2d8992661a2274dccf0847f4ffc22b	efda039a7376c42c8fdf0dda249317fec3a9b50c
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_canonical_late.py	9b5dd4a05d8dd8e2e01f7fb7a7e5fdd0b2205759	efda039a7376c42c8fdf0dda249317fec3a9b50c
+papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_late_codes.py	f8194cb54f59a01b2979ea081fb7ddf62fdc4a58	efda039a7376c42c8fdf0dda249317fec3a9b50c

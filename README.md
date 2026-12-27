@@ -102,3 +102,7 @@ Part of the Eidetic Arithmetic release program.
 ## December 27, 2026 UTC — latest research draft continuation
 
 [Generic quadratic measurements and neutral-block optimizer costs](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md) — sharp restricted field-degree obstruction and effective costs for neutral-block families; the unrestricted optimizer bound remains open.
+
+## December 27, 2026 UTC — further research draft continuations
+
+- [Succinct neutral-block optimization](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md): compact descriptions and canonical certificates under the stated hypotheses, not unrestricted polynomial witness bits.

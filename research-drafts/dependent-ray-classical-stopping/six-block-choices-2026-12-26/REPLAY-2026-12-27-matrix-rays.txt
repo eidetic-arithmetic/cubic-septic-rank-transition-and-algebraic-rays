@@ -1,0 +1,30 @@
+Pinned Math snapshot 52a29c14fca93c0aeaef5ff135ef8358aecc6e00
+27 December 2026 UTC
+Fresh executions of the original scripts from standard input with python3 -B (no file writes):
+
+check_cell_threshold.py — exit 0
+1 4 5 columns recovered
+2 2 10 columns recovered
+2 3 20 columns recovered
+3 3 56 columns recovered
+4 2 36 columns recovered
+3 4 126 columns recovered
+binary lengths of equations and products 51152 75730
+excess, admissible multiplier 1.0 40
+excess, admissible multiplier 0.3 80
+excess, admissible multiplier 0.1 320
+excess, admissible multiplier 0.01 5120
+excess, admissible multiplier 0.001 81920
+
+
+check_minor_equations.py — exit 0
+11811 diagonal products
+696 small tangent examples
+coefficient budgets passed
+
+
+check_two_volumes.py — exit 0
+34 exact factorizations of squared exterior norms
+594 width and precision tests
+
+Finite diagnostics only; no full proof or Lean audit.

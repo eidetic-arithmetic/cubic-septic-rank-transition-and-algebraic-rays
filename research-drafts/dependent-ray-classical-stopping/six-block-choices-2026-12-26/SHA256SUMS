@@ -1,10 +1,8 @@
 1879b3a3c23eaad8345cce94014c5f90bb7feb74a24dbc37997490e79894f7d7  ./ERRATUM-2026-12-26.md
-f22443bfc8e1f978d1f7ac077e363ed865f6fcd487caf411bc8db38dcfcfd0dc  ./README.md
 96883d010f232a58e1f4820cb89f0260033335883b327d7a67dfaa3862a197c9  ./REPLAY-2026-12-26-1249.txt
 97ff5af698961a96da2e321d2679f6364f64019812b014544e0658e8b9e4344d  ./REPLAY-2026-12-26-1649.txt
 00e66556b757540da6cdadbf1c656937a937c025a6955a162f98a81836fd8174  ./REPLAY-2026-12-26-1849.txt
 c0e2e027cff95a6db68ecab3d1a2ad1bd50ffa0b1837bf2281b10fb99b0e1a9a  ./REPLAY.txt
-ff6bada7801ff80c852a66574acff802017ba78c35c4f048e88e9d55071d658b  ./SOURCE-BLOBS.tsv
 99f02aa37aff6f5e37166920958d77763585ccf7aaff89ba14f5ce9bf9855985  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/cubic-flags/sieve-explicit.tex
 bd30cc499b6d667597dea1d0930812fdbbafad41d7487aab25d4adbcdad77cce  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py
 0131090e799523ac6227c18f9852ac4e6097c244baea57166ddad9ff7ae4f21e  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/active-rank.md
@@ -86,3 +84,12 @@ f91cd209a54edd97b5c9396b49a81cb550bfd2254dd02994d2b9a68654144f1f  source/papers/
 3ca3353e6958189a8ad634bfa1f59a3d97ce514fd8292513942a361e90d378ed  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/late-codes.md
 8edb70e1223e9b0fe11af277ea8e6ca1f799f5b915aaf72a2a6f4e27d128db0e  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_canonical_late.py
 4ac98c1d627aa8f951eff88a4a6dc254708981be44f2fd41b4981de55d7a5a10  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_late_codes.py
+f488b69e4940ef421948d7a0d9759760f35f6c96c549139439e7d8d66d4ec4fa  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/two-volumes.md
+2e47b78825b5512fb8e28028c7b432cd53088791747321ab4561220c400d31be  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/minor-equations.md
+f50b0dd6f1e97b8a9f458944d09fa034ba5d01a8f76a772d9f102f5f71b4910f  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/cell-threshold.md
+962c08b345e74d4df4309b0a8a79ad2d2d2f339dda9cf79cf5b504278b3c0278  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_cell_threshold.py
+e31a10b657655ce383d09384dea0243bf179e4ec66b249e4cd3f5c0460fd3986  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_minor_equations.py
+255fcf65a2b6e140b01d4e2df34b7dd2763f5eaa78e15c5095aa0660b642e8da  source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_two_volumes.py
+82165d427beb75847d01c47b805644c7efb7948773f9b3bc5256af270052aee0  README.md
+1e3ed57b8515f392c0a40113f91a0a29fa20cd86949c3e2da433e1d6a1246293  SOURCE-BLOBS.tsv
+cbb577bd0416a4a5fa752bdcff38b89406be13d1c4c8311f938298365799a082  REPLAY-2026-12-27-matrix-rays.txt

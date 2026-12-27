@@ -41,10 +41,7 @@ f006f420243d63b49dd49d8481ade5695c4f0f735e5ba4b49abdf4553556e7d4  ./research-dra
 aedbf591d9f9257fec448105b9034220ea5c993496f802854b63d8fe3c2a5cd8  ./research-drafts/dependent-ray-classical-stopping/README.md
 8c5ad0f3477d85e45ece96b9ae481d0b3fa2fcf7d188b6297c73fca046dd5111  ./research-drafts/dependent-ray-classical-stopping/SHA256SUMS
 8da5ea5f4b8167d90876915c3b6bef4eb041ec74b8481b45680bf8a711027de9  ./research-drafts/dependent-ray-classical-stopping/SOURCE-BLOBS.tsv
-f22443bfc8e1f978d1f7ac077e363ed865f6fcd487caf411bc8db38dcfcfd0dc  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md
 968b73d581165821cb254d757651944c3baf9c4febd94b1ea5d0397c055d4538  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/REPLAY.txt
-3a69bfd29dbfd611dc44193e90420ff2259e46043c4cc026814f8caecfacd861  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/SHA256SUMS
-ff6bada7801ff80c852a66574acff802017ba78c35c4f048e88e9d55071d658b  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/SOURCE-BLOBS.tsv
 bd30cc499b6d667597dea1d0930812fdbbafad41d7487aab25d4adbcdad77cce  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py
 0ef0d0fa48e5dac8ec200238ef09ad2675af5519abaa17470afecc6d659d5ada  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_fourth.py
 adab81b7c798c02eb57b9156e33b03bf66ced927c47e1606a73c075459317a95  ./research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_pairs.py
@@ -137,3 +134,13 @@ cb2d6dd0184af776a3382b968337a252cf2c61b14261e674dfbe05a0b26d974e  research-draft
 9c23bcb7468562b6ab73c76857137b45718c51eb7893871955bc35eee34c6cc1  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/witt-affine.md
 b97e69a353a2fbbcd7ab77bfb1a110f80974c286d854b70470ca14940cf3823b  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/witt-binary.md
 43f5d4e97b35a5029d64b4d351c045b420142f54a948398393dc7683c258e263  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/witt-model.md
+f488b69e4940ef421948d7a0d9759760f35f6c96c549139439e7d8d66d4ec4fa  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/two-volumes.md
+2e47b78825b5512fb8e28028c7b432cd53088791747321ab4561220c400d31be  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/minor-equations.md
+f50b0dd6f1e97b8a9f458944d09fa034ba5d01a8f76a772d9f102f5f71b4910f  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/cell-threshold.md
+962c08b345e74d4df4309b0a8a79ad2d2d2f339dda9cf79cf5b504278b3c0278  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_cell_threshold.py
+e31a10b657655ce383d09384dea0243bf179e4ec66b249e4cd3f5c0460fd3986  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_minor_equations.py
+255fcf65a2b6e140b01d4e2df34b7dd2763f5eaa78e15c5095aa0660b642e8da  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec27/check_two_volumes.py
+82165d427beb75847d01c47b805644c7efb7948773f9b3bc5256af270052aee0  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md
+1e3ed57b8515f392c0a40113f91a0a29fa20cd86949c3e2da433e1d6a1246293  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/SOURCE-BLOBS.tsv
+cbb577bd0416a4a5fa752bdcff38b89406be13d1c4c8311f938298365799a082  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/REPLAY-2026-12-27-matrix-rays.txt
+d07005c30102b15ad35409109a4f568aa52cba61a88b525a96d842ad00bc4905  research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/SHA256SUMS

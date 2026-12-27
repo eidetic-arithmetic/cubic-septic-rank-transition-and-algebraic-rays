@@ -1,10 +1,10 @@
 1879b3a3c23eaad8345cce94014c5f90bb7feb74a24dbc37997490e79894f7d7  ./ERRATUM-2026-12-26.md
-a68e112b16349a18a9cca65633df77ceb149e6a6f9448f6544d3e15c906024ea  ./README.md
+a16ed464a736b4ed29eb2b3e2bc2ae4c3b687321e009d86db2d2bdd9c9793995  ./README.md
 96883d010f232a58e1f4820cb89f0260033335883b327d7a67dfaa3862a197c9  ./REPLAY-2026-12-26-1249.txt
 97ff5af698961a96da2e321d2679f6364f64019812b014544e0658e8b9e4344d  ./REPLAY-2026-12-26-1649.txt
 00e66556b757540da6cdadbf1c656937a937c025a6955a162f98a81836fd8174  ./REPLAY-2026-12-26-1849.txt
 c0e2e027cff95a6db68ecab3d1a2ad1bd50ffa0b1837bf2281b10fb99b0e1a9a  ./REPLAY.txt
-4c8258344bc8ad763d14cfc0b1e7e037ecb1f34cdd320147887c855d1a33b74a  ./SOURCE-BLOBS.tsv
+b7b0035ffc1bf6b503655b0840767aad6b1cba8d4e2b9cbc1f74cc874853a8e8  ./SOURCE-BLOBS.tsv
 99f02aa37aff6f5e37166920958d77763585ccf7aaff89ba14f5ce9bf9855985  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/cubic-flags/sieve-explicit.tex
 bd30cc499b6d667597dea1d0930812fdbbafad41d7487aab25d4adbcdad77cce  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/check_collisions.py
 0acfd40736b5654d3bc5d21807526aa298710036e56c4915d4c594e02fa151c1  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/active-rank.md
@@ -66,3 +66,7 @@ fe79a5d248321b87ac097bbed060f764d7d26e7b03ed8e44487611a149467174  ./source/paper
 2a7146758734f9722eb0252019bf38cabb58bdce7467e60ff04e1c70948e739d  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/general/triangle.md
 1be551d1cfffc78be744925e789146d6027ed2d9c999a5cf4e397b8036441b54  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/opposite-products.md
 f824f44e330ee1299d9e8b1a08b288e3a30b6ef8aafc831a9fbdd5ae80849541  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/varying-places.md
+7511534a07b5fe452f918fb67b4c8481f40b2974423684496376ec76970b45c7  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/Equal-Division.tex
+281cfce97796d8d1147e3efcdfd950acd1d0e26854bb7499a0a3db1c3a9f7503  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_equal_division.py
+2c23c0b7a73ad08cfaea62118fa0dfbf46285fdb7b6e2f031203e1b648840f8e  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/alternating-gram.md
+ecc64e953cda4c6bcb5d02fdfe4f3e29e0392dfda819639d47c591a89db30e03  ./source/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/check_alternating_gram.py

@@ -98,3 +98,7 @@ Part of the Eidetic Arithmetic release program.
 ## December 26, 2026 — shared products and dense block continuations
 
 - [Shared products and simultaneous curves](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md#december-26-2026--shared-products-and-dense-curves) — structural classification under stated private-coordinate/uniqueness and independence hypotheses, fixed-size height scale under cited joint prime count, polynomial bit bounds for specific full-projective weight families. No general arbitrary-rank or rank-six classical cutoff.
+
+## December 27, 2026 UTC — latest research draft continuation
+
+[Generic quadratic measurements and neutral-block optimizer costs](research-drafts/dependent-ray-classical-stopping/six-block-choices-2026-12-26/README.md) — sharp restricted field-degree obstruction and effective costs for neutral-block families; the unrestricted optimizer bound remains open.

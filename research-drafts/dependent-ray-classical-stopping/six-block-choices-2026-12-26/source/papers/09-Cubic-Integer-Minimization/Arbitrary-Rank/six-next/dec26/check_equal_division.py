@@ -113,3 +113,134 @@ if __name__=='__main__':
     arrays()
     for s,d in ((2,8),(3,5),(4,3)):
         packing(8*d*s**4+8*s**2,s,d)
+
+
+def corrected_products():
+    # Test the full expansion with rational errors. Constant, row and column
+    # terms are removed exactly. Test C common but nonzero outside K.
+    rng=Random(654213)
+    s,t,k=8,31,10
+    def centered(t):
+        a=[rng.randint(-20,20) for _ in range(t-1)]
+        return a+[-sum(a)]
+    def rows():
+        return S.Matrix([centered(t) for _ in range(s)])
+    P,V=rows(),rows()
+    common=S.Matrix([centered(t)]*s)
+    C=common+S.Matrix([centered(k)+[0]*(t-k) for _ in range(s)])
+    Cp=C[:,:k].row_join(S.zeros(s,t-k))
+    A,B=-C-(2*P+V)/9,-C-(P+2*V)/9
+    assert 2*A-B==-C-P/3 and 2*B-A==-C-V/3
+    D=S.Matrix(s-1,s,lambda i,j: int(i+1==j)-int(j==0))
+    alt=lambda X: D*(X-X.T)*D.T
+    X=10**12*S.ones(s,t)
+    e,f=(S.Matrix(s,t,lambda i,j:rng.randint(-11,11))/10**6 for _ in range(2))
+    y,z=X+A+e,X+B+f
+    result=alt(y*z.T+(y-X)*Cp.T+Cp*(z-X).T)
+    exact=alt(P*V.T)/27+alt(e*(B+C).T+(A+C)*f.T+e*f.T)
+    assert result==exact
+    pairs=[(i,j) for i in range(s) for j in range(s) if i!=j]
+    coords=list(combinations(range(s-1),2))
+    block=S.Matrix([[D[i,h]*D[j,l]-D[i,l]*D[j,h] for h,l in pairs]
+                     for i,j in coords])
+    rc=S.Matrix([[int(i==l) for l in range(s)]+[int(j==l) for l in range(s)]
+                  for i,j in pairs])
+    assert block*rc==S.zeros(len(coords),2*s)
+    assert block.rank()==21 and rc.rank()==15
+    assert -Q(block.rank(),2)+Q(rc.rank()-1,2)+3==-Q(1,2)
+    print('Corrected products with errors, 21 independent forms and cost passed.')
+
+
+def coupled_rows():
+    n=900
+    m=n-1
+    rng=Random(713)
+    for i in (0,2,4):
+        # Assign generic rational scales, solve consecutive ratio equations
+        # exactly on the forest, and verify the resulting two-row identities.
+        xi={j:(rng.randrange(1,20),rng.randrange(1,20)) for j in range(6,m)}
+        w={}
+        for j,(a,b) in xi.items():
+            k=(i+j)%m
+            w.setdefault(k,Q(1))
+            assert (k+1)%m not in w
+            w[(k+1)%m]=w[k]*a/b
+        assert all(a*w[(i+j)%m]==b*w[(i+j+1)%m] for j,(a,b) in xi.items())
+    print('Three disjoint contrast recurrences passed on',3*(m-6),'edges.')
+
+
+def rank_witnesses():
+    # Check the actual translation entries in the two equation matrices
+    # on disjoint color lists, in a prime field. A successful modular
+    # determinant witnesses a rational nonvanishing for this finite test.
+    p=1000003
+    n=16384
+    S0=[1<<i for i in range(8)]
+    assert len({i+j for i,j in combinations(S0,2)})==28
+    k=3
+    width=len(S0)*(len(S0)+k)
+    qs=list(range(257,257+128*width,128))
+    assert max(qs)<n-131
+    assert len({i+q for i in S0 for q in qs})==8*width
+    rng=Random(8181)
+    scales={}
+    def xi(i,j):
+        return scales.setdefault((i,j),rng.randrange(1,p))
+    def rank(A):
+        A=[list(row) for row in A]
+        for j in range(len(A)):
+            i=next(i for i in range(j,len(A)) if A[i][j]%p)
+            A[j],A[i]=A[i],A[j]
+            v=pow(A[j][j],-1,p)
+            for i in range(j+1,len(A)):
+                z=A[i][j]*v%p
+                A[i]=[(x-z*y)%p for x,y in zip(A[i],A[j])]
+        return len(A)
+    for rev in (False,True):
+        L=(lambda i,j:xi(j,i)) if rev else xi
+        M=[]
+        for q in qs:
+            row=[]
+            for i in S0:
+                for h in S0:
+                    r=q+i-h
+                    assert r>128
+                    # Unit norms, omit common -1/9, use arbitrary nonzero
+                    # row weights in place of primes for this rank test.
+                    ratio=(h+1)*pow(r+1,-1,p)%p
+                    if rev:
+                        ratio=pow(ratio,-1,p)
+                    row.append(L(i,q)*L(r,h)**2*pow(L(h,r),-1,p)*ratio%p)
+                row.extend(L(i,q)*rng.randrange(p)%p for _ in range(k))
+            M.append(row)
+        assert rank(M)==width
+    print('Two',width,'by',width,'translation and auxiliary minors passed.')
+
+
+def marked_budgets():
+    from math import isqrt
+    for n in range(900,100001,2):
+        b=6*(isqrt(n)//4)
+        assert b*b//4+b<=n and (n-b-1)//2>=b
+        h=isqrt(n-1)+1
+        assert h*h-n+h>=h
+    # Two basis groups give all quadratic coefficients by polarization.
+    rng=Random(27)
+    for r in (1,4,9):
+        A,B=(S.Matrix(r,r,lambda i,j:rng.randrange(1,99)) for _ in range(2))
+        assert A.det()*B.det()!=0
+        cols=[]
+        for i in range(r):
+            for j in range(i,r):
+                P=S.zeros(r,r)
+                P[i,j]=P[j,i]=1
+                cols.append((A*P*B.T).reshape(r*r,1))
+        assert S.Matrix.hstack(*cols).to_DM().convert_to(S.GF(1000003)).rank()==r*(r+1)//2
+    print('Marked budgets and two-group polarization ranks passed.')
+
+
+if __name__=='__main__':
+    corrected_products()
+    coupled_rows()
+    rank_witnesses()
+    marked_budgets()

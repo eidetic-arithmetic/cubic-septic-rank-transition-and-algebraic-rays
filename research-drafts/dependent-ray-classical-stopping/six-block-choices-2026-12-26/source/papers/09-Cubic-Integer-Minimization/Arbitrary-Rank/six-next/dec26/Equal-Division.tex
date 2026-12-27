@@ -10,8 +10,8 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\K}{\mathcal K}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\cyc}{\mathrm{cyc}}
-\newcommand{\NP}{\mathsf{NP}}
-\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\FP}{\mathrm{FP}}
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\rev}{e4476d1ce91483b692b4b248d1c0ee93394c6957}
 \newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/#1}{#2}}
@@ -32,7 +32,7 @@ We then separate the two orientations on the grid itself. Three independent affi
 \end{abstract}
 
 \section{The question and the measurements}
-The unrestricted question asks for a polynomial bound in the explicit input length on the bits of each optimizer of every neutral distance-four system. The old sparsity criterion and the newer full-projective theorem have different hypotheses \cite{local,full}. Here we treat a family from \cite{obstruction} which can avoid every bounded-degree pair projection. The recent alternating Gram estimate \cite{gram} gives a linear bound when the translations have a sufficiently large common kernel after deleting internal colors. We retain its arithmetic input. Sections~\ref{array}--\ref{no} treat the Gram method. Sections~\ref{sep}--\ref{coupled} instead measure the two orientations separately. Section~\ref{threshold} proves a matching order of growth in the exponent of the degree needed for even one affine measurement of the entire generic array. Section~\ref{mixed} combines the two degrees to bypass both obstructions at once. Section~\ref{joint} proves a joint obstruction when the frame is prescribed.
+The unrestricted question asks for a polynomial bound in the explicit input length on the bits of each optimizer of every neutral distance-four system. The old sparsity criterion and the newer full-projective theorem have different hypotheses \cite{local,full}. Here we treat a family from \cite{obstruction} which can avoid every bounded-degree pair projection. The recent alternating Gram estimate \cite{gram} gives a linear bound when the translations have a sufficiently large common kernel after deleting internal colors. We retain its arithmetic input. Sections~\ref{array}--\ref{no} treat the Gram method. Sections~\ref{sep}--\ref{coupled} instead measure the two orientations separately. Section~\ref{threshold} proves a matching order of growth in the exponent of the degree needed for even one affine measurement of the entire generic array. Section~\ref{mixed} combines the two degrees to bypass both obstructions at once. Section~\ref{joint} proves a joint obstruction when the frame is prescribed. Section~\ref{computation} gives matching complexity bounds for the two positive tests with polyhedral cuts.
 
 We recall the arithmetic step in a form allowing a space of unknown alternating matrices. For fixed $s$ and growing $T\le H$, $H\ge2$, suppose
 \[
@@ -43,22 +43,22 @@ The real arrays $A,B$ have row sums zero and magnitude at most $H^{O(1)}$. The e
 \[
  M_{ij}=\sum_k\rho_kY_{ik} Z_{jk}\quad(i\ne j)
 \]
-are rational with common denominator at most $H^{O(1)}$. Call numbers small when in one real field of bounded degree with logarithmic heights $O(\log H)$. The $E_i$ are small, nonzero and the $E_iE_j^2$ for $i\ne j$ are rationally independent. Let $D$ have rows a rational basis of $\mathbf1^\perp$ given by differences from the first coordinate. Write $\operatorname{Alt}(U)=U-U^{\mathsf t}$.
+are rational with common denominator at most $H^{O(1)}$. Call numbers small when in one real field of bounded degree with logarithmic heights $O(\log H)$. The $E_i$ are small, nonzero and the $E_iE_j^2$ for $i\ne j$ are rationally independent. Let $D$ have rows a rational basis of $\mathbf1^\perp$ given by differences from the first coordinate. Write $\operatorname{Alt}(U)=U-U^{\mathrm t}$.
 
 \begin{lem}[Removing a space of unknown values]\label{budget}
 Suppose
 \[
- D\operatorname{Alt}(AB^{\mathsf t})D^{\mathsf t}
+ D\operatorname{Alt}(AB^{\mathrm t})D^{\mathrm t}
        =K_0+\sum_{a=1}^{q}z_a K_a
 \]
 for small alternating matrices $K_a$ and arbitrary real scalars $z_a$. If
 $\binom{s-1}2-q>2s+2$, then $x\le H^C$ with an effective constant depending only on the fixed bounds.
 \end{lem}
 \begin{proof}
-In the dual space of the $(s-1)$-dimensional alternating matrices, annihilate the span of $K_1,\ldots,K_q$. Retain $l=\binom{s-1}2-q$ independent functionals with small coefficients by minors. Their pullbacks remain independent because the map $U\mapsto D\operatorname{Alt}(U)D^{\mathsf t}$ on off-diagonal arrays is onto. They kill every array $a_i+b_j$. Apply them after normalizing $U_{ij}=M_{ij}/(E_iE_j^2)$, and subtract their values on $K_0$ using a final rational coordinate $1$. The expansion is
+In the dual space of the $(s-1)$-dimensional alternating matrices, annihilate the span of $K_1,\ldots,K_q$. Retain $l=\binom{s-1}2-q$ independent functionals with small coefficients by minors. Their pullbacks remain independent because the map $U\mapsto D\operatorname{Alt}(U)D^{\mathrm t}$ on off-diagonal arrays is onto. They kill every array $a_i+b_j$. Apply them after normalizing $U_{ij}=M_{ij}/(E_iE_j^2)$, and subtract their values on $K_0$ using a final rational coordinate $1$. The expansion is
 \[
  U_{ij}=Tx^2+x\left(\sum_k e_{ik}+\sum_k f_{jk}\right)
-                  +(AB^{\mathsf t})_{ij}+O(H^{O(1)}x^{-1/2}).
+                  +(AB^{\mathrm t})_{ij}+O(H^{O(1)}x^{-1/2}).
 \]
 The $l$ forms cost $O(H^{O(1)}x^{-1/2})$ each. Complete within the annihilator of the row-plus-column space, then within the annihilator of constants, and finally in the full dual, including the coordinate $1$. As in \cite{gram}, there are $2s-2$ factors of order at most $H^{O(1)}x^{1/2}$ and one of order $H^{O(1)}x^2$. Thus the product is at most $H^{O(1)}x^{s+1-l/2}$.
 
@@ -108,22 +108,22 @@ Use $s=16$. Delete temporarily colors occurring inside $I$, those matching a ret
 
 For a remaining color $t$ the partner of $i\in I$ is $t-i$ and lies strictly after the retained vertices. All outgoing columns on $I$ are forward and all incoming columns backward. Use
 \begin{equation}\label{alt}
- 3\operatorname{Alt}(AB^{\mathsf t})=
-      \operatorname{Alt}\big((C+P/3)(C+V/3)^{\mathsf t}\big).
+ 3\operatorname{Alt}(AB^{\mathrm t})=
+      \operatorname{Alt}\big((C+P/3)(C+V/3)^{\mathrm t}\big).
 \end{equation}
-This follows by taking $2A-B$ and $2B-A$. The $CC^{\mathsf t}$ term drops out, and $PV^{\mathsf t}$ on the remaining colors is zero. It suffices to treat $CP^{\mathsf t}$ and $CV^{\mathsf t}$.
+This follows by taking $2A-B$ and $2B-A$. The $CC^{\mathrm t}$ term drops out, and $PV^{\mathrm t}$ on the remaining colors is zero. It suffices to treat $CP^{\mathrm t}$ and $CV^{\mathrm t}$.
 
 Write $n_\pm$ for the common squared norms. Define four cyclic lists on the finite vertices outside $I$ by
 \[
  r_l=\frac{h_l^2}{b_l\pi_l},\quad p_l=\frac{b_l}{E_l},
  \qquad v_l=\frac{b_l^2\pi_l}{h_l},\quad q_l=h_l E_l .
 \]
-Extend all four by zero on $I$. Directly from \eqref{split}, the retained-color contribution to $(CP^{\mathsf t})_{ij}$ is
+Extend all four by zero on $I$. Directly from \eqref{split}, the retained-color contribution to $(CP^{\mathrm t})_{ij}$ is
 \[
  -\frac{n_-}{9}\frac{d_i^2\pi_i}{a_i}\ a_j E_j
                        \sum_{t\ {\rm retained}} r_{t-i}p_{t-j}.
 \]
-For $(CV^{\mathsf t})_{ij}$ it is
+For $(CV^{\mathrm t})_{ij}$ it is
 \[
  -\frac{n_+}{9}\frac{a_i^2}{d_i\pi_i}\ \frac{d_j}{E_j}
                        \sum_{t\ {\rm retained}} v_{t-i}q_{t-j}.
@@ -417,15 +417,15 @@ Use eight rows $S$ with all edges to the exterior forward at $S$ apart from boun
 \begin{proof}
 Write $s=8$, $D$ as in Lemma~\ref{budget}, $U_{ij}=M_{ij}/(E_iE_j^2)$ off the diagonal. Let $C'$ consist of the columns of $C$ on $K$, extended by zero. In addition to the products use $x$ and the original $Y,Z$ coordinates on $S\times K$. Form the following linear combinations on this enlarged rational vector, with normalization as in Theorem~\ref{test}:
 \[
- D\operatorname{Alt}\big[U+(y-x\mathbf1\mathbf1^{\mathsf t})C'^{\mathsf t}
-              + C'(z-x\mathbf1\mathbf1^{\mathsf t})^{\mathsf t}\big]D^{\mathsf t}.
+ D\operatorname{Alt}\big[U+(y-x\mathbf1\mathbf1^{\mathrm t})C'^{\mathrm t}
+              + C'(z-x\mathbf1\mathbf1^{\mathrm t})^{\mathrm t}\big]D^{\mathrm t}.
 \]
 Here only entries on $K$ are needed, and the two all-ones vectors have the indicated row and position sizes. Since $DC'=DC$, the values equal, up to $H^{O(1)}x^{-1/2}$,
 \[
- D\operatorname{Alt}\big[(A+C)(B+C)^{\mathsf t}\big]D^{\mathsf t}
-        =\tfrac1{27}D\operatorname{Alt}(PV^{\mathsf t})D^{\mathsf t},
+ D\operatorname{Alt}\big[(A+C)(B+C)^{\mathrm t}\big]D^{\mathrm t}
+        =\tfrac1{27}D\operatorname{Alt}(PV^{\mathrm t})D^{\mathrm t},
 \]
-since the added $CC^{\mathsf t}$ is symmetric. The right side is small in the arithmetic sense. Orthogonality leaves only colors appearing inside $S$ or on exceptional edges, since on all others the two lists have opposite signs. Include the boundedly many partners on these colors in the coefficient field.
+since the added $CC^{\mathrm t}$ is symmetric. The right side is small in the arithmetic sense. Orthogonality leaves only colors appearing inside $S$ or on exceptional edges, since on all others the two lists have opposite signs. Include the boundedly many partners on these colors in the coefficient field.
 
 Subtract these small targets with a coordinate $1$. The $\binom72=21$ small forms are independent already on the product coordinates. Complete there as in Lemma~\ref{budget}, leaving fourteen factors of order $H^{O(1)}x^{1/2}$, one of order $H^{O(1)}x^2$, and bounded factors. Complete the linear coordinates by subtracting the known directions times $x$, leaving only $x$ itself at cost $x$. The resulting product exponent is
 \[
@@ -510,10 +510,45 @@ At $-e_q$ the unknowns are the outgoing array $E_i(2\alpha_{ik}+\beta_{ik})$ on 
 At $+e_q$ only the incoming affine block now remains. Full rank follows as in Theorem~\ref{sharp}. The direction equation kills the shared coefficient and the constant polynomial vanishes. The upper order follows by taking a constant polynomial and using the upper bound of Theorem~\ref{sharp}. The finite nonvanishing tests used in this proof again admit polynomial-bit scales by interpolation.
 \end{proof}
 
+\section{The cost of optimization}\label{computation}
+The new height bounds concern every optimizer. The following consequences use the promised classes, so recognition of a frame or a choice of rotation is unnecessary.
+
+\begin{cor}\label{complexity}
+Under any of the positive height hypotheses above, both threshold tests are in $\NP$. Exact value and a lexicographically first optimizer, including empty status, are in $\FP^{\NP}$. Parity on nonempty instances with integer minimum is in $\mathrm P^{\NP}$. On the class of Theorem~\ref{test} with three retained vertices, two positions and no exceptional vertices, and also on the class of Theorem~\ref{repair} with a fixed bound of at least 64 on the positions, the following statements hold with rational polyhedral cuts.
+\begin{enumerate}
+\item Both threshold tests are strongly $\NP$-complete.
+\item Exact value and lexicographically first optimizer are $\FP^{\NP}$-complete under polynomial-time metric reductions. The reduction decodes the answer from any optimizer.
+\item Parity is $\mathrm P^{\NP}$-complete.
+\end{enumerate}
+For the lower bounds one can use the ordinary integer lattice and the increasing orientation.
+\end{cor}
+\begin{proof}
+We give the details of the height transfer from \cite{cost}. Write the lattice equation as $X=v+Bz$, split $z$ into two nonnegative integer parts, and homogenize it and the cuts with a nonnegative variable $t$. On this nonnegative cone the primitive integral extreme rays have $O(L)$ bits per coordinate. Indeed after clearing each row separately, the sum of the logarithms of the nontrivial row norms is $O(L)$ by explicit encoding, so this follows by minors and Hadamard. Decompose a feasible lift at $t=1$ into at most the ambient dimension many rays. Those with positive $t$ have coefficients at most one. On the others subtract the floors of the coefficients, preserving integrality of the split variables. This gives a feasible point of size $2^{O(L)}$. Its objective is bounded by the same type of bound. As the lattice has a common denominator of $O(L)$ bits, the sublevel bounds give finiteness, attainment and $O(L)$ bits per coordinate for every optimizer. Clearing coefficient denominators and the cube of the lattice denominator gives a common value grid of $O(L)$ bits. Polynomial witness verification and binary search on the value grid and then the coordinate grids give the upper bounds.
+
+Here are explicit hard inputs. In $\Q^T$ use the orthogonal columns
+\[
+                h_j=e_0+\cdots+e_{j-1}-j e_j,\qquad 1\le j<T .
+\]
+Assign $h_1$ to a backward column. All forward columns kill $e_0-e_1$, so the three initial vertices satisfy Theorem~\ref{test}. Write $n_{ij}=\|u_{ij}\|^2$ and set $\xi_{ij}=9\pi_i n_{ij}n_{ji}$. The coefficient of $u_{ij}$ in either endpoint translation from \eqref{split} is then $-\pi_j n_{ji}^2$. All numbers, including the expanded coefficients, are polynomially bounded integers using the first permitted primes.
+
+For Theorem~\ref{repair} we give a second explicit frame, keeping polynomial magnitudes. Put $S=\{0,\ldots,7\}$. Apply the first, unconditional rotation construction of Theorem~\ref{both} to these eight integer translation vectors. Here all norms, denominators and numerators stay polynomial in $N$: each of the boundedly many orthogonalization and reflection steps takes sums of at most $T$ products with a common denominator, starting with integral data. Four squares can even be found by exhaustive search at these sizes. Multiply every scale by one polynomially bounded common multiple of the rotation denominators so that all readings and translations are integral. This works by homogeneity of \eqref{split}. There are no exceptional edges.
+
+For either construction impose $x=0$, all $Z=0$ and all unused $Y=0$. The remaining objective is exactly
+\[
+                  C_0+\sum_{i,k} \pi_i\rho_k Y_{ik}^3,\qquad
+                     C_0=-\sum_{i,k}c_{ik}^3 .
+\]
+Take $N$ even and polynomially large enough for all required registers. Boolean registers are integral slots bounded between zero and one. The linear cuts for a Boolean circuit are the usual ones, for example $w\le u,v$ and $w\ge u+v-1$ for AND, and $w=1-u$ for NOT. Requiring the output of a satisfiability instance to be one and taking threshold $C_0+\sum\pi_i\rho_k$ over its registers (one more for the strict test) proves strong hardness.
+
+For exact output consider a polynomial-time machine with a polynomial number of adaptive $\NP$ queries, padded to a fixed polynomial length. Encode its candidate answer transcript by bits with zero for yes. Circuit cuts run the machine with those answers and require a valid witness for each asserted yes. The lexicographically least feasible transcript is the true transcript by induction on the first differing query. Write its candidate binary code as $b$ with the first answer most significant. In an extra slot set $Y=2Db$ by a linear equation, with $D$ larger than the sum of the weights of all other registers times eight, plus one. Hence even a unit increase in $b$ costs more than the total possible variation of the other registers. The transcript can be read from any optimizer, or recovered by integer cube root after subtracting $C_0$ and dividing by the leading weight times $(2D)^3$, rounding down. Simulating the machine gives the required output.
+
+For parity take two equal binary slots for each logical bit, using either copy in the circuit constraints. Their total contribution is even because each weight is odd. Use one further unpaired binary slot for the machine's output bit. The leading register is even, and $C_0$ is known. If necessary add a fixed slot equal to one to make the constant even. Thus minimum parity is the decision bit. There is always a feasible transcript, for example the all-no transcript. These constructions use polynomial encoding length and prove the claims.
+\end{proof}
+
 \section{What is settled}
 The equal split in \eqref{split} persists throughout. In Theorem~\ref{exist} the earlier translation kernel on the displayed sixteen rows is zero after centering, and the profiles together with the constants fill the ambient space. The effective bound comes from annihilating whole matrices of correlated unknown values. Theorem~\ref{generic} explains why simply taking more alternating forms or choosing the rows after inspecting the data cannot give this proof for generic independent scales. The argument also permits simultaneous imposition of the open conditions in the original pair obstruction \cite{obstruction}.
 
-Theorem~\ref{free} bypasses this obstruction with unrestricted scales by imposing a condition on the profiles. Proposition~\ref{scope} identifies exactly where this new linear test fails. Theorem~\ref{dense} allows all minors to be nonzero. For jointly generic data Theorem~\ref{sharp} excludes even a single affine relation over any polynomial-degree field. Theorem~\ref{both} shows that even the two simultaneous obstructions can be bypassed by using both degrees. The quantifier is important: each scale assignment admits a suitable frame. Arbitrary prescribed frames with independently generic scales and the unrestricted distance-four optimizer bound remain open. Theorem~\ref{combined} rules out correcting any bounded-degree polynomial of a bounded Gram array by one affine row over a polynomial-degree field, even on all cells. The literal correction in Theorem~\ref{repair} for dense translations uses a growing field of position radicals. The fixed-dimensional arithmetic input no longer supplies uniform constants. A possible next step is to keep products at separate positions before summing, for which the disjoint partner argument used here need no longer hold. The checks accompanying the paper verify finite identities and ranks independently of the arithmetic estimates.
+Theorem~\ref{free} bypasses this obstruction with unrestricted scales by imposing a condition on the profiles. Proposition~\ref{scope} identifies exactly where this new linear test fails. Theorem~\ref{dense} allows all minors to be nonzero. For jointly generic data Theorem~\ref{sharp} excludes even a single affine relation over any polynomial-degree field. Theorem~\ref{both} shows that even the two simultaneous obstructions can be bypassed by using both degrees. The quantifier is important: each scale assignment admits a suitable frame. Arbitrary prescribed frames with independently generic scales and the unrestricted distance-four optimizer bound remain open. Theorem~\ref{combined} rules out correcting any bounded-degree polynomial of a bounded Gram array by one affine row over a polynomial-degree field, even on all cells. The literal correction in Theorem~\ref{repair} for dense translations uses a growing field of position radicals. The fixed-dimensional arithmetic input no longer supplies uniform constants. A possible next step is to keep products at separate positions before summing, for which the disjoint partner argument used here need no longer hold. The accompanying \texttt{check\_equal\_division.py} tests the mixed error expansion, the twenty-one independent forms, both $88$ by $88$ translation minors in a finite specialization, and polarization ranks. It does not verify the uniform arithmetic estimate or the genericity arguments.
 
 \begin{thebibliography}{9}\small
 \bibitem{obstruction} \src{cartesian-obstruction.md}{No pair of readings over a polynomial-degree field}, especially the construction (2)--(3) and the three supports in the field argument.

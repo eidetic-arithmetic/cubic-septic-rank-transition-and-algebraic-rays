@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{RGB}{20,73,91}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Equal division at neutral cubic contact}}
+\pagestyle{myheadings}\markright{\small\textsc{Equal division at neutral cubic contact}\hfill\textsc{December 2026}\qquad}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}\newcommand{\K}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rev}{e4476d1ce91483b692b4b248d1c0ee93394c6957}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/six-next/dec26/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Cubic integer minimization \quad / \quad 26 December 2026}}\par
+\vspace{12pt}
+{\LARGE\bfseries Equal division at neutral cubic contact}\par
+\vspace{7pt}
+{\large Independent edge scales and mixed measurements}
+\end{center}
+\begin{abstract}
+On a Cartesian array of $N(2N-1)$ pure cubic blocks, every prescribed translation charge can be shared equally by its endpoints, all profiles can fill their available space and the local translation differences can have full rank. We give such families with a linear optimizer bit bound even when every two independent rational readings require a field of degree $3^{\Omega(\sqrt N)}$. The additional structure is on the edge scales across a cut with sixteen vertices on one side. The unknown exterior sums depend on the difference of the row indices. Removing them as whole arrays still leaves forty-five independent small linear forms.
+
+We then separate the two orientations on the grid itself. Three independent affine measurements suffice. This gives fixed dense profiles with a linear bound for every choice of the ordered edge scales, even on an open set where both the pair and the following Gram obstructions hold. For unrestricted generic scales in the same construction, on every set of $s$ rows with $N\ge 8s^4+8s^2$, the $s^2$ entries of the offset product matrix and $1$ are linearly independent over every number field of degree at most $3^{\lfloor N/8\rfloor}$. This includes diagonal entries and adaptive choices of coefficients. The obstruction extends to polynomial relations of degree proportional to $N/s^4$ over the rationals. A mixed measurement corrects the products using the original coordinates, giving linear bits even with both obstructions simultaneously. For jointly generic data the least field degree for even one affine equation on the shifted line is $3^{\Theta(\sqrt N)}$. The same order persists when its constant may be a polynomial of bounded degree in a bounded Gram array.
+\end{abstract}
+
+\section{The question and the measurements}
+The unrestricted question asks for a polynomial bound in the explicit input length on the bits of each optimizer of every neutral distance-four system. The old sparsity criterion and the newer full-projective theorem have different hypotheses \cite{local,full}. Here we treat a family from \cite{obstruction} which can avoid every bounded-degree pair projection. The recent alternating Gram estimate \cite{gram} gives a linear bound when the translations have a sufficiently large common kernel after deleting internal colors. We retain its arithmetic input. Sections~\ref{array}--\ref{no} treat the Gram method. Sections~\ref{sep}--\ref{coupled} instead measure the two orientations separately. Section~\ref{threshold} proves a matching order of growth in the exponent of the degree needed for even one affine measurement of the entire generic array. Section~\ref{mixed} combines the two degrees to bypass both obstructions at once. Section~\ref{joint} proves a joint obstruction when the frame is prescribed.
+
+We recall the arithmetic step in a form allowing a space of unknown alternating matrices. For fixed $s$ and growing $T\le H$, $H\ge2$, suppose
+\[
+ \frac{Y_{ik}}{E_i F_k}=x+A_{ik}+e_{ik},\qquad
+ \frac{Z_{ik}}{E_i^2 F_k^2}=x+B_{ik}+f_{ik},\qquad x\ge2 .
+\]
+The real arrays $A,B$ have row sums zero and magnitude at most $H^{O(1)}$. The errors are at most $H^{O(1)}x^{-1/2}$. Write $\rho_k=F_k^{-3}$ and assume
+\[
+ M_{ij}=\sum_k\rho_kY_{ik} Z_{jk}\quad(i\ne j)
+\]
+are rational with common denominator at most $H^{O(1)}$. Call numbers small when in one real field of bounded degree with logarithmic heights $O(\log H)$. The $E_i$ are small, nonzero and the $E_iE_j^2$ for $i\ne j$ are rationally independent. Let $D$ have rows a rational basis of $\mathbf1^\perp$ given by differences from the first coordinate. Write $\operatorname{Alt}(U)=U-U^{\mathsf t}$.
+
+\begin{lem}[Removing a space of unknown values]\label{budget}
+Suppose
+\[
+ D\operatorname{Alt}(AB^{\mathsf t})D^{\mathsf t}
+       =K_0+\sum_{a=1}^{q}z_a K_a
+\]
+for small alternating matrices $K_a$ and arbitrary real scalars $z_a$. If
+$\binom{s-1}2-q>2s+2$, then $x\le H^C$ with an effective constant depending only on the fixed bounds.
+\end{lem}
+\begin{proof}
+In the dual space of the $(s-1)$-dimensional alternating matrices, annihilate the span of $K_1,\ldots,K_q$. Retain $l=\binom{s-1}2-q$ independent functionals with small coefficients by minors. Their pullbacks remain independent because the map $U\mapsto D\operatorname{Alt}(U)D^{\mathsf t}$ on off-diagonal arrays is onto. They kill every array $a_i+b_j$. Apply them after normalizing $U_{ij}=M_{ij}/(E_iE_j^2)$, and subtract their values on $K_0$ using a final rational coordinate $1$. The expansion is
+\[
+ U_{ij}=Tx^2+x\left(\sum_k e_{ik}+\sum_k f_{jk}\right)
+                  +(AB^{\mathsf t})_{ij}+O(H^{O(1)}x^{-1/2}).
+\]
+The $l$ forms cost $O(H^{O(1)}x^{-1/2})$ each. Complete within the annihilator of the row-plus-column space, then within the annihilator of constants, and finally in the full dual, including the coordinate $1$. As in \cite{gram}, there are $2s-2$ factors of order at most $H^{O(1)}x^{1/2}$ and one of order $H^{O(1)}x^2$. Thus the product is at most $H^{O(1)}x^{s+1-l/2}$.
+
+Clear the denominator and take the primitive part. The real-place estimate of \cite{places} gives a lower bound $H^{-O_\epsilon(1)}x^{-2\epsilon}$ off the proper rational exceptions. This uses fixed dimension and degree, an invertible matrix of small coefficients, determinant of size at least $H^{-O(1)}$, and point size at most $H^{O(1)}x^2$. Choose $2\epsilon<l/2-s-1$. A rational exception has a nonzero integral normal of size $H^{O(1)}$. A normal using only the last coordinate is impossible. Otherwise the coefficient of $Tx^2$ is nonzero by independence and at least $H^{-O(1)}$ in absolute value by bounded degree. The other terms cost $H^{O(1)}x^{1/2}$. This proves the same conclusion there.
+\end{proof}
+
+\section{The saturated array with equal division}\label{array}
+Let $N\ge900$ be even, $m=N-1$ and $T=2N-1$. Order the vertices $0,\ldots,m-1,\infty$. The edge between finite $i,j$ has color $i+j$ in $\Z/m\Z$, and $i,\infty$ has color $2i$. Each color is a perfect matching. For each color $t$ take forward and backward columns $u_t^+,u_t^-$, all together an orthogonal rational basis of the sum-zero space in $\Q^T$. Write $u_{ij}$ for the forward column of the edge if $i<j$, the backward one otherwise. Use distinct primes $\pi_i,\rho_k>3$, and put
+\[
+ E_i=\pi_i^{-1/3},\quad F_k=\rho_k^{-1/3},\quad g_{ij}=E_i/E_j,\qquad
+     m_{ik}=\pi_i\rho_k .
+\]
+For arbitrary nonzero rational $\xi_{ij}$ on ordered edges, define
+\[
+ f=\sum_{i,k}N_{m_{ik}}(x-c_{ik},Y_{ik},Z_{ik})+
+        \sum_{i\ne j,k}\xi_{ij}u_{ij,k}\pi_j\rho_k Y_{ik}Z_{jk},
+ \quad N_a=X^3+aY^3+a^2Z^3-3aXYZ .
+\]
+The sum-zero rows $c_i$ are specified by equal division in both directions:
+\begin{equation}\label{split}
+ c_i\cdot u_{ij}=c_j\cdot u_{ij}=
+     -\frac19\,\|u_{ji}\|^2\,\frac{\xi_{ji}^2}{\xi_{ij}}\frac{\pi_i}{\pi_j}.
+\end{equation}
+Each vertex uses each basis column once. The ternary labels $e_i+f_k$ have distance four since a relation on three distinct cells would require all row indices and all column indices to coincide. Rectangles give relations of length four.
+
+For completeness put
+\[
+ P_i=\sum_{j\ne i}\xi_{ij}g_{ij}u_{ij},\qquad
+ V_i=\sum_{j\ne i}\xi_{ji}g_{ji}u_{ji},\quad
+ A=-C-(2P+V)/9,\quad B=-C-(P+2V)/9 ,
+\]
+where $C$ has rows $c_i$. Evaluation of the quadratic cross terms on the direction sums to zero by the column sums. In the completed transverse correction
+$\sum_i [c_i\cdot(P_i+V_i)+(\|P_i\|^2+P_i\cdot V_i+\|V_i\|^2)/9]$
+the summation includes both terms. Orthogonality leaves two copies of each individual square. Since $g_{ji}^2=(\pi_i/\pi_j)g_{ij}$, \eqref{split} cancels them exactly. Thus the system is neutral and $A,B$ are its normalized offsets \cite{obstruction}. The real estimate of \cite{local} gives the arrays of Lemma~\ref{budget} on every orthant sublevel of a rational grid, with $H=2^{O(L)}$ for explicit input length $L$. The Gram denominator divides the squared grid denominator. Rational independence of the $E_iE_j^2$ follows from their distinct radical labels.
+
+\begin{thm}[Equal division across a cut]\label{cut}
+Take $I=\{0,\dots,15\}$. Assume that outside a bounded number of colors the two squared column norms are each constant in the color, with possibly different constants for the two signs. On the cut from $I$ to its complement let
+\begin{equation}\label{factor}
+               \xi_{ij}=a_i b_j,\qquad \xi_{ji}=d_i h_j
+                  \qquad(i\in I,\ j\notin I)
+\end{equation}
+with nonzero rational factors. All other ordered edge scales are free. Then every point in a supplied orthant sublevel on a grid has $O(L)$ bits per coordinate. The same bound holds for every optimizer on a rational subpolyhedron of the orthant and a full-rank rational affine lattice. The constants are effective for a fixed bound on the exceptional colors.
+\end{thm}
+
+\begin{proof}
+Use $s=16$. Delete temporarily colors occurring inside $I$, those matching a retained vertex to $\infty$, and the exceptional colors. At most $\binom s2+s+O(1)$ colors are deleted. On each deleted color only $s$ partners are needed to evaluate its contribution on $I$. Consequently all these contributions are small, even if made with arbitrary rational scales.
+
+For a remaining color $t$ the partner of $i\in I$ is $t-i$ and lies strictly after the retained vertices. All outgoing columns on $I$ are forward and all incoming columns backward. Use
+\begin{equation}\label{alt}
+ 3\operatorname{Alt}(AB^{\mathsf t})=
+      \operatorname{Alt}\big((C+P/3)(C+V/3)^{\mathsf t}\big).
+\end{equation}
+This follows by taking $2A-B$ and $2B-A$. The $CC^{\mathsf t}$ term drops out, and $PV^{\mathsf t}$ on the remaining colors is zero. It suffices to treat $CP^{\mathsf t}$ and $CV^{\mathsf t}$.
+
+Write $n_\pm$ for the common squared norms. Define four cyclic lists on the finite vertices outside $I$ by
+\[
+ r_l=\frac{h_l^2}{b_l\pi_l},\quad p_l=\frac{b_l}{E_l},
+ \qquad v_l=\frac{b_l^2\pi_l}{h_l},\quad q_l=h_l E_l .
+\]
+Extend all four by zero on $I$. Directly from \eqref{split}, the retained-color contribution to $(CP^{\mathsf t})_{ij}$ is
+\[
+ -\frac{n_-}{9}\frac{d_i^2\pi_i}{a_i}\ a_j E_j
+                       \sum_{t\ {\rm retained}} r_{t-i}p_{t-j}.
+\]
+For $(CV^{\mathsf t})_{ij}$ it is
+\[
+ -\frac{n_+}{9}\frac{a_i^2}{d_i\pi_i}\ \frac{d_j}{E_j}
+                       \sum_{t\ {\rm retained}} v_{t-i}q_{t-j}.
+\]
+Restoring the missing indices in these two sums changes every entry by a small number. In the complete sums put $l=t-i$. The two unknown values now depend only on $i-j$:
+\[
+        \sum_l r_l p_{l+i-j},\qquad \sum_l v_l q_{l+i-j}.
+\]
+The multipliers depend on $i,j$ but are small. Difference zero affects no alternating entry. There are at most $2(2s-2)=60$ remaining scalars, with no bound required on their field degrees. After applying $D$ the same count holds. Hence $l$ in Lemma~\ref{budget} can be taken to be $105-60=45>34$. The product exponent is $17-45/2=-11/2$.
+
+The size accounting can use the displayed construction as input. It also works from the block data and expanded coefficients alone. Indeed each oriented reading list $\xi_{ij}u_{ij}$ is recovered by division by $\pi_j\rho_k$, and $c_{ik}$ from the translated cubic's $Y_{ik}Z_{ik}$ coefficient. For ordinary colors normalize the two types of columns by the two scale factors of reference readings, multiplying each column and dividing its scales by the corresponding factor. More explicitly, choose a nonexceptional retained color as reference. Ratios of squared lengths of the reading lists in each orientation to the corresponding reference length are squares of rational scale ratios. Their square roots have $O(L)$ bits. One must retain coherent signs across colors for \eqref{factor}; the original signs give such a choice, and only existence is needed. A common normalization per orientation preserves \eqref{factor} and the common norms. Factors of a rank-one rectangular matrix are recovered from one row and column by a pivot. For cut edges of deleted colors the factors can instead be read from retained edges using a common exterior column incident only to retained edges, since only boundedly many edges per retained vertex were deleted. Columns with no retained incident edge can be omitted from the four lists, as their contributions to the cyclic completion involve only deleted indices. All exceptional sums have bounded length in these recovered data. These operations use common denominators of products of explicitly given entries, or fixed-size determinants, giving the claimed logarithmic size. If the bound on deleted colors is so large that no common exterior column is guaranteed, $N$ is bounded in terms of that fixed bound. The fixed-dimensional estimate of \cite{local} then applies directly.
+
+The real estimate bounds every other coordinate once $x$ is bounded. The small feasible incumbent and common lattice denominator argument of \cite{cost} gives the optimizer assertion, independently of any supplied threshold.
+\end{proof}
+
+
+\section{Keeping the large-field obstruction}\label{large}
+We verify that the preceding family genuinely requires a new measurement. The edge scales across the cut cannot be varied independently in the old parameter count of \cite{obstruction}. We give a rank argument which respects the cut.
+
+\begin{thm}\label{exist}
+For every even $N\ge900$ there are instances of Theorem~\ref{cut} with polynomially many bits in $N$, all list entries nonzero, and all of the following properties.
+\begin{enumerate}
+\item Every block has $N-1$ neighbors. The translation rows on $I$ after orthogonal deletion of the internal colors have linearly independent rows, hence their differences have rank $15$.
+\item Let $d,u$ be the direction and offset in original coordinates, including $d_0=1,u_0=0$ for the shared slot. For every two independent rational rows $R,R'$,
+\[
+        \mu=\frac{R'd}{Rd},\qquad \nu=R'u-\mu Ru,\qquad
+        [\Q(\mu,\nu):\Q]>3^{\lfloor\sqrt N/30\rfloor}.
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Use $a_i=d_i=b_j=1$ in \eqref{factor}, and choose nonzero $h_j$ later. Obtain equal norms except for at most three columns as follows. By the four-square theorem there is an integral vector supported on at most four positions of squared norm $T$. A rational reflection sends that vector to $\mathbf1$. Thus at least $T-4$ orthogonal unit columns are available in $\mathbf1^\perp$, and one completes by rational orthogonalization in dimension at most three. Rotate the basis by a generic rational special orthogonal transformation fixing $\mathbf1$. All square minors may be taken nonzero as in \cite{obstruction}. Indeed any proper subset of rows of size $l\le T-1$ gives a surjection $\mathbf1^\perp\to\Q^l$, so the span of any selected $l$ columns can be placed in an isomorphic position over the reals. A sign change adjusts determinant if needed.
+
+For translation rank choose $l$ outside $I$ such that all colors $l+i$, $i\in I$, avoid the deleted colors. In this cyclic coloring the internal sums occupy at most $2s-3$ colors, the infinite partners at most $s$ more and the norm exceptions at most three. For $s=16$, even the union bound $s(2s-3+s+3)+s<899$ suffices. On the sixteen forward columns of these colors the dot products in \eqref{split} form a matrix of full rank generically in the $h_j$. To see it, set $h_l=1$ and the other $h$'s formally to zero in these forward dot products, which are polynomial in $h$. The matrix is diagonal with nonzero diagonal. This specialization only proves a polynomial is nonzero. The chosen scales are all nonzero.
+
+\paragraph{Two simultaneous matrix conditions.}
+Let $B_0=6\lfloor\sqrt N/30\rfloor\le\sqrt N/5$. We impose the following generic conditions with $K$ any nonempty set of at most $B_0$ column positions.
+\begin{enumerate}
+\item[(i)] On any set $J$ of $b\le B_0$ rows, the two matrices with columns indexed by $(i,k)\in J\times K$, rows by finite $j\notin J\cup I$, and entries
+\[
+              \xi_{ij}u_{ij,k}\quad\hbox{or}\quad \xi_{ji}u_{ji,k}
+\]
+have full column rank.
+\item[(ii)] On the vertices outside $I$, the system in unknowns $v_{ik}$ with equations for all distinct $i,j$ there
+\[
+          \xi_{ij}\sum_{k\in K}u_{ij,k}v_{ik}
+           +\xi_{ji}\sum_{k\in K}u_{ji,k}v_{jk}=0
+\]
+has zero kernel. The same is true if the two oriented lists are interchanged.
+\end{enumerate}
+For (ii) orient the complete graph on these vertices with outdegrees at least $\lfloor(N-s-1)/2\rfloor$ by cyclic ordering. Specialize the free scales to keep only one term per equation, with at least $|K|$ retained at each vertex. The minor property proves full rank. The same argument with reversed choices works for the second assertion.
+
+For (i), first consider $i\in J\cap I$. For the forward matrix, the entries are $u^+_{i+j,k}$. For the backward matrix a nonzero common row factor $h_j$ multiplies $u^-_{i+j,k}$. We show these columns are independent on \emph{any} prescribed $|J\cap I||K|$ allowed rows $j$ for a generic rotation. The projection of the $m$ columns of one orientation to the $K$ positions can vary in an open subset of the real $|K|\times m$ matrices. Indeed the evaluation on those positions from $\mathbf1^\perp$ is surjective. Lift arbitrary small prescribed entries by the orthogonal right inverse. The remaining Gram matrix is positive definite and can be realized in the kernel because $T-1-|K|\ge m$. The remaining basis vectors give the required special orthogonal completion.
+
+It therefore suffices to exhibit a nonzero determinant for arbitrary complex entries in this projected array. Put $a=|J\cap I|$. For $a>0$, use a primitive $m$th root $\zeta$, partition the first $a|K|$ consecutive frequencies starting at zero into consecutive intervals $L_k$ of length $a$, and assign the entry in color $t$ and position $k$ the value $\sum_{v\in L_k}\zeta^{tv}$. For each $k$, the shifts by the distinct $i\in J\cap I$ give an invertible Vandermonde change within this interval. The evaluation on the distinct $j$ is then a square Vandermonde matrix on the entire consecutive frequency range. This proves the determinant assertion.
+
+Reserve the prescribed rows for $J\cap I$ and allocate $|K|$ new rows for each other $i\in J$. This is possible since $B_0^2\le N/25$. For each such $i$ specialize its free scales to zero on all the rows in this minor except its own allocated rows, where they equal one. These are independent choices since the row vertices $j$ lie outside $J$. Block triangularity and the minor property now prove (i). Again the specializations for different conditions need not coincide.
+
+\paragraph{Reading comparison.}
+We detail the field reduction to avoid treating the constrained scales as free. Use the ternary radical lines of the $E_i,F_k$. If the claimed bound fails, the labels in the expansions of $\mu,\nu$ span a subspace $U$ of dimension at most $\lfloor\sqrt N/30\rfloor$. Indeed over $\Q(\omega)$, $\omega$ a primitive cube root of unity, the joint stabilizer is the annihilator of this span. Both real fields double on adjoining $\omega$. Mark the indices in a basis of the span of all vectors of $U$ of support at most six, chosen among those vectors. There are at most $B_0$ marks. Any two labels of weight at most three in the same coset agree off the marks. Multiplication by $\mu$ respects cosets, and $\nu$ is supported in the zero coset. Thus in the direction and offset comparisons every nonzero pattern off the marks can be compared separately. This argument does not bound the weights of the labels in $\mu$.
+
+Write
+\[
+ \alpha_{ik}=E_iF_k(r'_{ik}-\mu r_{ik}),\qquad
+ \beta_{ik}=E_i^2 F_k^2(s'_{ik}-\mu s_{ik})
+\]
+for the two signed slots. The direction is rationally independent, so $\mu\notin\Q$ and these entries detect exactly which slots are used. Besides their directional labels the only labels in the offsets are $-e_i-e_j+f_k$ and $e_i+e_j-f_k$.
+
+If an unmarked row $i$ is used, compare that signed row in the direction equation to see that $\mu$ lies in the field of the $F$'s alone. We may now preserve each full row label in the comparison. An unmarked column would give a rational ratio on its unique signed slot, so only marked columns $K$ occur. On every pair with at least one unmarked row, the offset comparison at $-e_i-e_j$ gives
+\[
+ \xi_{ij}\sum_k u_{ij,k} E_i^2 F_k(r'_{ik}-\mu r_{ik})/E_j+
+ \xi_{ji}\sum_k u_{ji,k} E_j^2 F_k(r'_{jk}-\mu r_{jk})/E_i=0.
+\]
+After multiplication by $E_iE_j$ the unknown at $i,k$ is $E_i^3F_k(r'_{ik}-\mu r_{ik})$. The positive pair label gives the reversed version with unknown $F_k^2(s'_{ik}-\mu s_{ik})$ after division by $E_i E_j$. Apply (ii) on the unmarked vertices outside $I$. Here we impose (ii) also after deleting any at most $B_0$ vertices, with the identical proof since $\lfloor(N-s-B_0-1)/2\rfloor\ge B_0$. All those vertices vanish. Each remaining vertex then vanishes by comparison with $|K|$ of these unused unmarked vertices and the minor property.
+
+If only marked rows $J$ occur but an unmarked column $k$ is used, the signed column direction equation puts $\mu$ in the row field. Compare that exact column sign and the negative unmarked row label $-e_j$ for finite $j\notin J\cup I$. Only outgoing terms from $J$ contribute. The resulting equations have matrix (i) for $K=\{k\}$, with unknowns proportional to $E_i\alpha_{ik}$ or $E_i\beta_{ik}$ depending on the sign. They force the chosen slots to vanish. Finally if both types of indices are marked, comparing on $-e_j$ and $e_j$ gives the two systems (i) with unknowns
+\[
+               E_i(2\alpha_{ik}+\beta_{ik}),\qquad
+               E_i^{-1}(\alpha_{ik}+2\beta_{ik}),
+\]
+respectively. Both vanish, a contradiction to independence of the readings. The translations play no role in any of the tested degrees.
+
+\paragraph{Simultaneity and size.}
+All the required conditions are finitely many nonzero minors or nonvanishings. Parametrize the rotations by the Cayley transform of a skew matrix killing $\mathbf1$. It covers a dense open set of the special orthogonal group on $\mathbf1^\perp$. After clearing denominators the product of the chosen minors and scale coordinates has degree $\exp(N^{O(1)})$ at most, since there are at most that many choices and each determinant has polynomial size. A positive integer grid of larger side contains a nonzero value, by univariate interpolation in succession. The parameters have polynomial bit size. Determinants, \eqref{split}, and expansion of the cubic preserve that bound with the first $N+T$ permitted primes. This proves the simultaneous claims.
+\end{proof}
+
+
+\section{A generic obstruction for every small row set}\label{no}
+We now release \eqref{factor} and retain equal division. This section works for any proper factorization into perfect matchings and any choice of which orientation of each edge uses which of the two columns. In particular the conclusion is independent of the all-minor property. For a row set $I$ write $G_I=(A_i\cdot B_j)_{i,j\in I}$.
+
+\begin{thm}[No linear offset measurement on a bounded set of rows]\label{generic}
+Fix $N,s$ with $N\ge8s^4+8s^2$, the distinct primes and the orthogonal basis in Section~\ref{array}. On a nonempty rational Zariski open set of the ordered scales, simultaneously for every $I$ with $1\le |I|\le s$ and every number field $L$ of degree at most $3^{\lfloor N/8\rfloor}$, the entries of $G_I$ and $1$ are linearly independent over $L$. Positive integral scales of polynomial bit length in $N$ suffice.
+\end{thm}
+\begin{proof}
+Work first over the field $K_0$ generated by $\omega$ and the row radicals of $I$. Other row labels are independent over this field. The entries of $G_I$ have exterior labels of weight at most two. For an exterior vertex $q$ let $H_q$ be the matrix coefficient of $E_q^{-1}$, with this exact generator, in $G_I$. We prove that for every set of at least $N/2$ exterior vertices, its matrices $H_q$ span the full matrix space over $K_0$ generically.
+
+Call $q$ good if every color of an edge $iq$, $i\in I$, avoids the internal colors of $I$. At most $s\binom{s}{2}$ exterior vertices fail. The matrix $H_q$ depends only on the scales on edges obtained by taking, for every $i,j\in I$, the edge at $j$ of the color of $iq$. This is a list of at most $s^2$ edges. Indeed a factor involving $q$ must come from the corresponding column at a row $i$, and orthogonality forces the other factor to use that same column. Select good vertices greedily. A selected list uses at most $s$ \emph{colors}, and each color forbids at most $s$ exterior vertices. Thus at most $s^2$ candidates are used up per selection, and $N/2-s\binom{s}{2}\ge s^4$. The lists can in fact be chosen with disjoint color sets.
+
+Fix a good $q$. Regard $H_q$ as a Laurent polynomial in the nonzero scales on its list. Denote by $L_{ij}$ the elementary matrix with a one at $ij$. For $i\ne j$ let $k$ be the partner of $j$ of the color of $iq$. It is exterior and different from $q$. Let $ab$ denote the orientation of this second edge using the same column as $iq$. The monomial
+\[
+                  \xi_{iq}\,\xi_{ba}^{\,2}/\xi_{ab}
+\]
+has matrix coefficient a nonzero multiple of $2L_{ij}+L_{ji}$. Indeed it comes from $P_i$ and the translation at $j$ in \eqref{split}, with factors $2/9,1/9$ in the two entries. The denominator specifies the translation edge and column, whose only retained endpoint is $j$. The direct factor specifies the edge at $i$. Two translation terms have no exterior label and two unshifted terms have no negative exponent in a scale. This proves uniqueness.
+
+On the diagonal the monomial $\xi_{qi}^2$ has coefficient
+\[
+                  -\frac{\|u_{qi}\|^2}{81\,\pi_q E_i^2}\,L_{ii}.
+\]
+In fact the $V_i^2$ term contributes $2/81$ times $\|u_{qi}\|^2 g_{qi}^2$ before extraction of the radical coefficient, and the translation against $P_i$ contributes $-3/81$ times the same quantity. Here $g_{qi}^2=E_q^{-1}/(\pi_q E_i^2)$. A product on another retained row cannot use this same edge. Thus the coefficient matrices span the whole matrix space since the two off-diagonal combinations on each unordered pair have determinant three.
+
+Take the disjoint lists and assign one independent coefficient matrix to each selected vertex. In the determinant of their flattened $H_q$ the product of the selected monomials has precisely the nonzero determinant of those coefficient matrices as coefficient, by disjointness. Hence the determinant is a nonzero Laurent polynomial. Taking products over the finite choices of $I$ and exterior subsets proves the simultaneous span assertion. A nonzero coefficient over $K_0$ can be replaced by one nonzero rational coordinate of its polynomial expansion for the open-set test. The same grid argument as in Theorem~\ref{exist}, clearing monomial denominators, gives the bit claim.
+
+Finally let $K$ be generated over the rationals by $\omega$ and all the row radicals, and put $L'=K_0L$. The extension $K/K_0$ is elementary abelian of exponent three. The intersection $K\cap L'$ corresponds to a subspace $U$ of the exterior labels with dimension at most $\lfloor N/8\rfloor$, by the degree bound on $L$. Distinct cosets of $U$ give linearly independent radical lines over $L'$ in the compositum. Indeed the Galois group of $KL'/L'$ restricts to the subgroup of $\operatorname{Gal}(K/K_0)$ fixing this intersection, and the cosets give distinct characters.
+
+Mark the supports of a basis for the span of all vectors of weight at most three in $U$, chosen among those vectors. At most $3\lfloor N/8\rfloor$ vertices are marked. At least $N/2$ exterior vertices remain. For each unmarked $q$ the coset of $-e_q$ is nonzero and every label of weight at most two in this coset agrees off the marks with $-e_q$.
+
+There is one subtlety. A term with label $-e_q+v$ for a marked singleton $v\in U$ can contribute to this same coset. Use the whole coset coefficient $\widetilde H_q$ in place of $H_q$, factoring out $E_q^{-1}$, with entries over $K\cap L'$. The additional terms have two distinct exterior vertices, hence come only from products of two untranslated readings. They use the same list of colors and have neither a scale in the denominator nor a square of one scale. Thus none changes any of the monomial coefficients used in the determinant proof. Repeat that proof for each $U$ and its unmarked set. This is still a finite intersection of nonempty open sets with the same polynomial bit bound: the number of subspaces is at most $3^{N^2}$ by listing generators, and the degrees of the determinants are unchanged up to polynomial factors.
+
+A linear relation over $L$ between the entries and $1$ now annihilates every such coset coefficient. The spanning determinant over $K\cap L'$ remains nonzero over $L'$. All matrix coefficients in the relation must be zero, then so must its constant. This proves the theorem.
+\end{proof}
+
+\begin{thm}[Polynomial obstruction]\label{poly}
+Let $d\ge1$ be an integer and $N\ge8d s^4+8s^2$. On a nonempty rational Zariski open set of scales, simultaneously on all sets $I$ of at most $s$ rows, no nonzero polynomial of total degree at most $d$ over any number field of degree at most $3^{\lfloor N/(8d)\rfloor}$ vanishes on the entries of $G_I$. Positive integral scales of polynomial bit length suffice.
+\end{thm}
+\begin{proof}
+Use the fields in Theorem~\ref{generic}. Mark the supports of a basis for the span of the vectors in $U$ of weight at most $4d$, chosen among these vectors. At most $N/2$ vertices are marked. Any two labels of weight at most $2d$ in one coset agree off the marks by subtraction. In an expression of degree at most $d$, all terms have weight at most $2d$. Thus in any relation over $L$ the terms of each unmarked pattern separately sum to zero. Indeed each pattern is a union of the occurring parts of cosets whose sums vanish separately over $L'$.
+
+For an unmarked good $q$, form a matrix $J_q$ by retaining \emph{all} terms of $G_I$ having unmarked pattern $-e_q$ and dividing by $E_q^{-1}$. Coefficients involving a marked partner are retained whether or not that partner lies in $U$. The extra terms relative to $H_q$ are products of two untranslated factors at distinct exterior vertices. Hence the distinguished Laurent monomials in the proof of Theorem~\ref{generic} have exactly the same coefficients. Its scale variables are confined to the same color list. As before, on every group of $|I|^2$ such vertices with disjoint color lists, the flattened $J_q$ form a basis generically. Impose these conditions for all choices of marks, rows and groups. The grid bound is unchanged, since the number of tests is at most $\exp(N^{O(1)})$ and their cleared degrees are polynomial.
+
+For each good $q$ let $B(q)$ consist of the exterior partners at the retained vertices on the colors of the edges $iq$, $i\in I$. It contains $q$ and has size at most $s^2$. A fixed exterior vertex belongs to at most $s^2$ such sets, since one may choose the two retained endpoints and match through the prescribed color. After fewer than $d$ choices of $q$ we can insist that the next $B(q)$ avoid all preceding sets and still obtain a spanning family of $J_q$. Indeed the exclusions cost at most $(d-1)s^4$ vertices and the number of good unmarked exterior vertices before these exclusions is at least
+\[
+                  N/2-s-s\binom{s}{2}\ \ge\ d s^4 .
+\]
+From $s^4$ candidates choose $|I|^2$ with disjoint color lists as before. We need disjoint partner sets only along a sequence of choices, not within the spanning family of alternatives for a single choice.
+
+Suppose a relation of degree $a$, $1\le a\le d$, has nonzero top homogeneous part with symmetric polarization $P$. Choose $q_1,\ldots,q_a$ in succession with disjoint partner sets so that
+$P(J_{q_1},\ldots,J_{q_a})\ne0$. This is possible by keeping the partially evaluated multilinear form nonzero at each step, using the spanning assertion over the compositum. In the relation retain the pattern $-e_{q_1}-\cdots-e_{q_a}$ off the marks. No entry term can supply two chosen vertices since a term involving $q$ has all its exterior indices in $B(q)$. Thus exactly $a$ factors are required, each supplying one chosen vertex. Any other unmarked coordinate in this factor cannot cancel with another factor, by disjointness of partner sets. The retained sum is therefore exactly
+\[
+             a!\left(\prod_{j=1}^{a} E_{q_j}^{-1}\right)
+                     P(J_{q_1},\ldots,J_{q_a}) .
+\]
+This is nonzero, contrary to the separate vanishing at that pattern.
+\end{proof}
+
+\section{Separate the two orientations before taking products}\label{sep}
+There is a different arithmetic test. It can succeed on the very open set of scales in Theorem~\ref{poly}. The two observations in a cell allow a linear change of coordinates over the field of that cell. It is important to make this change on the actual grid point.
+
+\begin{lem}[Three affine forms]\label{three}
+Let $p$ have rationally independent entries in a real field $K$ of bounded degree, with logarithmic heights $O(\log H)$, in fixed dimension $n$. Suppose $X=xp+O(H^{O(1)})$, $x\ge2$, and $MX$ is integral. Let $l>2$ independent linear rows over $K$ kill $p$ and have values on $X$ within $H^{O(1)}x^{-1/2}$ of specified elements of $K$. Assume the rows and specified values also have logarithmic heights $O(\log H)$. Then for every fixed $\epsilon>0$,
+\[
+          x\le H^{C_\epsilon} M^{\,2(n+1)/(l-2)+\epsilon}.
+\]
+\end{lem}
+\begin{proof}
+Complete the rows first in $p^\perp$, then by a coordinate functional outside it, using bounded-size minors. Subtract the specified values on the first $l$ rows with a last coordinate $1$ and include that coordinate as a form. On $(MX,M)$ the product after primitive reduction is at most
+$H^{O(1)}M^{n+1}x^{1-l/2}$.
+The completed determinant is bounded below by $H^{-O(1)}$. Off the exceptional subspaces of \cite{places} the product is at least $H^{-O_\eta(1)}(Mx)^{-\eta}$. Taking $\eta$ sufficiently small gives the assertion. On an exception take the bounded-height integral normal as in Lemma~\ref{budget}. Its part on $X$ is nonzero, and its pairing with $p$ has absolute value at least $H^{-O(1)}$. Hence $x\le H^{O(1)}$ there.
+\end{proof}
+
+Use bounded sets of rows $I$ and positions $K$, and allow another bounded set $D$ of exterior vertices. For rational arrays $a,b$ supported in $I\times K$ consider the two separate systems
+\begin{equation}\label{kernel}
+ \sum_{i\in I}\xi_{ij}\langle a_i,u_{ij}\rangle=0,\qquad
+ \sum_{i\in I}\xi_{ji}\langle b_i,u_{ji}\rangle=0
+                \quad(j\notin I\cup D).
+\end{equation}
+Write $l$ for the sum of the two nullities. These are ordinary rational ranks, computable from the oriented lists. The equations permit cancellation across vertices even when neither list has a local annihilator.
+
+\begin{thm}[Collective linear test]\label{test}
+For arbitrary orientations, matching, norms and nonzero scales in Section~\ref{array}, if $l\ge3$, all sublevel points and optimizers have the linear bit bound of Theorem~\ref{cut}. With $H$ including the sublevel data but excluding the grid denominator $M$, Lemma~\ref{three} applies with $n=1+2|I||K|$.
+\end{thm}
+\begin{proof}
+Write $y_{ik}=Y_{ik}/(E_iF_k)$ and $z_{ik}=Z_{ik}/(E_i^2F_k^2)$. The two expressions
+\[
+  E_i^{-1}(2y_{ik}-z_{ik}-x+c_{ik}),\qquad
+  E_i(2z_{ik}-y_{ik}-x+c_{ik})
+\]
+equal, up to $O(H^{O(1)}x^{-1/2})$,
+\[
+  -\tfrac13\sum_{j\ne i}\xi_{ij}u_{ij,k}/E_j,\qquad
+  -\tfrac13\sum_{j\ne i}\xi_{ji}u_{ji,k}E_j,
+\]
+respectively. Apply $a,b$ and sum. Only terms from $I\cup D$ survive. Together with the translations they are small in the field of the retained row, exceptional row and position radicals. A kernel basis uses minors of bounded order even for arbitrarily many equations. In particular one can take $H=2^{O(L)}$ from the expanded data as in Theorem~\ref{cut}. Independence persists by the determinant three of the cell change, and every linear part kills the direction. The original rational coordinates, including $x$, have independent direction entries. Apply Lemma~\ref{three} and the real and incumbent estimates of \cite{local,cost}.
+\end{proof}
+
+\begin{prop}[Exact scope over the retained field]\label{scope}
+The dimension $l$ is also the maximum number of independent linear rows on these coordinates over the field just used which kill the direction and take values in that field on the shift. For fixed $I,K,D$ and profiles with all square minors nonzero, both nullities are zero for generic scales as soon as $N-|I|-|D|\ge |I||K|$.
+\end{prop}
+\begin{proof}
+The displayed linear parts form a basis of the directional annihilator. The exterior $E_j^{\pm1}$ are independent together with $1$ over the retained field, by the distinct prime classes. Thus even over this field the coefficient equations are exactly \eqref{kernel}. For each system allocate $|K|$ distinct exterior vertices per retained row, with disjoint allocations. In the selected minor specialize scales to one on allocated edges and zero on the other entries. Its determinant is a product of nonzero minors. The specializations only witness nonzero polynomials.
+\end{proof}
+
+\section{Independent scales with both earlier obstructions}\label{indep}
+\begin{thm}\label{free}
+For every even $N\ge900$ there are fixed rational profiles with no zero entries for which \emph{every} choice of nonzero ordered scales gives the linear bit bound. On a nonempty rational Zariski open set of these independent scales the pair obstruction of Theorem~\ref{exist} holds, as do Theorems~\ref{generic} and~\ref{poly} simultaneously for all their admissible $s,d$. On any sixteen rows the translations are independent even after deleting their internal colors. All data may simultaneously be taken of polynomial bit length in $N$.
+\end{thm}
+\begin{proof}
+Put $S=\{0,1,2\}$, $v=e_0-e_1$ in position space. Require all forward columns to be perpendicular to $v$. Give the edges from $S$ to its complement the forward orientation at $S$. On the complement choose the forward orientations by a regular tournament (its order is odd), so every vertex has $(N-4)/2$ neighbors of each kind there. Orient the three internal edges arbitrarily. The first system of \eqref{kernel} with $I=S$, $K=\{0,1\}$, $D=\varnothing$ contains $v$ separately at each of the three vertices. This proves the height assertion, even with the original increasing orientation instead of the tournament.
+
+Use $B_0$ from Theorem~\ref{exist}. We can require that on any $h\le B_0$ positions any $h$ backward columns project to a basis, and any $h$ forward columns span the projection of
+$W=\mathbf1^\perp\cap v^\perp$. The latter projection has just the equality of the first two entries if both occur, and no constraint otherwise. To see existence, split $W$ generically into orthogonal summands of dimensions $N-1,N-2$, and adjoin $v$ to the second summand. Use generic orthogonal bases in the first and enlarged second summands. For each test a generic summand in $W$ of dimension at least $h$ projects onto the image of $W$ (lift a basis and extend). Adding $v$ supplies the missing difference. Within either summand a generic selection of $h$ orthogonal columns spans the required projection by the same lifting argument and orthogonalization. These finite open conditions admit rational choices by ordinary unnormalized Gram--Schmidt on generic lists, first in $W$, then in each summand. This includes nonvanishing of all entries.
+
+For translation independence choose sixteen colors avoiding the internal colors. The forward dot products in \eqref{split} on them use different undirected edges at every entry of the sixteen by sixteen matrix. Each entry is a nonconstant monomial in its own two scales. Its determinant is nonzero generically. Intersect these conditions with those of Theorems~\ref{generic} and~\ref{poly}.
+
+\paragraph{The pair comparison with a missing forward direction.}
+Repeat the marking argument of Theorem~\ref{exist}. Condition (ii) there, also after up to $B_0$ deletions outside $S$, follows by keeping in each equation only the term using the backward column. Each vertex retains at least $(N-4)/2-B_0\ge B_0$ such terms. For the interchanged system make the corresponding reversed specialization. For (i) we need only the incoming matrix, with $j$ outside all marked rows and $S$. Allocate $|K|$ distinct such $j$ per marked $i$, choosing backward columns at $i$ for the incoming list. There are at least $(N-4)/2-B_0-1$ choices per row before allocation, more than $B_0^2$. The same determinant specialization as in Proposition~\ref{scope} works.
+
+If only marked rows occur and some unmarked position occurs, compare its exact sign with $+e_j$ outside the marks and $S$. Only incoming terms contribute at that sign and exterior pattern. Their matrix for this single position has full rank. If both indices are marked, the incoming matrix forces $\alpha_{ik}+2\beta_{ik}=0$ everywhere. At a used cell this gives
+\[
+   \mu=\frac{r'_{ik}+2E_iF_k s'_{ik}}{r_{ik}+2E_iF_k s_{ik}}
+             \in\Q(E_iF_k).
+\]
+A zero denominator forces both rows unused there by irrationality. Two distinct such cubic fields have rational intersection by their radical bases. Thus at most one cell is used. The outgoing equation at any exterior unmarked vertex forces $2\alpha+\beta=0$ there as well, impossible.
+
+If an unmarked row occurs, $\mu$ belongs to the position field, and only marked positions $K$ occur. By (ii) all unmarked vertices outside $S$ vanish. Comparing each remaining vertex outside $S$ with those unused vertices gives zero for both signs since enough backward columns occur in each orientation. At $i\in S$ the positive pair labels kill the $s$-slots by the backward minor property. The negative pair labels now give
+\[
+          \big(F_k(r'_{ik}-\mu r_{ik})\big)_k=\lambda_i v
+\]
+by the forward projection property, extending by zero off $K$. Compare next the single row label $+e_j$ for an unused unmarked exterior $j$. Only the incoming part of the $Y$-offsets remains, since $E_i g_{ji}=E_j$. Thus
+\[
+                \sum_{i\in S}\lambda_i\xi_{ji}\langle v,u_{ji}\rangle=0.
+\]
+Every dot product is nonzero for a generic backward basis (include these finitely many open conditions). Any three such equations have full rank for generic independent incoming scales. Hence every cell vanishes, contradicting independence of the two readings including the shared slot.
+
+All determinant requirements above admit the interpolation argument of Theorem~\ref{exist}. In the profile construction projections onto a list use its Gram matrix inverse, so the bounded number of stages of rational orthogonalization has polynomial degrees and polynomial output bit lengths on the indicated grids. Once profiles are fixed, the scale conditions are simultaneous nonvanishings, with at most exponentially many tests in a polynomial in $N$. This proves the size assertion.
+\end{proof}
+
+\section{Cancellation across rows with all minors nonzero}\label{coupled}
+Return to the increasing orientation. Fix the column lengths from any rational orthogonal frame as in Section~\ref{array}, of polynomial bit length. By a dense projection below we mean Zariski density for each fixed $N$, with the profiles ranging over rotations of this frame in $\mathbf1^\perp$.
+
+\begin{thm}\label{dense}
+There is a rational family with linear optimizer bits, all square profile minors nonzero, the pair obstruction of Theorem~\ref{exist}, and the Gram obstructions of Theorems~\ref{generic}--\ref{poly}. Its projections to the scale torus and to the profile rotation space are both dense. The joint family satisfies additional equations. Polynomial-bit examples exist.
+\end{thm}
+\begin{proof}
+Let $S=\{0,\ldots,5\}$ and $v_a=e_{2a}-e_{2a+1}$ in position space for $0\le a\le2$. Put
+$w^a_t=\langle v_a,u^+_t\rangle$ and require all these numbers nonzero. For $i=2a$ and every finite $j\notin S$ impose
+\begin{equation}\label{bridge}
+         \xi_{ij} w^a_{i+j}=\xi_{i+1,j} w^a_{i+1+j}.
+\end{equation}
+All indices on $w$ are cyclic. Choose the first scale freely and solve for the second. All other scales, including every incoming scale from outside $S$, are free. With $I=S$, $K=\{0,\ldots,5\}$, $D=\{\infty\}$, use $v_a$ on $i$ and $-v_a$ on $i+1$. This gives three independent solutions of \eqref{kernel}. Theorem~\ref{test} applies. Each solution uses two rows. On either row alone the outgoing lists on the same positions span by the minor property.
+
+For density, the three by $m$ array $w$ varies over a real open set. Lift small prescribed values by the right inverse of the three independent contrasts on $\mathbf1^\perp$ and complete the prescribed Gram matrix in the kernel of dimension $2m-3\ge m$, as in Theorem~\ref{exist}. For each $a$ the consecutive pairs of indices in \eqref{bridge} form a proper subset of the edges of a cycle, hence a forest. Ratios on its edges are arbitrary: give one value per component and propagate. In particular any positive ratios can be realized with arbitrarily small positive $w$ by rescaling the three lists. This proves dominance onto scale space. The rational Cayley parameters and free scales lie in an irreducible parameter space, so every finite collection of nonempty open tests on either projection pulls back to simultaneous nonempty open conditions. In particular all minor conditions and the Gram obstructions hold together. Here the Gram entries depend on the frame only through its fixed norms, by orthogonality and \eqref{split}.
+
+For the pair obstruction, condition (ii) of Theorem~\ref{exist} outside $S$, including deletions, uses only free scales. The incoming part of (i) on finite $j$ outside the marks and $S$ uses only free scales too, so the disjoint allocation proves it. If an unmarked row occurs, (ii) kills the unmarked exterior vertices and the all-minor property then kills every remaining vertex by individual pair comparisons. If only marked rows occur, the incoming argument of Theorem~\ref{free} applies unchanged, including the last single-cell comparison. Thus the extra conditions are nonempty open tests in the parameters. Clearing the denominators of \eqref{bridge} costs polynomial degree per determinant, so the same integer grid argument supplies the bit bound on examples.
+\end{proof}
+
+\section{How large a field does a collective affine test need?}\label{threshold}
+Fix the original direction $d$ and offset $u$ including the shared slot. Let $\Delta$ be the least degree of a number field $L$ supporting a nonzero row $R$ with
+\begin{equation}\label{testrow}
+                   Rd=0,\qquad Ru\in L,\qquad R\in L^{1+2NT}.
+\end{equation}
+Allow all coordinates, coefficients of arbitrary height, and fields chosen after seeing the instance. A pair with small $\mu,\nu$ would give such a row by subtraction. The converse fails by Theorems~\ref{free} and~\ref{dense}.
+
+\begin{thm}[Order of the degree threshold]\label{sharp}
+For any profiles with all square minors nonzero, any orientations and any proper matching construction, a nonempty rational Zariski open set of scales satisfies
+\[
+        3^{\lfloor\sqrt N/4\rfloor}<\Delta
+             \le 3^{2\lceil\sqrt N\rceil}.
+\]
+The upper bound holds for all scales and profiles and permits at least three independent rows over the same field. The open conditions can be attained with positive integer scales of polynomial bit length.
+\end{thm}
+\begin{proof}
+For the upper bound retain $h=\lceil\sqrt N\rceil$ rows and $h$ positions and use $D=\varnothing$ in \eqref{kernel}. Each system has $h^2$ columns and $N-h$ equations. The cell change produces at least $2h$ independent rows over the field of the $2h$ radicals. This argument counts exact relations only. The ambient dimension and the field degree in Lemma~\ref{three} would both grow.
+
+For the lower bound set $r=\lfloor\sqrt N/4\rfloor$. As in Theorem~\ref{generic}, intersect the full radical field over $\Q(\omega)$ with $L(\omega)$. If $[L:\Q]\le3^r$, the intersection corresponds to a label space of dimension at most $r$. Mark the supports of a basis of its part generated by labels of weight at most six, chosen from those labels. Let $J,K$ denote the marked vertices and positions, respectively. Then
+\[
+ |J|+|K|\le6r,\quad |J||K|\le9r^2,\quad
+ N-|J|\ge |J||K|,\quad
+ \lfloor (N-|J|-1)/2\rfloor\ge |K|.
+\]
+These inequalities follow from $N\ge900$. Every sum at a nonzero pattern off the marks in either equation of \eqref{testrow} vanishes separately. Indeed each summand has radical weight at most three before its coefficient in $L$, and distinct cosets are independent over $L(\omega)$.
+
+For every possible marking impose full column rank for the two matrices (i) of Theorem~\ref{exist} on $J\times K$ using \emph{all} unmarked vertices, and also for both matrices with a single position in place of $K$ when $J$ is nonempty. Impose (ii) on the unmarked vertices with positions $K$. Empty column sets require no condition. The inequalities above give disjoint allocations for (i) and a balanced orientation for (ii). The specialization proofs work for any fixed all-minor frame. These are simultaneous generic conditions of the asserted bit cost.
+
+Denote the coefficients of $R$ on $Y,Z$ by $p_{ik},q_{ik}$ and put
+$\alpha_{ik}=E_i F_k p_{ik}$, $\beta_{ik}=E_i^2 F_k^2 q_{ik}$. We eliminate whole parts of the array without assuming any restriction on the support of $R$.
+\begin{enumerate}
+\item If $i,k$ are both unmarked, the two direction patterns $\pm(e_i+f_k)$ are singletons. Hence both coefficients vanish.
+\item For an unmarked $k$ only marked rows remain at this position. Compare the pattern $+e_j+f_k$ for every unmarked $j$ in the offset equation. Only the incoming $Y$ contributions at marked vertices survive, with unknowns $E_i^{-1}\alpha_{ik}$ after removal of a common factor. The pattern $+e_j-f_k$ similarly reads $E_i^{-1}\beta_{ik}$ from incoming $Z$. The two nonzero numerical multipliers are immaterial. The single-position incoming matrices give zero throughout.
+\item For distinct unmarked $i,j$, compare $-e_i-e_j$ and $e_i+e_j$ off the marks. The same two systems (ii) as in Theorem~\ref{exist} result, with unknowns $E_i^3F_k p_{ik}$ and $F_k^2 q_{ik}$ on $K$. Thus every unmarked vertex vanishes.
+\item Only $J\times K$ remains. Compare $-e_j$ and $+e_j$ for unmarked $j$. The two matrices (i) annihilate the arrays $E_i(2\alpha_{ik}+\beta_{ik})$ and $E_i^{-1}(\alpha_{ik}+2\beta_{ik})$, respectively. Both arrays vanish, hence every cell vanishes. Now $Rd=0$ kills the shared coefficient.
+\end{enumerate}
+This contradicts $R\ne0$. In particular the obstruction holds even for a single affine measurement of the whole array.
+\end{proof}
+
+\section{Correct the products with the original coordinates}\label{mixed}
+The obstruction in Theorem~\ref{sharp} still permits a useful measurement. The point is that the affine part need only correct a quadratic value. It need not take a known value on the shift by itself.
+
+\begin{thm}[Two degrees at once]\label{repair}
+Use eight rows $S$ with all edges to the exterior forward at $S$ apart from boundedly many exceptional edges. Suppose that outside a bounded set $K$ of positions the eight translations $c_i$ agree with one another. All scales and norms are arbitrary. The linear sublevel and optimizer bit bounds hold.
+\end{thm}
+\begin{proof}
+Write $s=8$, $D$ as in Lemma~\ref{budget}, $U_{ij}=M_{ij}/(E_iE_j^2)$ off the diagonal. Let $C'$ consist of the columns of $C$ on $K$, extended by zero. In addition to the products use $x$ and the original $Y,Z$ coordinates on $S\times K$. Form the following linear combinations on this enlarged rational vector, with normalization as in Theorem~\ref{test}:
+\[
+ D\operatorname{Alt}\big[U+(y-x\mathbf1\mathbf1^{\mathsf t})C'^{\mathsf t}
+              + C'(z-x\mathbf1\mathbf1^{\mathsf t})^{\mathsf t}\big]D^{\mathsf t}.
+\]
+Here only entries on $K$ are needed, and the two all-ones vectors have the indicated row and position sizes. Since $DC'=DC$, the values equal, up to $H^{O(1)}x^{-1/2}$,
+\[
+ D\operatorname{Alt}\big[(A+C)(B+C)^{\mathsf t}\big]D^{\mathsf t}
+        =\tfrac1{27}D\operatorname{Alt}(PV^{\mathsf t})D^{\mathsf t},
+\]
+since the added $CC^{\mathsf t}$ is symmetric. The right side is small in the arithmetic sense. Orthogonality leaves only colors appearing inside $S$ or on exceptional edges, since on all others the two lists have opposite signs. Include the boundedly many partners on these colors in the coefficient field.
+
+Subtract these small targets with a coordinate $1$. The $\binom72=21$ small forms are independent already on the product coordinates. Complete there as in Lemma~\ref{budget}, leaving fourteen factors of order $H^{O(1)}x^{1/2}$, one of order $H^{O(1)}x^2$, and bounded factors. Complete the linear coordinates by subtracting the known directions times $x$, leaving only $x$ itself at cost $x$. The resulting product exponent is
+\[
+                  -21/2+14/2+2+1=-1/2 .
+\]
+Apply \cite{places} as before, with common denominator dividing $M^2$ for a grid of denominator $M$. On a rational exception a normal using any product has a nonzero leading coefficient at order two by independence of the $E_iE_j^2$. A normal using only the linear coordinates and $1$ has nonzero leading coefficient at order one or gives an impossibility. Both use bounded degree and size. This proves the bound.
+\end{proof}
+
+\begin{thm}[Simultaneous failure of the separate tests]\label{both}
+Fix the increasing orientation, the cyclic matching and any initial rational orthogonal frame of polynomial bit length. For every choice of nonzero scales one can rotate the frame rationally so Theorem~\ref{repair} applies with $|K|\le64$. Moreover, for all sufficiently large even $N$, on a nonempty rational Zariski open set of the scales, a rotation can be chosen with every square minor nonzero, all Gram obstructions of Theorems~\ref{generic}--\ref{poly}, and
+\[
+                    \Delta>3^{\lfloor\sqrt N/4\rfloor}.
+\]
+Polynomial-bit examples exist. The rotation depends on the scales.
+\end{thm}
+\begin{proof}
+Work first in the original frame in $H_0=\mathbf1^\perp$, of dimension $n=2N-2$. Use $S=\{1,2,4,8,16,32,64,128\}$, whose internal colors are distinct. The edges to exterior vertices at most 128 are the bounded exceptions in Theorem~\ref{repair}. Let $C_*$ be the span of its translation vectors. These vectors rotate with the frame by \eqref{split}. Orthogonalize a rational basis of $C_*$. Each positive rational squared norm $a/b$ is a sum of four rational squares by applying the four-square theorem to $ab$ and dividing the entries by $b$. Using instead $a/(2b)$, take four opposite pairs of entries for each vector, on disjoint sets of eight positions. This gives an isometric copy in $H_0$ supported on at most 64 positions. Successive rational reflections carry the orthogonal basis to its copy, fixing previously matched vectors. This proves the first assertion. We may rotate further within the sum-zero space on the 64 positions. Generically every nonzero vector in the new span $C_*'$ has support greater than nine, since a generic eight-dimensional subspace of a 63-dimensional space misses every fixed subspace of dimension at most nine. In the rest of the proof the dimension of $C_*$ is eight.
+
+\paragraph{Ranks before rotation.}
+Write $b=6\lfloor\sqrt N/4\rfloor$. For each $0\le k\le b$, add $k$ generic auxiliary vectors in $H_0$ to the eight translations. Denote the list by $W$ and its length by $p=8+k$. The list is independent generically. We establish the following rank assertions for generic scales and auxiliary vectors. For a column $u$ write $[u]=(\langle w,u\rangle)_{w\in W}$.
+\begin{enumerate}
+\item Any $p$ distinct frame columns give independent $[u]$. Also the eight translations alone pair with any eight distinct frame columns in full rank.
+\item In the two matrices (i) used in Theorem~\ref{sharp}, replace the position row $(u_{ij,k})_{k\in K}$ by $[u_{ij}]$, and likewise in the reversed matrix. Use only finite equation vertices outside $S\cup J$. Both matrices have full column rank for every $|J|\le b$ with $|J|p\le 3N/4$.
+\item In (ii) on the unmarked vertices use the same replacement in both versions. Both systems have zero kernel after any at most $b$ deletions.
+\end{enumerate}
+For the first assertion consider the eight by eight dot products in \eqref{split}. For columns on internal colors an edge can occur at two rows, so independence of all the entries cannot be assumed. Since the internal colors are distinct, both endpoints of at most one pair must agree in a given column.
+
+For each selected column the eight values are indexed by singletons and at most one doubleton of rows. The two values on opposite orientations of a given edge are algebraically independent as functions of its ordered scales, since the exponent matrix has determinant $-3$. Thus different columns have independent parameters. Their possible column spaces are the whole space or hyperplanes equating one pair of entries, each such hyperplane occurring at most twice. Eight such spaces admit independent representatives. Indeed choose the last hyperplane, if any, leave a different space first and start outside that hyperplane, then choose the next six successively outside the previous span. The last hyperplane is not the span so formed. If all spaces are full there is nothing to prove. This proves the translation assertion. The auxiliary vectors extend the rank on any $p$ columns.
+
+For the second assertion first handle the rows in $J\cap S$. Select $|J\cap S|p$ finite equation vertices $257\le q\le m-130$ outside $J$, avoiding the internal colors of $S$ on all eight edges, with the sets of eight colors disjoint as $q$ varies. This is possible for sufficiently large $N$ since only $O(1)$ candidates are excluded per choice and $p=O(\sqrt N)$. At a single $q$, the entries for a translation $c_h$ in the outgoing matrix are nonzero constant multiples of
+\[
+                 \xi_{iq}\,\xi_{rh}^2/\xi_{hr},
+                 \qquad r=q+i-h\pmod m,\quad i\in J\cap S,\ h\in S.
+\]
+The range of $q$ ensures $128<r<m$ and the stated orientation. For $i=h$ the monomial reduces to $\xi_{qi}^2$. For $i\ne h$ the denominator determines $h,r$, and the direct edge determines $i$. For an auxiliary vector the entries have the single factor $\xi_{iq}$ with coefficient the indicated dot product. In the incoming matrix interchange the roles of the two scales on each edge. Thus the Laurent coefficient vectors for a single equation span all translation coordinates and, for each $i$, one vector on its auxiliary coordinates. Allocate one equation per translation coordinate and $k$ equations per auxiliary block, selecting the corresponding monomials. On those $k$ distinct columns the auxiliary dot products have full rank generically. The color sets are disjoint, so the coefficient of the resulting product monomial in the determinant is nonzero.
+
+Allocate a further $p$ equation vertices to each $i\in J\setminus S$, all distinct and outside $J\cup S$. The scales to them from such $i$ and the reverse scales are free of the translations, which involve only edges incident to $S$. As in Theorem~\ref{exist}, specialize to isolate the assigned blocks, using assertion 1. This is block triangular and proves assertion 2. For assertion 3 first use a balanced orientation on the remaining vertices outside $S$, specializing just their mutual scales. There are enough equations at each vertex for $p$ columns. Assertion 1 kills these vertices. Comparing each remaining vertex in $S$ with $p$ unused vertices now suffices in either orientation.
+
+\paragraph{Passing to actual position sets.}
+Fix scales in the open set on which the assertions hold for generic auxiliary lists. Such an open set exists by taking a nonzero coefficient in the auxiliary variables for each nonzero minor. For $|J|+|K|\le b$ take $k=|K|$. Then
+$|J|p\le b^2/4+8b\le 3N/4$
+for sufficiently large $N$. The same argument works for a single position with $|J|\le b$. Impose all these versions together.
+
+Fix one isometry $C_*\to C_*'$ as above. Vary its extension by rotations on the orthogonal complement in $H_0$. For any $K$ of at most $b$ positions, the inverse images of their projected coordinate vectors lie in $C_*$ plus a generic subspace of $C_*^\perp$ of dimension at most $|K|$. Indeed their components off $C_*'$ rotate together, and their span ranges over the corresponding Grassmannian. Extend this span to a generic $|K|$-space if necessary. The rank assertions concern only the span of the list and pass to subspaces by injectivity. Consequently for a generic extension the exact tests of Theorem~\ref{sharp} hold for these positions. Intersect over the finite choices. This proves the claimed lower bound on $\Delta$.
+
+\paragraph{All minors under the same constraint.}
+The full order $n$ minors are automatic. A minor of order $h<n$ tests the pairing of an $h$-dimensional frame subspace $U$ with the span $V$ of $h$ projected coordinate vectors. For $h>n/2$ pass to the orthogonal complements of both spaces, since nonsingularity is equivalent for the complementary pairing. The frame side still consists of selected columns. Now $h\le n/2$. By assertion 1, $U\cap C_*=0$ (use eight columns outside $U$), and the projection of $U$ onto $C_*$ has rank $\min(h,8)$. The part $V\cap C_*'$ has dimension $t\le8$, and is zero for $h<8$: in the direct case a vector in the intersection is constant outside the selected positions and supported on the 64 positions, hence supported on the selected positions. In the complementary case it is supported on at most $h+1$ positions. Both contradict the support choice unless it is zero.
+
+The first $t$ pairings, against a basis of $V\cap C_*'$, therefore have rank $t$. Restrict $U$ to their kernel and project to $C_*^\perp$, injectively. The remaining $h-t$ test vectors project independently to $(C_*')^\perp$. In orthonormal bases of these two projected spaces we can match the bases with arbitrary signs by the free rotation, adjusting determinant on a spare dimension. The remaining pairing matrix is then a fixed matrix plus a diagonal sign matrix. Its determinant has coefficient one on the product of all signs, so some choice works. Hence each minor is generically nonzero.
+
+Finally the Gram obstructions are unaffected by rotation. Intersect their scale conditions with those just proved. All nonvanishings used here have polynomial degree after clearing denominators, with at most $\exp(N^{O(1)})$ tests. Choose polynomial-bit scales first by interpolation. The rational reflections and fixed-dimensional four-square constructions preserve polynomial bit size. The remaining rotations admit rational Cayley parameters in rational bases with the induced positive quadratic forms. The same interpolation argument supplies polynomial-bit parameters satisfying the finite open conditions. This proves the theorem.
+\end{proof}
+
+\section{The joint obstruction for a prescribed frame}\label{joint}
+Could the preceding proof be rescued simply by allowing a dense affine correction, with small-field coefficients chosen after inspecting the Gram entries? There is an obstruction even to adding such a correction to a polynomial of the entries.
+
+\begin{thm}\label{combined}
+Fix positive integers $s,a$, and assume $N$ sufficiently large in terms of them. Fix any all-minor frame, orientation and matching as in Theorem~\ref{sharp}. On a nonempty rational Zariski open set of the scales, simultaneously for $1\le |I|\le s$ and all fields $L$ of degree at most
+\[
+             3^{\lfloor\sqrt N/\max(6,4a)\rfloor},
+\]
+the only solutions of
+\[
+       Rd=0,\qquad Ru+P(G_I)=0,\qquad
+       R\in L^{1+2NT},\quad P\in L[(X_{ij})_{i,j\in I}],\quad \deg P\le a
+\]
+are $R=0$ and $P=0$. Every cell of the array is available to $R$. For fixed $s,a$ the exponential order in $\sqrt N$ is sharp.
+\end{thm}
+\begin{proof}
+Adjoin $\omega$ and the row radicals of $I$ to both base and coefficient fields. In the remaining labels perform the intersection and marking argument of Theorem~\ref{sharp} with cutoff $\max(6,4a)$ instead of six. Count $I$ as marked. Then $|J|+|K|\le s+\sqrt N$ with the same notation for marks. All nonzero patterns off the marks vanish separately, since each term has weight at most $\max(3,2a)$. No Gram term has a position label. Thus steps 1 and 2 of that theorem still remove all unmarked positions. All rank conditions below are imposed for the finitely many choices of marks, requiring only nonzero polynomial minors as before.
+
+Use the good vertices, partner sets $B(q)$ and single-pattern matrices $J_q$ of Theorem~\ref{poly}. The same determinant proof works with these marks. In fact one can select any fixed number of groups of $|I|^2$ good unmarked vertices with pairwise disjoint partner sets across \emph{all} choices, and with each group a basis. Greedy selection excludes only $O_s(1)$ vertices at each step. Disjoint partner sets imply disjoint color lists, since a shared color would have the same partners on $I$. If the leading degree is at least three, use the polarization argument of that theorem on these groups. The selected pattern involves at least three unmarked vertices and no term in $Ru$ can contribute. Hence the degree is at most two.
+
+\paragraph{Pairs of unmarked vertices.}
+Use the equations at the two patterns $\pm(e_q+e_r)$ for all distinct unmarked vertices. Only the unmarked row slots of $R$ on $K$ and the positive-degree coefficients of $P$ enter. We prove generic injectivity on the former slots and the quadratic coefficients, allowing arbitrary linear coefficients. For this purpose use only pairs with $r\notin B(q)$, interpreting the partner list also for non-good vertices by listing all exterior partners on the colors at $q$ from $I$. Use the symmetric exclusion in both directions. Each vertex loses at most $2s^2$ neighbors. No individual Gram term can supply such a pair. Thus the linear coefficients drop out.
+
+Take two basis groups as above. On all cross pairs between the groups specialize both ordered scales of that pair to zero. This is legitimate in this system of equations: the Gram arrays use only edges incident to $I$, and the affine terms at these pair patterns use the two scales linearly, with no translation terms. The negative cross patterns now read exactly the polarized quadratic part evaluated on the two basis groups, times $2/(E_qE_r)$. Indeed any extra unmarked partner would have to occur in both disjoint sets. Thus the quadratic part vanishes. On the other allowed pairs the remaining equations are (ii) for the unmarked slots. The graph still has minimum degree $N-O_s(\sqrt N)$. It admits an orientation with outdegrees at least the floors of half the degrees, by adding a vertex joined to all odd-degree vertices and orienting Euler circuits. The specialization proof of (ii) gives full rank in either sign, simultaneously by intersecting the two open conditions on the remaining scales. This witnesses full column rank of the combined system as a polynomial condition. It holds generically with all scales nonzero. We conclude that only marked cells and a polynomial of degree at most one remain.
+
+\paragraph{Single unmarked vertices.}
+At $-e_q$ the unknowns are the outgoing array $E_i(2\alpha_{ik}+\beta_{ik})$ on $J\times K$ and the $|I|^2$ linear coefficients. Up to fixed nonzero factors the row consists of the outgoing matrix (i) and the flattened $J_q$. Choose $|I|^2$ good vertices with disjoint color lists. For each of these rows prescribe one of the distinguished Laurent monomials of Theorem~\ref{generic} so that the coefficient matrices are independent. None occurs in its affine block, whose entries have degree one. For a square minor choose $|J||K|$ further unmarked vertices whose edges to $J$ avoid all those colors. This is possible since the color exclusions remove $O_s(|J|)$ vertices and $|J||K|\le(s+\sqrt N)^2/4$. The affine submatrix on these further vertices has generically nonzero determinant by disjoint allocation. No scale on the distinguished colors occurs anywhere in these further rows, including their Gram part. Hence in the determinant the coefficient of the product of the prescribed monomials in those colors is, up to sign and nonzero constants, the determinant of the independent coefficient matrices times the affine determinant. This proves full rank.
+
+At $+e_q$ only the incoming affine block now remains. Full rank follows as in Theorem~\ref{sharp}. The direction equation kills the shared coefficient and the constant polynomial vanishes. The upper order follows by taking a constant polynomial and using the upper bound of Theorem~\ref{sharp}. The finite nonvanishing tests used in this proof again admit polynomial-bit scales by interpolation.
+\end{proof}
+
+\section{What is settled}
+The equal split in \eqref{split} persists throughout. In Theorem~\ref{exist} the earlier translation kernel on the displayed sixteen rows is zero after centering, and the profiles together with the constants fill the ambient space. The effective bound comes from annihilating whole matrices of correlated unknown values. Theorem~\ref{generic} explains why simply taking more alternating forms or choosing the rows after inspecting the data cannot give this proof for generic independent scales. The argument also permits simultaneous imposition of the open conditions in the original pair obstruction \cite{obstruction}.
+
+Theorem~\ref{free} bypasses this obstruction with unrestricted scales by imposing a condition on the profiles. Proposition~\ref{scope} identifies exactly where this new linear test fails. Theorem~\ref{dense} allows all minors to be nonzero. For jointly generic data Theorem~\ref{sharp} excludes even a single affine relation over any polynomial-degree field. Theorem~\ref{both} shows that even the two simultaneous obstructions can be bypassed by using both degrees. The quantifier is important: each scale assignment admits a suitable frame. Arbitrary prescribed frames with independently generic scales and the unrestricted distance-four optimizer bound remain open. Theorem~\ref{combined} rules out correcting any bounded-degree polynomial of a bounded Gram array by one affine row over a polynomial-degree field, even on all cells. The literal correction in Theorem~\ref{repair} for dense translations uses a growing field of position radicals. The fixed-dimensional arithmetic input no longer supplies uniform constants. A possible next step is to keep products at separate positions before summing, for which the disjoint partner argument used here need no longer hold. The checks accompanying the paper verify finite identities and ranks independently of the arithmetic estimates.
+
+\begin{thebibliography}{9}\small
+\bibitem{obstruction} \src{cartesian-obstruction.md}{No pair of readings over a polynomial-degree field}, especially the construction (2)--(3) and the three supports in the field argument.
+\bibitem{gram} \src{alternating-gram.md}{Alternating Gram coordinates on a growing rectangle}, Theorems 1 and 2. For the earlier product condition see \src{cartesian-products.md}{Short integer combinations and one recovered product}.
+\bibitem{local} \src{dependent-heights.md}{Uniform heights from a few blocks}, real estimate (3) and Theorem 1. See also \src{Shared-Products.tex}{Shared products at neutral cubic contact}, Theorem 9, for the fixed-size grid scale.
+\bibitem{places} \href{https://github.com/Jason1649/Math/blob/\rev/papers/09-Cubic-Integer-Minimization/Arbitrary-Rank/transverse-rows/varying-places.md}{Linear approximation at an arbitrary finite set of places}, real-place case, via OpenAI's joint count.
+\bibitem{cost} \src{dependent-complexity.md}{The cost of an actual optimizer on dependent blocks}, small-incumbent argument.
+\bibitem{full} \src{witt-model.md}{All positive weights on the full projective system}. Repository links refer to snapshot \texttt{e4476d1ce9}.
+\end{thebibliography}
+\end{document}

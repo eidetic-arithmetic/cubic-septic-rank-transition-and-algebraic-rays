@@ -1,5 +1,7 @@
 # Uniform heights from a few blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Neutral rank and equality cases](active-rank.md#the-sharp-bound) · [Changing arithmetic data](../../transverse-rows/varying-places.md#the-sharp-cost-of-changing-the-places) · [Sharp complexity](dependent-complexity.md#the-complexity-theorem)
 
 ## A local height bound independent of the number of blocks

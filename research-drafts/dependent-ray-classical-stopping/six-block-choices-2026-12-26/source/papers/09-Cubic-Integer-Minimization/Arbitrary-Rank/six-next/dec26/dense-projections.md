@@ -1,5 +1,7 @@
 # Dense neutral cubics can defeat every small-field linear projection
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Uniform height from local data](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection) · [Block conventions](active-rank.md#the-sharp-bound)
 
 ## A simultaneous obstruction for all choices of rows

@@ -1,5 +1,7 @@
 # The rank forced by neutral dependence
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Opposing equations](../opposite-products.md#2-the-two-opposing-equations) · [Three pairs](pairs.md#1-only-the-common-product-survives) · [Arithmetic checks](check_active_rank.py)
 
 ## The sharp bound

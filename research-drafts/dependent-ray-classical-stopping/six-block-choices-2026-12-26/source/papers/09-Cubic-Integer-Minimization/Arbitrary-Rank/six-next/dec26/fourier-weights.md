@@ -1,5 +1,7 @@
 # Unequal weights and several poles per function
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The common curve](one-curve.md#the-simultaneous-conclusion) · [Finite ternary obstruction](ternary-lines.md#a-finite-ternary-obstruction-in-characteristic-zero) · [Checks](check_fourier_weights.py)
 
 ## Weights with few Fourier coefficients

@@ -1,5 +1,7 @@
 # Integral points on a projective curve of genus one with transverse infinity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Arithmetic input](witt-binary.md#a-fixed-number-of-coordinates-and-two-witt-slots) · [Models for the exceptional curve](witt-model.md#the-full-projective-system) · [Exact checks](check_witt_affine.py)
 
 ## The integral estimate

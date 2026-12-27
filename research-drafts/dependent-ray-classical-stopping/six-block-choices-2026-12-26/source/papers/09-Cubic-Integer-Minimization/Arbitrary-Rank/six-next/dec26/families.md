@@ -1,5 +1,7 @@
 # All lower terms in two families of leading cubics
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Quantitative row construction](rows.md#2-a-row-lemma-with-a-rank-choice) · [Fourth-point elimination without a size condition](fourth.md#1-the-six-block-decision)
 
 The Hermite–Padé cutoff depends on how many rationally independent **differences of normalized offsets** survive rational translation. Two operations bound that number before the lower terms of the objective are known. The first moves the three vertex shifts of a nonic triangle onto the plane of the three midpoint shifts. The second takes the rational rank of the incidence matrix of signed pair representations.

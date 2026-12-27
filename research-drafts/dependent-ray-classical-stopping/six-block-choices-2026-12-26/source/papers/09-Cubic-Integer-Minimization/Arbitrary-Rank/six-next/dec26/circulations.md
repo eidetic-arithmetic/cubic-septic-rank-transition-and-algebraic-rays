@@ -1,5 +1,7 @@
 # How many center differences must generate the field
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [All coordinates on one curve](one-curve.md#the-simultaneous-conclusion) · [Ternary lines](ternary-lines.md#symmetry-at-conjugate-marks) · [Checks](check_circulations.py)
 
 ## A field obstruction for distinct weights

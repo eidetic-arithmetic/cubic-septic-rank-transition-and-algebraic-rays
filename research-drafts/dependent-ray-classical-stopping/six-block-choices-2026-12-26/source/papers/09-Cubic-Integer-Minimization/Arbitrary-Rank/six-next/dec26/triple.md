@@ -1,5 +1,7 @@
 # The first six blocks can lose every affine norm
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Previous distance-four theorem](../opposite-products.md#1-a-distance-four-theorem) · [Question about the two six-block codes](../../../../../research/cubic-transfers/Handoff-2026-12-26.md#force-a-hidden-field-or-manufacture-the-first-irreducible-dependence)
 
 ## 1. A neutral end with three representations

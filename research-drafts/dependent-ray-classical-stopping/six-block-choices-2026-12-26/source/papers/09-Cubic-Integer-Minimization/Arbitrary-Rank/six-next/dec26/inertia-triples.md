@@ -1,5 +1,7 @@
 # Separating the marks at a ramified prime
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [One curve](one-curve.md#the-simultaneous-conclusion) · [Symmetry of the centers](ternary-lines.md#symmetry-at-conjugate-marks) · [Translation modes](circulations.md#translation-modes-of-symmetric-arrays) · [Checks](check_inertia_triples.py)
 
 ## The obstruction

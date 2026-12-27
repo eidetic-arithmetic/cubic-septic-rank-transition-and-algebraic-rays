@@ -1,5 +1,7 @@
 # Changing integer rows from simultaneous Hermite–Padé approximation
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The seven requested tests](../../../../../research/cubic-transfers/Handoff-2026-12-26.md#build-seven-changing-integer-tests-for-the-shifted-nonic) · [The six-block obstruction](triple.md#1-a-neutral-end-with-three-representations)
 
 ## 1. The cutoff

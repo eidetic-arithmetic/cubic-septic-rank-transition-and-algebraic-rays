@@ -1,5 +1,7 @@
 # The cost of an actual optimizer on dependent blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Uniform height theorem](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection) · [An all-active neutral family](triple.md#1-a-neutral-end-with-three-representations) · [Exact checks](check_dependent_complexity.py)
 
 ## The complexity theorem

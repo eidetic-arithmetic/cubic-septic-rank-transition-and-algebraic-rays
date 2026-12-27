@@ -1,5 +1,7 @@
 # Polynomial descriptions of every neutral visit
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [One list across all grids](late-list.md) · [Expanded output and advice](late-complexity.md) · [Checks](check_late_codes.py)
 
 ## Uniform complexity with arbitrary lattices

@@ -1,5 +1,7 @@
 # The fourth point of a line of products
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The two six-block codes](../opposite-products.md#4-overlapping-four-term-relations-in-arbitrary-rank) · [The earlier pair equations](../opposite-products.md#2-the-two-opposing-equations)
 
 ## 1. The six-block decision

@@ -1,5 +1,10 @@
 # Classical stopping for rank-six shifted triangles and dependent blocks
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`31621b533367`](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/tree/31621b533367dab4f435b541c41dadef663ffd92). The [credit-edition register](../../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Erratum — 26 December 2026:** the neutral six-block construction's linear coefficient in equation (2) was corrected from \(2/3\) to \(2/9\) times \(\kappa(u\cdot v)\), giving \(-1/3\) instead of \(-1\). The previous example had nonzero drift. [Read the correction and exact original-history link](ERRATUM-2026-12-26.md).
 
 **Dated research draft — 26 December 2026.** Jason Gray mathematics programme.

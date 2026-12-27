@@ -1,5 +1,7 @@
 # Hardness at distance four and arbitrarily close to extremal rank
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The integer orthant reduction](orthant-hardness.md#a-fixed-feasible-set-in-each-dimension) · [The rank bound](active-rank.md#the-sharp-bound) · [Exact checks](check_orthant_four.py)
 
 ## The theorem

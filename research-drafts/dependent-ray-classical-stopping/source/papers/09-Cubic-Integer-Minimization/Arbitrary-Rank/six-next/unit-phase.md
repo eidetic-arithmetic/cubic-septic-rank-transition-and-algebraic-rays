@@ -1,5 +1,7 @@
 # A cubic unit in the missing direction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026
 
 The three norm coordinates of [the distance-three example, equations (F) and (G)](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/blob/a287a95250421e1b79b304c22e329e15a4915141/research-drafts/algebraic-ray-optimization/obstruction.tex#L4-L31) admit no rational affine clocks in their original blocks. Section 11 of that paper rules out every affine functional with a strictly negative embedding budget. The three coordinates from *different* blocks in the first row of (13) below recover a unit in the fourth cubic field. Its embedding budget is zero. Five symmetric polynomials of degree at most four then force its complex phase into a finite set up to a power error. This supplies an effective last height with classical arithmetic, even for an isolated visit.

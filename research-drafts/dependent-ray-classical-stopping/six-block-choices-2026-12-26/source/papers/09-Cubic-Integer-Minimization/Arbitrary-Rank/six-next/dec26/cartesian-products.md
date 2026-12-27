@@ -1,5 +1,7 @@
 # Short integer combinations and one recovered product
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Real and arithmetic estimates](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection) · [Obstruction for every pair of readings](cartesian-obstruction.md#an-obstruction-already-at-distance-four) · [Exact checks](check_cartesian_products.py)
 
 ## The array theorem

@@ -1,5 +1,7 @@
 # A bit bound in the reciprocal rank density
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Signed classes](signed-classes.md#the-height-theorem) · [Arithmetic bound](../../complexity-next/arithmetic/sharp.md#1-the-estimate)
 
 Use the neutral blocks, explicit input length $L$ and formal quotient

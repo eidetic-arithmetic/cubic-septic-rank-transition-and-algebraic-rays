@@ -1,5 +1,7 @@
 # Quadratic readings cannot recover a unit on three pairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The six-block family](triple.md#1-a-neutral-end-with-three-representations) · [Reduction to the two opposite coefficient lists](pairs.md#5-the-remaining-two-columns-of-coefficients)
 
 ## 1. The norm theorem

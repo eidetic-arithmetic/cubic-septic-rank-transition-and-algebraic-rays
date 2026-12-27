@@ -1,5 +1,7 @@
 # Encoding the instance in the neutral cubic alone
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Complexity with a lattice](dependent-complexity.md#the-complexity-theorem) · [Uniform heights](dependent-heights.md#a-local-height-bound-independent-of-the-number-of-blocks) · [Arithmetic checks](check_orthant_hardness.py)
 
 ## A fixed feasible set in each dimension

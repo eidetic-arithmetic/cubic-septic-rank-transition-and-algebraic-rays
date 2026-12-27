@@ -1,5 +1,7 @@
 # All surviving pairs live on one curve of genus at most one
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The height alternative](dense-curves.md#the-height-alternative) · [The earlier complete-frame theorem](../../../../../research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/engines/E0-eid-category/cubic-stability-and-thermal-boundaries/Uniform-Last-Heights-in-Complete-Algebraic-Frames.tex#L38-L61)
 
 ## The simultaneous conclusion

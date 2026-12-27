@@ -1,5 +1,7 @@
 # Alternating Gram coordinates on a growing rectangle
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The field obstruction](cartesian-obstruction.md) · [A different product test](cartesian-products.md) · [Checks](check_alternating_gram.py)
 
 ## A fixed-size measurement

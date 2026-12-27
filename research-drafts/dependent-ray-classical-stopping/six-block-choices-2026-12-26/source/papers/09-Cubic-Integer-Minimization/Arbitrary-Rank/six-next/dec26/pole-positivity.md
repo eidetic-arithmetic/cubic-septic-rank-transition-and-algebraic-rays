@@ -1,5 +1,7 @@
 # Positivity determines the simple terms on a rational curve
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Common curve](one-curve.md#the-simultaneous-conclusion) · [Stationarity](ternary-lines.md#symmetry-at-conjugate-marks) · [Checks](check_pole_positivity.py)
 
 ## A reduction with arbitrary positive weights

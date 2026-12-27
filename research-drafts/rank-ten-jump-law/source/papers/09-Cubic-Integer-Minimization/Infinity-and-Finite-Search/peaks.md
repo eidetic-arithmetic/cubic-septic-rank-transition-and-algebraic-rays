@@ -1,5 +1,7 @@
 # How often the rank-ten peaks occur
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The original example](Infinity-and-Finite-Search.tex#L2906-L2995)
 
 ## The law

@@ -1,5 +1,10 @@
 # Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+[Current research-draft credit edition](CREDIT-EDITION-2026-12-27.tsv); original public source snapshot [`31621b533367`](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/tree/31621b533367dab4f435b541c41dadef663ffd92) remains accessible. Earlier published papers and existing acknowledgments unchanged.
+
 A unified paper and standalone Lean 4.36.0 + Mathlib v4.36.0 formalization resolving three structural frontiers of rational cubic integer minimization over rational polyhedra: uniform last-height cutoffs on shifted septic tubes (assuming OpenAI's Effective Truncated Vojta Inequality, Theorem A, December 11, 2026), the exact rank-9/rank-10 boundary for logarithmic power-law witness counting, and the ternary code-distance criterion governing dependent pure-cubic norm blocks at algebraic rays.
 
 Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.

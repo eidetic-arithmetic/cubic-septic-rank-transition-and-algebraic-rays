@@ -1,5 +1,7 @@
 # A quadratic test on every coordinate at once
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The saturated construction](cartesian-obstruction.md#cancellation-for-arbitrary-edge-scales) · [Equal division, including the affine and Gram tests](Equal-Division.tex) · [Finite checks](check_quadratic_tube.py)
 
 ## The degree-two obstruction

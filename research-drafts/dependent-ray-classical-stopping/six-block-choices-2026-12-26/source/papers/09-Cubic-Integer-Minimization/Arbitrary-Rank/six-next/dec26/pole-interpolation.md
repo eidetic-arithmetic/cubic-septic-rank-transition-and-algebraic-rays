@@ -1,5 +1,7 @@
 # Cubic targets on the curve of double poles
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [One common curve](one-curve.md#the-simultaneous-conclusion) · [Arithmetic estimate](../../transverse-rows/varying-places.md#the-sharp-cost-of-changing-the-places) · [Checks](check_pole_interpolation.py)
 
 ## A simultaneous rank obstruction in both genera

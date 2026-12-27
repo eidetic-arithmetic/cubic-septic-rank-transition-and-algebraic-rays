@@ -1,5 +1,7 @@
 # A polynomial list of late points across all grids
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Real tube](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection) · [Variable ranks](signed-class-cost.md) · [Computational consequences](late-complexity.md) · [Checks](check_late_list.py)
 
 ## The list theorem

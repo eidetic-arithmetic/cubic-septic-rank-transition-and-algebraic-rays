@@ -1,5 +1,7 @@
 # A polynomial rank cutoff for the weighted cubic
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Fourier reduction](fourier-weights.md#weights-with-few-fourier-coefficients) · [Original dimension argument](ternary-lines.md#a-finite-ternary-obstruction-in-characteristic-zero) · [Checks](check_sparse_fourier.py)
 
 ## The bound

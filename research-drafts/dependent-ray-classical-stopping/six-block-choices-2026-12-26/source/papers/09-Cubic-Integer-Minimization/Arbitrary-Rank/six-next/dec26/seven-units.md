@@ -1,5 +1,7 @@
 # Seven independent tests from units have exponent one half
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The exponent of one test](unit-rows.md#2-the-sharp-exponent-for-the-fixed-triangle) · [The seven desired tests](rows.md#4-seven-tests-for-a-shifted-triangle)
 
 Fix the directions and shifts

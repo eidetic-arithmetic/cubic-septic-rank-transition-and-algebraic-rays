@@ -1,5 +1,7 @@
 # No pair of readings over a polynomial-degree field
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The linear projection method](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection) · [Full projective systems](dense-projections.md#a-simultaneous-obstruction-for-all-choices-of-rows) · [Checks](check_cartesian.py)
 
 ## An obstruction already at distance four

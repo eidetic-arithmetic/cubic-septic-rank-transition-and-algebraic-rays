@@ -1,5 +1,7 @@
 # A polynomial bit bound for binary forms and the curve of genus zero
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The common curve](one-curve.md#the-simultaneous-conclusion) · [Height convention](dense-curves.md#two-conjugate-coordinates-at-a-time) · [Checks](check_witt_binary.py)
 
 ## A fixed number of coordinates and two Witt slots

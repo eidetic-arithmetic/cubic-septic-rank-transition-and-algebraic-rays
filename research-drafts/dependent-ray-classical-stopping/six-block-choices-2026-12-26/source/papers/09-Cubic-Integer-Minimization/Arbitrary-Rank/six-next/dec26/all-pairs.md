@@ -1,5 +1,7 @@
 # Neutral dependence with arbitrarily many representations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three pairs](pairs.md#1-only-the-common-product-survives) · [Uniform coefficient heights](dependent-heights.md#a-local-height-bound-independent-of-the-number-of-blocks) · [Exact identities](check_all_pairs.py)
 
 ## Only the common product can occur

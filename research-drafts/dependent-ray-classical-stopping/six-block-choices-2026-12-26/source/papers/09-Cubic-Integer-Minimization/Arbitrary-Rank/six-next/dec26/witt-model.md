@@ -1,5 +1,7 @@
 # A four-equation model for the exceptional curve of genus one
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The exceptional curve](one-curve.md#the-simultaneous-conclusion) · [Integral estimate](witt-affine.md#the-integral-estimate) · [The genus-zero estimate](witt-binary.md#the-odd-orbit-on-a-curve-of-genus-zero) · [Checks](check_witt_affine.py)
 
 ## The full projective system

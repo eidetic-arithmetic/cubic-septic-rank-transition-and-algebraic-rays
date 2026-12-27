@@ -1,5 +1,7 @@
 # Three pairs with a common product
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The neutral obstruction](triple.md#1-a-neutral-end-with-three-representations) · [The other six-block code](fourth.md#1-the-six-block-decision) · [Exact support and coefficient checks](check_pairs.py)
 
 ## 1. Only the common product survives

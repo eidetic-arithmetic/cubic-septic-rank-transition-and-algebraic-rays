@@ -1,5 +1,10 @@
 # Rank-ten jump law and higher-rank unit families
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`31621b533367`](https://github.com/eidetic-arithmetic/cubic-septic-rank-transition-and-algebraic-rays/tree/31621b533367dab4f435b541c41dadef663ffd92). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research draft — publicly archived December 26, 2026 (UTC).** Jason Gray's research program; original research checkpoint(s): **2026-12-26 00:17:28 UTC**. Exact original commit(s): [d2d7e4b3ffccf6f3a3c624d45d033de09a874e48](https://github.com/Jason1649/Math/commit/d2d7e4b3ffccf6f3a3c624d45d033de09a874e48). Source snapshot: `5d4b23dea4` (2026-12-26 00:41:57 UTC); this archive preserves the source blobs rather than re-dating the mathematics.
 
 For the stated family of ranks 7+3ℓ, involving two fixed cubic units and ℓ further blocks, the written proof gives a limiting logarithmic probability law for normalized counts, all positive moments, a periodic tail factor and sharp limsup coefficient (ω/log U)^ℓ, with ω the irrationality exponent minus one of log U/log V. Its exact numerical value remains open. The rank-ten mean is approximately 0.5529514987. This is a specific family result, not a universal bound for ranks ≥10; several comparable growing slots remain unresolved.

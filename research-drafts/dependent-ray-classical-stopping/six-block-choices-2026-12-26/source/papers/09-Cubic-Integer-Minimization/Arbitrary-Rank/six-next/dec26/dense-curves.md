@@ -1,5 +1,7 @@
 # A classical polynomial bit bound or simultaneous curves of bidegree two
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Why small-field projections can all fail](dense-projections.md#a-simultaneous-obstruction-for-all-choices-of-rows) · [The real estimate](dependent-heights.md#the-real-estimate-and-the-arithmetic-projection)
 
 ## The height alternative

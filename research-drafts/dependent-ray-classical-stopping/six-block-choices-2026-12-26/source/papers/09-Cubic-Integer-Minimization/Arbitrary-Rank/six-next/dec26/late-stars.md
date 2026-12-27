@@ -1,5 +1,7 @@
 # Varying the edge scales on a fixed grid
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The saturated construction](cartesian-obstruction.md#cancellation-for-arbitrary-edge-scales) · [Obstruction on the real tube](quadratic-tube.md) · [One objective across all grids](late-list.md) · [Exact checks](check_late_stars.py)
 
 Now keep the grid fixed and vary the **objective**. In the saturated rectangle, even at the parameters for which all quadratic readings over fields of small degree fail, the choices of edge scales producing very large points satisfy simultaneous rational linear restrictions. At a given height band the entire input on the edges incident to one vertex can be erased and recovered from the others. In fact one can erase the edges incident to any fixed number of vertices. The equal division law then gives a quadratic equation for each remaining unknown scale.

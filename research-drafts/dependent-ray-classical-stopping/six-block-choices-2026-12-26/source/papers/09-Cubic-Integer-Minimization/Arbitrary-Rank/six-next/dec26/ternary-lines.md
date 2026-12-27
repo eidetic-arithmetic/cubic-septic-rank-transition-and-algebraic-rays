@@ -1,5 +1,7 @@
 # Ternary lines exclude the simultaneous curves
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The common curve](one-curve.md#the-simultaneous-conclusion) · [The projection obstruction](dense-projections.md#a-simultaneous-obstruction-for-all-choices-of-rows) · [Checks](check_ternary_lines.py)
 
 ## A uniform bound at every neutral shift

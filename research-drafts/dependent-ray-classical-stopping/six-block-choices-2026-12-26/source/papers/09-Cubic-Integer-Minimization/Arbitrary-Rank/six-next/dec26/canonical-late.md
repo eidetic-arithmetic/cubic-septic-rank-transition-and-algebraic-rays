@@ -1,5 +1,7 @@
 # Canonical cubic multipliers and one certificate per late point
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Compact descriptions](late-codes.md) · [Separation](late-list.md) · [Checks](check_canonical_late.py)
 
 ## Unambiguous queries for the whole late list

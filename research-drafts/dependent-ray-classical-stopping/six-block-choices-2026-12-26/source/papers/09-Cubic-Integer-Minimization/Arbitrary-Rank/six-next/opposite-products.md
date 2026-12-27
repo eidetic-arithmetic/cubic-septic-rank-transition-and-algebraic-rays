@@ -1,5 +1,7 @@
 # When zero drift removes the extra products
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026
 
 A quadratic relation among four cubic blocks can obstruct completion by separate translations. At a neutral stationary end there is a second relation. The minimum of the transverse quadratic must be the evaluation of a **rational linear form**. Applying this condition at a product and its inverse removes both extra coefficients, even when the original blocks have different rational translations.

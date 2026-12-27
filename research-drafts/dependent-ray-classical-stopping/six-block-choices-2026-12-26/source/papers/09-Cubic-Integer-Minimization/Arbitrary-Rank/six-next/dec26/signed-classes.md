@@ -1,5 +1,7 @@
 # Linear optimizer bits at every positive rank density
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The shift formula](active-rank.md#the-support-with-three-term-relations-allowed) · [The earlier sampling bound](dependent-heights.md#finding-the-blocks-by-sampling-columns) · [Finite checks](check_signed_classes.py)
 
 ## The height theorem

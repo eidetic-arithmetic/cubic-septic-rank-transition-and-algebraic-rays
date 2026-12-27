@@ -1,5 +1,7 @@
 # Rare exceptional translates and exact bit complexity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The list and its recovery](late-list.md) · [Earlier complexity classes](dependent-complexity.md) · [Checks](check_late_list.py)
 
 ## No restriction on the rank

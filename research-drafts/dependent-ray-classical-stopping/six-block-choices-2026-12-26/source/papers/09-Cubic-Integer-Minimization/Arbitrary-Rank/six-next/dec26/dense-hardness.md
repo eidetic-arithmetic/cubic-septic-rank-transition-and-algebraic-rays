@@ -1,5 +1,7 @@
 # Hardness with every quadratic cross coefficient positive
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Polynomial witness bits](witt-model.md#all-ranks-from-two-and-the-cost-of-minimization) · [The graph construction](orthant-hardness.md#a-graph-with-prescribed-weights) · [Exact checks](check_dense_hardness.py)
 
 ## The classification

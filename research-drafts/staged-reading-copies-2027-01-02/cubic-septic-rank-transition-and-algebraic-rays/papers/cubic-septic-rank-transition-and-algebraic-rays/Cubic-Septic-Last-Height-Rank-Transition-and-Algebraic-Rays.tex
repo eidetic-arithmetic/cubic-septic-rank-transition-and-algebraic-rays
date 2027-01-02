@@ -1,0 +1,1169 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+\hypersetup{
+  pdftitle={Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays},
+  pdfauthor={Jason Gray and Nick Etz}
+}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}_m}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\GL}{GL}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\setlength{\emergencystretch}{2em}
+\setcounter{MaxMatrixCols}{12}
+
+\title{\bfseries Cubic Integer Minimization: Shifted Septic Last-Height Resolution,\\
+the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary,\\
+and Dependent-Block Effective Optimization at Algebraic Rays}
+\author{Jason Gray and Nick Etz\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve three structural frontiers of rational cubic integer minimization over rational polyhedra in a unified paper accompanied by a Lean~4.36.0 + Mathlib~v4.36.0 formalization of its core algebraic, coding-theoretic, exponent, and descent theorems.
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Shifted Septic Last-Height Resolution.} On a shifted $6$-coordinate septic tube $\|x - Td - a\|_\infty \le B T^{-1/2}$ ($x \in m^{-1}\Z^6$, $T \ge 2$) around an irrational septic direction $d = (1, d_1, \dots, d_5)$ with fixed real algebraic shift $a$, we present both the exterior tangent-minor deduction from OpenAI's effective truncated Vojta inequality (Theorem~A, December~11, 2026), giving $T \le C_\varepsilon m^{42/5+\varepsilon} B^{22/5+\varepsilon}$, and a complete self-contained deduction of the effective real Subspace Theorem followed by dyadic-scale affine Subspace descent, which strictly lowers the uniform exponents for every $x \notin a + \R d$ (and unconditionally when $T = x_0$, where the at most one rational point on $a + \R d$ is absorbed into $C_\varepsilon$) to
+  \[
+    T \le C_\varepsilon\, m^{14/3+\varepsilon} B^{10/3+\varepsilon}
+    \qquad\text{and}\qquad
+    T \le C'_\varepsilon\, m^{14/3+\varepsilon}\big(1 + \max(0,b)\big)^{5/3+\varepsilon/2}
+  \]
+  on stationary septic sublevels $f(x) \le b$ (satisfying the quadratic transverse lower bound $f(x) \ge c T \|y\|^2 - C_0$).
+  \item \textbf{Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary.} For every nonempty bounded-below rational cubic sublevel set $X^*$ of recession rank $r \le 9$, we prove that the witness count inside the box $B(0,H)$ satisfies a two-sided logarithmic power law $\#(X^* \cap B(0,H)) \asymp H^s (1 + \log H)^q$ for integers $s, q \ge 0$. Conversely, in recession rank $r = 10$ we construct an explicit bounded-below cubic instance built from $\Z[\sqrt[3]{2}]$ and $\Z[\sqrt[3]{3}]$ whose minimizer count has $0 < \liminf_{H\to\infty} N(H)/H < \infty$ (with bounded logarithmic averages) yet attains unbounded peaks $N(H) \gg H\log\log H$, ruling out \emph{every} two-sided law $H^s (1+\log H)^q$.
+  \item \textbf{Dependent-Block Effective Optimization, Golay 11-Block Recovery, and Critical Obstruction.} For shared-variable pure-cubic norm blocks $N_{m_i}(x,y_i,z_i)$ with radicands $m_i = \prod_{j=1}^s \pi_j^{a_{ji}}$ encoded by a ternary matrix $A \in \F_3^{s\times r}$, we prove that automatic block-polar quadratic completion holds if and only if the ternary relation code $\ker A$ has minimum distance $\delta(A) \ge 5$, while minimal field-recovery depth equals its covering radius. The punctured ternary Golay matrix $A = [I_5 \mid D_*]$ gives $11$ dependent cubic blocks ($23$ rationally independent coordinates, field degree $3^5 = 243$) with $\delta = 5$ and covering radius $2$—attaining the sharp coordinate lower bound $n \ge 23$ for quadratic recovery in degree $243$. When $\delta = 3 < 5$, the explicit critical cubic $f = N_2 + N_5 + N_{10} + xy_3 - y_1y_2 + \frac{1}{3}z_3$ ($m_1 m_2 = m_3$) is bounded below with zero transverse minimum, yet admits no rational affine alignment for any block, no rational point on its critical line, and defeats every affine-linear embedding-budget test over the normal closure.
+\end{enumerate}
+The core exponent, height-compression, polar trilinear annihilation, irrationality, rational elimination, coding-theoretic, Golay, and obstruction-alignment results---together with the abstract Pillar~1 descent shell, the rank-$\le 9$ block-dichotomy and aggregation lemmas, and a genuine non-proxy 10-dimensional integer-lattice extraction of the rank-10 $\log\log H$ peaks on actual integer triples of $U^n$ and $V^m$---are machine-checked in a standalone Lean~4.36.0 + Mathlib~v4.36.0 package (\texttt{Lean/CubicSepticRankRays.lean}, 54 audited declarations) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard Lean axioms (while the full branch-counting proof of Theorem~\ref{thm:main-rank}(a), the logarithmic-average integration in Theorem~\ref{thm:main-rank}(b), the exact logarithmic distribution and extremal peak law of Appendix~\ref{app:peaks}, and the normal-closure Fourier obstruction of Theorem~\ref{thm:fourier-obstruction} remain paper-only).
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+\subsection{Three Structural Frontiers of Cubic Integer Minimization}
+
+Minimizing a rational polynomial $f$ of degree at most $3$ over the integer points $P \cap \Z^n$ of a rational polyhedron $P = \{Ax \le b\}$ exhibits a stark phase transition beyond quadratic programming. When the recession rank $r = \dim\Span\{v : Av \le 0\}$ is at most $2$, decomposing $P \cap \Z^n$ into finitely many injective integral affine monoid charts $a + \sum_{i=1}^k \N v_i$ ($k \le r \le 2$) reduces the problem to minimizing a rational cubic over $\N^k$ ($k \le 2$), which is unconditionally decidable by the planar cubic integer minimization algorithm of Del~Pia, Hildebrand, Weismantel, and Zemmer \cite{DelPia2016} (with $k \le 1$ elementary). At recession rank $r = 3$, isolated nonnegative singular rays of the homogeneous cubic leading form $C$ can carry infinite families of integer ties generated by rank-one unit groups in pure cubic orders $\Z[\sqrt[3]{m}]$; clearing denominators makes the objective discrete, so attainment holds whenever $f$ is bounded below, yet certifying a finite stopping height requires controlling Diophantine tubes around irrational algebraic rays. In arbitrary rank, uniform computability of cubic minimization follows from OpenAI's effective truncated Vojta inequality \cite{OpenAIVojta2026} (yielding an effective Subspace Theorem) together with OpenAI's Schanuel theorem \cite{OpenAISchanuel2026} (supplying algebraic independence of real logarithms of positive algebraic numbers).
+
+Beyond existence of an optimizer, three structural questions govern the geometry, counting asymptotics, and algorithmic complexity of cubic integer minimization:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{Pillar 1 (Last Height on Shifted Septic Tubes).} In a stationary six-variable end whose singular direction $d = (1, d_1, \dots, d_5)$ generates a degree-$7$ (septic) number field, no unit group acts on the lattice and polynomial height-descent moves fail; instead, every low-objective visit falls into a shifted inverse-square-root tube $\|x - Td - a\|_\infty \le B T^{-1/2}$ around an algebraic translate $a + \R d$. How tightly can the \emph{last} rational visit $T$ be bounded uniformly in the grid denominator $m$ and tube width $B$?
+  \item \textbf{Pillar 2 (The Rank-9 / Rank-10 Counting Boundary).} When infinitely many minimizers or sublevel witnesses exist, how does the box count $N(H) = \#(X^* \cap B(0,H))$ grow as $H \to \infty$? Does $N(H)$ always obey a two-sided logarithmic power law $H^s (1+\log H)^q$, and if not, what is the \emph{exact} threshold recession rank at which power-law growth breaks?
+  \item \textbf{Pillar 3 (Arithmetic Dependence at Algebraic Rays).} When multiple pure-cubic norm blocks $N_{m_i}(x,y_i,z_i)$ share a common clock variable $x$, full multiplicative independence of the radicands $m_i$ is unnecessarily strong for automatic quadratic block completion and effective optimization. What exact finite-code invariant separates the dependent families where rational affine clocks survive from those where resonance destroys them?
+\end{itemize}
+
+\subsection{Summary of Main Results}
+
+\begin{theorem}[Uniform Shifted Last Height and Improved Septic Cutoff]\label{thm:main-septic}
+Assume OpenAI's effective truncated Vojta inequality \cite[Theorem~A]{OpenAIVojta2026}. Let $L \subset \R^n$ ($n \ge 2$) be an algebraic real line spanned by a vector $d \in \R^n$ with $n$ $\Q$-linearly independent algebraic coordinates, fix any real algebraic shift $a \in \R^n$, and fix a rational width exponent $\beta > 1/(n-1)$. Set
+\begin{equation}\label{eq:sharp-pq}
+  p(n,\beta) = \max\!\left\{\frac{2}{\beta},\; \frac{n+1}{(n-1)\beta - 1}\right\},
+  \qquad
+  q(n,\beta) = \frac{n-1}{(n-1)\beta - 1}.
+\end{equation}
+For every rational $\varepsilon > 0$ and every $M \ge 1$ there exists an effective constant $C_\varepsilon \ge 1$ (depending on $M$, $d$, $a$, $\beta$, $\varepsilon$, and independent of the integer denominator $m \ge 1$ and width $B \ge 1$) such that every $x \in m^{-1}\Z^n$ with $\|x\|_\infty \le M T$, $T \ge 2$, and $\dist(x, a + L) \le B T^{-\beta}$ satisfies either $x \in a + L$ (at most one computable rational point) or
+\begin{equation}\label{eq:sharp-general}
+  T \le C_\varepsilon\, m^{p(n,\beta)+\varepsilon} B^{q(n,\beta)+\varepsilon}.
+\end{equation}
+In particular, on the shifted $6$-coordinate septic tube ($n = 6$, $\beta = 1/2$, $T = x_0 \ge 2$, $\|x - Td - a\|_\infty \le B T^{-1/2}$), we have $p(6,1/2) = 14/3$ and $q(6,1/2) = 10/3$, yielding
+\begin{equation}\label{eq:septic-sharp}
+  T \le C_\varepsilon\, m^{14/3+\varepsilon} B^{10/3+\varepsilon}
+\end{equation}
+(where the at most one rational point on $a + L$ has fixed first coordinate $T = x_0$ and is absorbed into $C_\varepsilon$), and on a stationary septic cone—where $f(x) \ge c T \|y\|^2 - C_0$ for $y = x - Td - a$ with constants $c > 0$, $C_0 \ge 0$ independent of $b$—every point with objective budget $f(x) \le b$ satisfies
+\begin{equation}\label{eq:septic-budget}
+  T \le C'_\varepsilon\, m^{14/3+\varepsilon}\big(1 + \max(0,b)\big)^{5/3+\varepsilon/2}.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:main-septic} strictly improves the exterior tangent-minor exponents $42/5$, $22/5$, and $11/5$ (which we also derive completely in Section~\ref{sec:exterior} for comparison and for general deficit-one degree $D_0 \ge 4$).
+
+\begin{theorem}[Sharp Rank-9 / Rank-10 Logarithmic Power-Law Boundary]\label{thm:main-rank}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Through Rank Nine.} For every nonempty bounded-below rational cubic sublevel witness set $X^*$ (defined by a rational polyhedron $P$, a cubic polynomial $f$ bounded below on $P \cap \Z^n$, a level inequality $f(x) \le b$, and an optional polynomial disequality $D(x) \ne 0$) of recession rank $r \le 9$, there exist integers $s, q \ge 0$ such that
+  \[
+    \#\big(X^* \cap B(0,H)\big) \asymp H^s (1 + \log H)^q \qquad (H \ge 2).
+  \]
+  The same holds in arbitrary rank whenever every top-polynomial-degree contributing piece has either at most two unit blocks ($m \le 2$), or three unit blocks with no interval lifts ($m = 3, d = 0$).
+  \item \textbf{Failure in Rank Ten.} There exists an explicit bounded-below rational cubic minimization instance of recession rank $r = 10$ with polynomial degree $s = 1$ whose minimizer count $N(H) = \#(X_{\min} \cap B(0,H))$ satisfies
+  \[
+    0 < \liminf_{H\to\infty}\frac{N(H)}{H} < \infty,
+    \qquad
+    0 < \limsup_{H\to\infty}\frac{N(H)}{H\log\log H} < \infty,
+  \]
+  and whose normalized logarithmic averages $\frac{1}{L}\int_1^L N(e^t)e^{-t}\,\dd t$ stay bounded. Consequently, there exist no real exponents $s, q$ and constants $0 < c_1 \le c_2$ such that $c_1 H^s (1+\log H)^q \le N(H) \le c_2 H^s (1+\log H)^q$ for all sufficiently large $H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Ternary Distance-5 Criterion, Golay 11-Block Recovery, and Critical Obstruction]\label{thm:main-rays}
+Let $\pi_1, \dots, \pi_s$ be distinct primes different from $3$, let $A = (a_{ji}) \in \F_3^{s\times r}$ have full row rank $s$ with representatives $a_{ji} \in \{0,1,2\}$, set $m_i = \prod_{j=1}^s \pi_j^{a_{ji}}$, $\theta_i = m_i^{-1/3}$, $K = \Q(\pi_1^{1/3}, \dots, \pi_s^{1/3})$, and $V = \Span_\Q(1, \theta_1, \theta_1^2, \dots, \theta_r, \theta_r^2)$. Let $\delta(A)$ be the minimum Hamming weight of a nonzero codeword in $\mathcal{K}_A = \ker A \subseteq \F_3^r$ (with $\delta(A) = \infty$ if $\ker A = \{0\}$).
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact Code-Distance / Covering-Radius Dictionary.} For every $k \ge 0$, $\dim_\Q V^k = |A(\mathcal{B}_k)|$, the minimal product depth $k$ with $V^k = K$ equals the covering radius of $\mathcal{K}_A$, and $A$ is injective on the Hamming ball $\mathcal{B}_k$ if and only if $\delta(A) \ge 2k+1$. In particular, for the shared pure-cubic norm blocks $C(X) = \sum_{i=1}^r \lambda_i N_{m_i}(x,y_i,z_i)$ ($\lambda_i > 0$), every rational quadratic vanishing at $d = (1,\theta_1,\theta_1^2,\dots,\theta_r,\theta_r^2)$ admits a unique block-polar completion if and only if $\delta(A) \ge 5$, in which case effective optimization holds unconditionally on $\N^{2r+1}$ (with polynomial-size witnesses, $\mathsf{NP}$ threshold, and $\mathsf{FP}^{\mathsf{NP}}$ optimization on the critical branch whenever two radicands are fixed as $2$ and $5$).
+  \item \textbf{Ternary Golay 11-Block Optimal Recovery.} The $5 \times 11$ punctured ternary Golay matrix $A_{\mathrm{Golay}} = [I_5 \mid D_*]$ has exact minimum distance $\delta(A_{\mathrm{Golay}}) = 5$ and exact covering radius $2$, yielding $11$ dependent cubic blocks in $n = 23$ rationally independent coordinates over a degree-$243$ field with $\dim V^0 = 1$, $\dim V = 23$, and $\dim V^2 = 243$ (exact packing tightness $1 + 2\cdot 11 + 4\binom{11}{2} = 243 = 3^5$). Moreover, $n = 23$ is the least coordinate count admitting quadratic recovery $V^2 = K$ of a degree-$243$ field at an ordinary cubic node.
+  \item \textbf{Explicit Critical Obstruction at Distance $3$.} For $(m_1, m_2, m_3) = (2, 5, 10)$ ($\delta(A_{\mathrm{obs}}) = 3$ via $(1,1,-1) \in \ker A_{\mathrm{obs}}$), the cubic
+  \[
+    f_{\mathrm{obs}}(x,y_1,z_1,y_2,z_2,y_3,z_3)
+    = N_2(x,y_1,z_1) + N_5(x,y_2,z_2) + N_{10}(x,y_3,z_3) + xy_3 - y_1y_2 + \tfrac{1}{3}z_3
+  \]
+  is bounded below on $\R_{\ge 0}^7$ with unique positive singular ray $d$ and zero transverse quadratic minimum along the critical line $a + \R d$; yet none of the three original blocks admits rational affine alignment, $a + \R d$ contains no rational point, and every affine-linear embedding-budget test $2(9 - |I|) < |J|$ over the normal closure fails ($|J| \le 2$ whenever $|I| = 7$).
+\end{enumerate}
+\end{theorem}
+
+% ==============================================================================
+\section{Shifted Septic Last-Height Resolution}\label{sec:septic}
+% ==============================================================================
+
+\subsection{Effective Truncated Vojta Input}
+
+We rely on OpenAI's effective truncated Vojta inequality \cite[Theorem~A]{OpenAIVojta2026} over $\Q$: for a smooth projective geometrically integral variety $Y/\Q$, a reduced simple normal crossings divisor $D \subset Y$, a big line bundle $A$ on $Y$, a fixed finite set of excluded places $S \ni \infty$, fixed projective height presentations, a fixed degree bound $D_0 \ge 1$, and any rational $\tau > 0$, one can effectively compute a proper closed exceptional subset $Z \subsetneq Y$ and a constant $C_\tau$ such that every algebraic point $P \in (Y \setminus Z)(\overline{\Q})$ with $[\Q(P):\Q] \le D_0$ satisfies
+\begin{equation}\label{eq:vojta}
+  h_{K_Y+D}(P) \le d(K) + N_S^{(1)}(D, P) + \tau\, h_A(P) + C_\tau,
+  \qquad K = \Q(P),
+\end{equation}
+where $d(K) = [K:\Q]^{-1}\log|\operatorname{Disc}(\mathcal{O}_K)|$ is the normalized logarithmic discriminant (which vanishes identically for $P \in Y(\Q)$, as used in Section~\ref{sec:exterior}) and $N_S^{(1)}(D, P)$ counts each finite place $w$ of $K$ lying over a prime $p \notin S$ at which $P$ meets $D$ with weight $[K:\Q]^{-1}\log|\kappa(w)|$ (truncated to multiplicity one).
+
+\subsection{Exterior Tangent-Minor Bound on Deficit-One Shifted Tubes}\label{sec:exterior}
+
+To show how the geometry of a single tangent space directly bounds the log-canonical height before passing to dyadic scales, we first derive the deficit-one exterior minor bound.
+
+Let $D_0 \ge 4$ (with $D_0 = 7$ in the septic case), let $d = (1, d_1, \dots, d_{D_0-2}) \in \R^{D_0-1}$ have $D_0 - 1$ $\Q$-linearly independent coordinates in a number field of degree $D_0$, and let $a = (0, a_1, \dots, a_{D_0-2}) \in \R^{D_0-1}$ be a fixed real algebraic vector. Consider rational points $x \in h^{-1}\Z^{D_0-1}$ ($h \ge 1$ integral) with $T = x_0 \ge 2$ and $\|x - Td - a\|_\infty \le B T^{-\beta}$ ($B \ge 1$, rational $\beta > 0$).
+
+Let $W \subset \mathbb{A}^{D_0-1}$ be a geometrically integral affine locus over $\Q$ of positive dimension $j$. Choose a smooth projective birational model $Y$ mapping to the projective closure of $W$, with $A$ the pullback of a hyperplane (big by generic finiteness) and $D$ the reduced inverse image of infinity, resolved so that $D$ is simple normal crossings and the rational maps to $\PP^1$ given by $s = 1/T$, $y_i = x_i - Td_i - a_i$, $y_i^v / s^u$ (where $\beta = u/v$), and their Galois conjugates are morphisms.
+
+\begin{proposition}[Exterior Tangent-Minor Lower Bound]\label{prop:exterior}
+Let $H \mid h$ be the least positive denominator of $x$ and $L = K_Y + D$. On the model $Y$ above, over the bounded transverse region $B T^{-\beta} \le 1$, putting $b_j = j - (j+1)/D_0$, one has effectively
+\begin{equation}\label{eq:exterior-lb}
+  h_L(P) \ge \left(\beta b_j - \frac{j+1}{D_0}\right)\log T - b_j \log B - j \log H - O(1).
+\end{equation}
+In the septic case ($D_0 = 7, \beta = 1/2$), this becomes
+\begin{equation}\label{eq:septic-exterior-lb}
+  h_L(P) \ge \frac{4j - 3}{14}\log T - \frac{6j - 1}{7}\log B - j \log H - O(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In a continuous algebraic metric on the logarithmic cotangent bundle $\Omega_Y^1(\log D)$, every logarithmic tangent vector of norm $\le 1$ satisfies $|\dd T| \ll T$ (since $s = 1/T$ vanishes only along $D$, so $\dd s/s$ is logarithmic) and $|\dd y_i| \ll \max(|y_i|, s^\beta) \le B T^{-\beta}$: on charts where $y_i^v/s^u$ is regular, factoring out the rounded-up divisor multiplicities along $D$ preserves the $s^\beta$ factor under logarithmic differentiation; on the opposite chart $s^u = y_i^v u'$, the zeros of $y_i$ lie in $D$ and $\dd y_i/y_i$ is logarithmic. Compactness over the closed real charts gives uniform effective constants.
+
+In the Galois splitting field of degree $g$, let $\gamma_0, \dots, \gamma_{D_0-2}, \gamma_*$ be the trace-dual basis to $d_0, \dots, d_{D_0-2}, \alpha$ and form the $D_0$ conjugate spatial coordinates $X_k(x) = \sigma_k(\gamma_*)^{-1}\sum_{\ell=0}^{D_0-2} \sigma_k(\gamma_\ell) x_\ell$ rescaled modulo common translation so their sum is zero; then $X_k(d) = \delta_{k,1}/\sigma_k(\gamma_*) - \sigma_1(\alpha)$ is independent of $k \ne 1$, and any $D_0 - 1$ differences from a fixed label form a basis. For a $(j+1)$-element index set $I$ with basepoint $i_0 \in I$, the exterior $j$-form $\omega_I = \bigwedge_{i \in I \setminus \{i_0\}} \dd(X_i - X_{i_0})$ is nonvanishing on $T_P Y$ for at least one choice of $I$, and hence so are all its $g$ Galois conjugates because $P$ is rational. Taking the tensor product over the Galois orbit produces a rationally defined section of $g L$ whose archimedean norm is controlled by the geometric mean of its conjugate norms. Exactly a fraction $(j+1)/D_0$ of the conjugates involve the physical label (where at most one longitudinal differential $\dd T$ survives exterior multiplication, contributing $T U^{j-1}$ with $U = B T^{-\beta}$), while the remaining fraction $1 - (j+1)/D_0$ kill the longitudinal direction (contributing $U^j$). Their geometric mean is at most
+\[
+  C\, (U^j)^{1 - (j+1)/D_0}\big(T U^{j-1}\big)^{(j+1)/D_0}
+  = C\, T^{-(\beta b_j - (j+1)/D_0)}\, B^{b_j}.
+\]
+For the finite places, let $w$ be the global section of $A$ cutting out the hyperplane at infinity. Locally $x_i = u_i/w$ gives $w\,\dd x_i = \dd u_i - u_i\,\dd w/w$, a logarithmic $1$-form twisted by $A$. Multiplying the Galois product by $w^{jg}$ yields a global rational section of $g(L + jA)$ with bounded finite norms at all good primes and archimedean norm $\asymp T^{-jg}$ from $w^{jg}$. Evaluating the height of $g(L+jA)$ via the negative sum of local log-norms, dividing by $g$, and subtracting $j h_A(P) = j\log(HT) + O(1)$ yields \eqref{eq:exterior-lb}. For $D_0 = 7, \beta = 1/2$, we have $b_j = (6j-1)/7$ and $\frac{1}{2}b_j - \frac{j+1}{7} = (4j-3)/14$, giving \eqref{eq:septic-exterior-lb}.
+\end{proof}
+
+\begin{corollary}[Exterior-Minor Shifted Last Height]\label{cor:exterior-cutoff}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. For $D_0 \ge 4$, $\beta > 3/(2D_0 - 3)$, and every rational $\varepsilon > 0$, every tube visit $x \in h^{-1}\Z^{D_0-1}$ with $T \ge 2$ satisfies
+\[
+  T \ll_\varepsilon h^{p_{\mathrm{ext}}+\varepsilon} B^{q_{\mathrm{ext}}+\varepsilon},
+  \qquad
+  p_{\mathrm{ext}} = \max\!\left\{\frac{3D_0}{(2D_0-3)\beta - 3},\;\frac{2}{D_0-2}\right\},
+  \qquad
+  q_{\mathrm{ext}} = \frac{2D_0-3}{(2D_0-3)\beta - 3}.
+\]
+In the septic case ($D_0 = 7, \beta = 1/2$), this yields $T \le C_\varepsilon h^{42/5+\varepsilon} B^{22/5+\varepsilon}$.
+\end{corollary}
+
+\begin{proof}
+For $T < B^{1/\beta}$ the bound is immediate since $q_{\mathrm{ext}} > 1/\beta$. On every locus $W$ of dimension $j \ge 2$, reduction to $D$ outside fixed bad primes forces a prime dividing $H$, so $N^{(1)}(D,P) \le \log\rad H + O(1) \le \log H + O(1)$. Combining \eqref{eq:vojta} with \eqref{eq:exterior-lb} yields
+\[
+  \left(\beta b_j - \frac{j+1}{D_0} - \tau\right)\log T
+  \le (j + 1 + \tau)\log H + b_j \log B + O_\tau(1).
+\]
+For $j \ge 2$, both $(j+1)/(\beta b_j - (j+1)/D_0)$ and $b_j/(\beta b_j - (j+1)/D_0)$ decrease monotonically with $j$, attaining their maxima at $j = 2$: for $D_0 = 7, \beta = 1/2$, $(j+1)/\frac{4j-3}{14} = \frac{14(j+1)}{4j-3} \le \frac{42}{5}$ and $\frac{6j-1}{7}/\frac{4j-3}{14} = \frac{2(6j-1)}{4j-3} \le \frac{22}{5}$. On curves ($j = 1$), applying \eqref{eq:vojta} to the Galois orbit divisor $D_Q$ of degree $N \ge D_0$ of a real limiting place $Q$ (with pole order $e$ of $T$, so $\deg A = m \ge Ne$) cancels $h_{D_Q}$ to give $e^{-1}\log T \le -h_{K_Y}(P) + \tau h_A(P) + O_\tau(1) \le (2/m + \eta + \tau)h_A(P) + O(1)$, hence $\log T \le (2/D_0 + e(\tau+\eta))(\log T + \log H) + O(1)$, i.e.\ $T \ll_\varepsilon H^{2/(D_0-2)+\varepsilon}$ ($H^{2/5+\varepsilon}$ for $D_0 = 7$). Noetherian dimension descent over the effectively computed exceptional loci terminates in dimension $0$, where all constants are independent of $h, B$.
+\end{proof}
+
+\subsection{Effective Real Subspace Theorem from Effective Truncated Vojta}\label{sec:subspace-proof}
+
+To improve the septic exponents from $(42/5, 22/5)$ to $(14/3, 10/3)$, we first give a complete, self-contained deduction of the effective real Subspace Theorem from OpenAI's effective truncated Vojta inequality \eqref{eq:vojta}.
+
+\begin{theorem}[Effective Real Subspace Theorem]\label{thm:real-subspace}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. Let $N \ge 2$, let $L_1, \dots, L_N$ be $N$ linearly independent real algebraic linear forms on $\R^N$, and let $\eta > 0$ be rational. One can effectively compute a constant $C_\eta \ge 2$ and finitely many proper rational linear subspaces $E_1, \dots, E_s \subsetneq \Q^N$ such that every nonzero $z \in \Z^N$ satisfying
+\begin{equation}\label{eq:real-subspace}
+  \prod_{i=1}^N |L_i(z)| \le H(z)^{-\eta},
+  \qquad H(z) = \max(2, \|z\|_\infty),
+\end{equation}
+either satisfies $H(z) \le C_\eta$ or lies in $\bigcup_{\ell=1}^s E_\ell$.
+\end{theorem}
+
+The mechanism promotes the dyadic approximation scales $t_i = 2^{e_i}$ of the forms $L_1, \dots, L_N$ to rational torus coordinates alongside the coefficient parameters (carrying all roots of the entry minimal polynomials so that every archimedean place $w$ of the splitting field matches the real matrix on a fixed finite menu) and the Grassmannian of short subspaces. We establish the lattice-geometry, product-formula, and geometric-descent ingredients in three steps, then prove Theorem~\ref{thm:real-subspace}.
+
+\paragraph{Lattice geometry and dual-lattice transference.}
+Fix $N \ge 2$ and an invertible real matrix $G_\infty \in \GL_N(\R)$. Equip the standard lattice $\Lambda = \Z^N$ with the Euclidean norm $\|x\| = \|G_\infty x\|_2$, and let $0 < \lambda_1 \le \lambda_2 \le \dots \le \lambda_N$ be its successive minima. At a strict gap $\lambda_k < \lambda_{k+1}$ ($1 \le k \le N-1$), set $R = \lambda_{k+1}/\lambda_k > 1$, let $E \subset \Q^N$ be the unique rational $k$-dimensional subspace spanned by $\{v \in \Z^N : \|v\| \le \lambda_k\}$, and put $U = E \cap \Z^N$, $V = \Z^N / U$, and $\cH_E = \Hom_\Z(U, V)$. Equip $E_\R$ with the restricted Euclidean norm, $\R^N / E_\R$ with the orthogonal-quotient Euclidean norm, and $\Hom_\R(E_\R, \R^N/E_\R) = T_E\Gr(k,N)_\R$ with the resulting operator and Hilbert--Schmidt norms; at each finite prime $p$, equip $\cH_E \otimes_\Z \Q_p$ with the standard integral unit ball $\cH_E \otimes_\Z \Z_p$. Because $U$ is a saturated direct summand of $\Z^N$, transporting $E$ by $G_\infty$ identifies the real metric with the standard Grassmannian tangent metric on $G_\infty E$.
+
+\begin{lemma}[Quotient Distance, Turning Price, and Dual-Lattice Transference]\label{lem:turning-dual}
+Let $0 < \lambda_1 \le \dots \le \lambda_N$ be the successive minima of $(\Z^N, \|G_\infty \cdot\|_2)$ with strict gap $\lambda_k < \lambda_{k+1}$ and ratio $R = \lambda_{k+1}/\lambda_k > 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item For every $v \in \Z^N \setminus U$, its orthogonal projection $v_\perp \in \R^N / E_\R$ satisfies $\|v_\perp\| \ge \lambda_{k+1} - \frac{k}{2}\lambda_k$; in particular, whenever $R > 2k$, every nonzero $\varphi \in \cH_E$ satisfies $\|\varphi\|_{\mathrm{HS}} \ge \|\varphi\|_{\mathrm{op}} \ge R - \frac{k}{2} > \frac{R}{2}$.
+  \item For every $R > 1$, the first successive minimum $\mu_1$ of $(\cH_E, \|\cdot\|_{\mathrm{HS}})$ satisfies $\mu_1 \ge c'_N R$ with $c'_N = \omega_N^2 / (N\,4^N)$, where $\omega_N = \pi^{N/2}/\Gamma(\frac{N}{2}+1)$ is the volume of the unit Euclidean ball in $\R^N$. Moreover, the dual lattice $\cH_E^* = \Hom_\Z(\cH_E, \Z)$ contains $m = k(N-k)$ linearly independent integral functionals $\psi_1, \dots, \psi_m \in \cH_E^*$ (forming a $\Q$-basis of $(\cH_E \otimes_\Z \Q)^*$) whose dual Hilbert--Schmidt norms satisfy
+  \begin{equation}\label{eq:dual-bound}
+    \|\psi_a\|_{\mathrm{HS}} \le \frac{C_N}{R}
+    \qquad (1 \le a \le m),
+    \qquad
+    C_N = \max_{1 \le k \le N-1} \frac{\sqrt{k(N-k)}\,4^{k(N-k)}}{\omega_{k(N-k)}^2\, c'_N}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), pick linearly independent $u_1, \dots, u_k \in U$ with $\|u_j\| \le \lambda_k$ and write $v = v_\perp + \sum_{j=1}^k \alpha_j u_j$ ($\alpha_j \in \R$). Rounding each $\alpha_j$ to $m_j \in \Z$ with $|\alpha_j - m_j| \le \frac{1}{2}$, the vector $w = v - \sum_{j=1}^k m_j u_j \in \Z^N \setminus E$ satisfies $\lambda_{k+1} \le \|w\| \le \|v_\perp\| + \sum_{j=1}^k |\alpha_j - m_j|\|u_j\| \le \|v_\perp\| + \frac{k}{2}\lambda_k$. For any nonzero $\varphi \in \cH_E$, some $j$ has $\varphi(u_j) \ne 0$ in $V$, so lifting $\varphi(u_j)$ to $\Z^N \setminus U$ yields $\|\varphi\|_{\mathrm{op}}\lambda_k \ge \|\varphi(u_j)\| \ge \lambda_{k+1} - \frac{k}{2}\lambda_k$, giving $\|\varphi\|_{\mathrm{HS}} \ge \|\varphi\|_{\mathrm{op}} \ge R - k/2$.
+
+For~(ii), pick linearly independent $w_1, \dots, w_N \in \Z^N$ attaining $\|w_i\| = \lambda_i$; since $\lambda_k < \lambda_{k+1}$, $w_1, \dots, w_k$ lie in $U$ and span $E$. Put $\Lambda' = \bigoplus_{i=1}^N \Z w_i \subset \Z^N$ and $I = [\Z^N : \Lambda'] \in \Z_{\ge 1}$. By Minkowski's second theorem \cite[Ch.~VIII, Thm.~I]{Cassels1971} and Hadamard's inequality,
+\[
+  I \cdot \det(\Lambda) = \det(\Lambda') = |\det(G_\infty w_1, \dots, G_\infty w_N)| \le \lambda_1\cdots\lambda_N \le \frac{2^N}{\omega_N}\det(\Lambda),
+\]
+so $I \le 2^N / \omega_N$. Letting $\widehat{w}_i = G_\infty w_i / \lambda_i$ (unit vectors) and $W = [\widehat{w}_1\;\cdots\;\widehat{w}_N] \in \GL_N(\R)$, we obtain $|\det W| = \det(\Lambda')/(\lambda_1\cdots\lambda_N) \ge \omega_N / 2^N$. Every $(N-1)\times(N-1)$ cofactor of $W$ has absolute value at most $1$ by Hadamard's inequality, so Cramer's rule bounds each entry of $W^{-1}$ by $2^N/\omega_N$, whence $\|W^{-1}\|_{\mathrm{op}} \le \|W^{-1}\|_{\mathrm{HS}} \le N\,2^N/\omega_N$. For any $v \in \Z^N \setminus U$, writing $v = \sum_{i=1}^N \alpha_i w_i$ with $I\alpha_i \in \Z$, some $i_0 \in \{k+1, \dots, N\}$ satisfies $|\alpha_{i_0}| \ge 1/I \ge \omega_N/2^N$. Expanding the orthogonal projection $G_\infty v_\perp = G_\infty v - \sum_{j=1}^k \beta_j G_\infty w_j$ in the basis $\widehat{w}_i$, its $i_0$-th coordinate is $\alpha_{i_0}\lambda_{i_0}$, so
+\[
+  \|v_\perp\| \ge \frac{\|W^{-1}(G_\infty v_\perp)\|_2}{\|W^{-1}\|_{\mathrm{op}}}
+  \ge \frac{|\alpha_{i_0}|\lambda_{i_0}}{N\,2^N/\omega_N}
+  \ge \frac{\omega_N^2}{N\,4^N}\lambda_{k+1} = c'_N \lambda_{k+1}.
+\]
+Choosing $j \in \{1, \dots, k\}$ with $\varphi(w_j) \ne 0$ in $V$ for any nonzero $\varphi \in \cH_E$ gives $\|\varphi\|_{\mathrm{HS}} \ge \|\varphi\|_{\mathrm{op}} \ge c'_N \lambda_{k+1}/\lambda_k = c'_N R$, proving $\mu_1 \ge c'_N R$.
+
+Apply the same Minkowski-and-cofactor argument to the rank-$m$ Euclidean lattice $\mathcal{L} = (\cH_E, \|\cdot\|_{\mathrm{HS}})$ ($m = k(N-k)$) with successive minima $0 < \mu_1 \le \dots \le \mu_m$ attained by linearly independent $\varphi_1, \dots, \varphi_m \in \mathcal{L}$, sublattice $\mathcal{L}' = \bigoplus_{a=1}^m \Z\varphi_a$, and index $J = [\mathcal{L} : \mathcal{L}'] \le 2^m/\omega_m$. Let $M = [\widehat{\varphi}_1\;\cdots\;\widehat{\varphi}_m] \in \GL_m(\R)$ ($\widehat{\varphi}_a = \varphi_a/\mu_a$) in an orthonormal basis of $\cH_E \otimes \R$. Then $|\det M| \ge \omega_m/2^m$ and every cofactor of $M$ is at most $1$, so each row of $M^{-1}$ has Euclidean norm at most $\sqrt{m}\,2^m/\omega_m$. The dual basis $\varphi_a^* = \mu_a^{-1}\widehat{\varphi}_a^*$ satisfies $\varphi_a^*(\varphi_b) = \delta_{ab}$ and $\|\varphi_a^*\|_{\mathrm{HS}} \le \sqrt{m}\,2^m / (\omega_m \mu_1) \le \sqrt{m}\,2^m / (\omega_m c'_N R)$. Setting $\psi_a = J\varphi_a^*$ yields $m$ linearly independent integral functionals $\psi_a \in \cH_E^*$ (since $J\mathcal{L} \subset \mathcal{L}'$) with $\|\psi_a\|_{\mathrm{HS}} = J\|\varphi_a^*\|_{\mathrm{HS}} \le C_N/R$, proving \eqref{eq:dual-bound}.
+\end{proof}
+
+\begin{lemma}[Product Formula for Exterior Turns Over All Places of $K$]\label{lem:product-turns}
+Let $K/\Q$ be a number field and let $r \ge 0$ be an integer. For each place $w$ of $K$ lying over a place $v$ of $\Q$, equip $W_w := \Hom_\Q(E, \Q^N/E) \otimes_\Q K_w$ and $\bigwedge^r W_w$ with the local norm $\|\cdot\|_w$ obtained by extending scalars from the single rational place metric above:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item for every archimedean place $w \mid \infty$ (real or complex), $\|\cdot\|_w$ is the Euclidean/Hermitian extension of the Hilbert--Schmidt inner product on $\Hom_\R(E_\R, \R^N/E_\R)$ induced by $G_\infty \in \GL_N(\R)$ (never a Galois conjugate of $G_\infty$), and its induced exterior inner product on $\bigwedge^r W_w$;
+  \item for every finite place $w \mid p$, $\|\cdot\|_w$ is the standard ultrametric sup norm whose unit ball is the free $\mathcal{O}_{K_w}$-lattice $\bigwedge^r_{\mathcal{O}_{K_w}}(\cH_E \otimes_\Z \mathcal{O}_{K_w})$.
+\end{itemize}
+Then for every nonzero vector $b \in \bigwedge^r \Hom_\Q(E, \Q^N/E) \otimes_\Q K$,
+\begin{equation}\label{eq:product-turns}
+  \sum_w n_w \log\|b\|_w \ge r \log R - r \log C_N,
+\end{equation}
+where $w$ runs over all places of $K$, $n_w = [K_w : \Q_v]/[K:\Q]$ for $w \mid v$, and $C_N$ is the constant of \eqref{eq:dual-bound}.
+\end{lemma}
+
+\begin{proof}
+Let $\psi_1, \dots, \psi_m \in \cH_E^*$ be the integral $\Q$-basis from Lemma~\ref{lem:turning-dual}(ii). For each strictly increasing $r$-tuple $I = (a_1 < \dots < a_r) \subset \{1, \dots, m\}$, set $\psi_I = \psi_{a_1} \wedge \cdots \wedge \psi_{a_r} \in \Hom_\Z(\bigwedge^r \cH_E, \Z)$ via $\psi_I(\varphi_1 \wedge \cdots \wedge \varphi_r) = \det(\psi_{a_s}(\varphi_t))$. These $\binom{m}{r}$ functionals form a $K$-basis of $(\bigwedge^r(\cH_E \otimes K))^*$, so some $I$ satisfies $\psi_I(b) \in K^\times$. At every finite place $w \mid p$, integrality gives $\psi_I(\bigwedge^r_{\mathcal{O}_{K_w}}(\cH_E \otimes_\Z \mathcal{O}_{K_w})) \subset \mathcal{O}_{K_w}$, hence $|\psi_I(b)|_w \le \|b\|_w$. At every archimedean place $w \mid \infty$, representing each $\psi_{a_s}$ by a real vector $u_{a_s} \in \Hom_\R(E_\R, \R^N/E_\R)$ with $\|u_{a_s}\|_{\mathrm{HS}} \le C_N/R$ and taking the Hermitian inner product on $\bigwedge^r W_w$ to be conjugate-linear in the first argument, Cauchy--Schwarz and Hadamard give
+\[
+  |\psi_I(b)|_w = |\langle u_{a_1} \wedge \cdots \wedge u_{a_r},\, b\rangle_w|
+  \le \left(\prod_{s=1}^r \|u_{a_s}\|_{\mathrm{HS}}\right)\|b\|_w
+  \le C_N^r R^{-r}\|b\|_w.
+\]
+By the product formula $\sum_w n_w \log|\psi_I(b)|_w = 0$ and $\sum_{w \mid \infty} n_w = 1$,
+\[
+  0 \le \sum_{w \mid \infty} n_w\bigl(r\log C_N - r\log R + \log\|b\|_w\bigr) + \sum_{w \nmid \infty} n_w \log\|b\|_w
+  = r\log C_N - r\log R + \sum_w n_w \log\|b\|_w,
+\]
+yielding \eqref{eq:product-turns}.
+\end{proof}
+
+\paragraph{Splitting-field parameter model, bounded velocity, and relative gap descent.}
+Fix $N \ge 2$ and a degree bound $d \ge 1$. Consider an invertible real matrix $A \in \GL_N(\R)$ whose entries are algebraic over $\Q$ of collective degree at most $d$ and projective logarithmic height $H \ge 0$, together with dyadic clock coordinates $t = (t_1, \dots, t_N) \in \G^N(\Q)$ with $t_i = 2^{e_i}$ ($e_i \in \Z$), clock height $L = \sum_{i=1}^N h(t_i) = \sum_{i=1}^N |e_i|\log 2$, and measurement matrix $G_\infty = \diag(t_1, \dots, t_N) A \in \GL_N(\R)$.
+
+For each scalar entry $\alpha$ of $A$, let $P_\alpha(X) \in \Q[X]$ be its monic rational minimal polynomial (of degree $d_\alpha \le d$, separable in characteristic $0$), and form the parameter tuple $a$ retaining both the rational coefficients of $P_\alpha(X)$ and an ordered tuple $(\beta_{\alpha,1}, \dots, \beta_{\alpha, d_\alpha})$ of \emph{all} roots of $P_\alpha(X)$ in $\overline{\Q}$. Because every conjugate $\beta_{\alpha,s}$ has absolute Weil height $h(\beta_{\alpha,s}) = h(\alpha) \le H$ and the coefficients of $P_\alpha$ are elementary symmetric functions in the roots, $h(a) \ll_{N,d} 1 + H$. Moreover, for a point $P = (a, t, E)$ with $t \in \G^N(\Q)$ and $E \in \Gr(k,N)(\Q)$, the field $K = \Q(P) = \Q(a)$ is the Galois splitting field of all $P_\alpha(X)$, of bounded degree $[K:\Q] \le D_0(N,d)$. Since two distinct embeddings $\sigma \ne \tau : K \hookrightarrow \C$ agree on a proper hyperplane in the space of integer combinations $\theta = \sum c_j a_j$, a finite grid $c_j \in \{0, 1, \dots, \binom{D_0}{2}\}$ contains a primitive element $\theta \in K$ with $h(\theta) \ll_{N,d} 1 + H$. Clearing the leading denominator $q_0$ of its primitive integral minimal polynomial $P_{\mathrm{prim}}$ gives $\tilde{\theta} = q_0\theta \in \mathcal{O}_K$; by Mahler's measure identity, $q_0 \le M(P_{\mathrm{prim}}) = \exp([K:\Q]\,h(\theta))$, so $h(q_0) \le D_0 h(\theta)$ and $h(\tilde{\theta}) \le (D_0 + 1)h(\theta) \ll_{N,d} 1 + H$, whence $|\operatorname{Disc}(\mathcal{O}_K)| \le |\operatorname{Disc}(\Z[\tilde{\theta}])| = \prod_{\sigma \ne \tau}|\sigma(\tilde{\theta}) - \tau(\tilde{\theta})|$ and
+\begin{equation}\label{eq:disc-bound}
+  d(K) = \frac{1}{[K:\Q]}\log|\operatorname{Disc}(\mathcal{O}_K)| \ll_{N,d} 1 + H.
+\end{equation}
+Partition the ambient parameter space into finitely many locally closed $\Q$-strata by (i)~distinctness of the root coordinates of each $P_\alpha(X)$ (indexing a separate ordered root tuple for each matrix entry slot $(i,j)$), and (ii)~the subset $\mathcal{C}$ of root-index matrices $\mathbf{c}$ (selecting one root coordinate from each slot's tuple) for which the $N \times N$ matrix $A_{\mathbf{c}}$ assembled from those root coordinates satisfies $\det A_{\mathbf{c}} \ne 0$. Crucially, for \emph{every} archimedean place $w \mid \infty$ of $K$ (including all conjugate embeddings $\iota_w : K \hookrightarrow \C$), because $P_\alpha(X) \in \Q[X]$, $\iota_w$ maps $(\beta_{\alpha,1}, \dots, \beta_{\alpha,d_\alpha})$ bijectively onto all complex roots of $P_\alpha(X)$. Since each entry of the fixed real matrix $A$ is a root of its minimal polynomial, there exists a \emph{unique} root-index matrix $\mathbf{c}_w \in \mathcal{C}$ such that
+\begin{equation}\label{eq:root-match}
+  \iota_w(A_{\mathbf{c}_w}) = A \in \GL_N(\R)
+\end{equation}
+\emph{identically} (never a distinct Galois conjugate of $A$, and $\det A_{\mathbf{c}_w} \ne 0$ because $\iota_w(\det A_{\mathbf{c}_w}) = \det A \ne 0$).
+
+\begin{proposition}[Real Relative Gap Theorem]\label{prop:rel-gap-real}
+Assume \cite[Theorem~A]{OpenAIVojta2026}. Fix $N \ge 2$, $1 \le k \le N-1$, a degree bound $d \ge 1$, and a rational $\epsilon > 0$. One can effectively compute constants $C, C' \ge 0$ and finitely many locally closed algebraic correspondences from coefficient tuples $a$ to $k$-planes $E \in \Gr(k,N)$, with finite fibres and independent of the dyadic clocks $t$, such that whenever $G_\infty = \diag(t_1, \dots, t_N) A$ ($t_i = 2^{e_i}$) produces a strict gap $R = \lambda_{k+1}/\lambda_k > 1$ satisfying
+\begin{equation}\label{eq:rel-gap-real}
+  \log R > \epsilon L + C(1 + H),
+\end{equation}
+the short rational $k$-plane $E$ lies in the fibre of one of these correspondences over $a$ and satisfies $h(E) \le C'(1 + H)$.
+\end{proposition}
+
+\begin{proof}
+We first record the initial Pl\"ucker height bound $h(E) \ll_{N,d} 1 + L + H$. Put $b_\infty = \max(\|G_\infty\|_{\mathrm{op}}, \|G_\infty^{-1}\|_{\mathrm{op}}, 1)$. Each diagonal factor $t_i^{\pm 1}$ satisfies $\log^+|t_i^{\pm 1}| \le h(t_i)$, while each entry $\alpha$ of $A$ satisfies $\log^+|\alpha| \le [K:\Q] h(\alpha) \ll_{N,d} 1 + H$, and similarly $\log^+\|A^{-1}\|_{\mathrm{op}} \ll_{N,d} 1 + H$ via Cramer's rule and $\log^+|(\det A)^{-1}| \le [K:\Q] h(\det A) \ll_{N,d} 1 + H$; hence $\log b_\infty \ll_{N,d} 1 + L + H$. The standard basis vectors $e_1, \dots, e_N \in \Z^N$ satisfy $\|e_i\| = \|G_\infty e_i\|_2 \le b_\infty$, so $\lambda_k \le \lambda_N \le b_\infty$. Choosing $k$ linearly independent $u_1, \dots, u_k \in E \cap \Z^N$ with $\|u_j\| \le \lambda_k \le b_\infty$, we have $\|u_j\|_2 = \|G_\infty^{-1}(G_\infty u_j)\|_2 \le b_\infty^2$. Their exterior product $u_1 \wedge \cdots \wedge u_k \in \bigwedge^k \Z^N \setminus \{0\}$ is an integral Pl\"ucker representative of $E$ with Euclidean norm at most $b_\infty^{2k}$ by Hadamard's inequality, so $h(E) \le 2k\log b_\infty \ll_{N,d} 1 + L + H$.
+
+We now proceed by strong Noetherian induction on $j = \dim Z$ for any integral closed $\Q$-subvariety $Z \subset (\text{stratum}) \times \G^N \times \Gr(k,N)$. Let $\overline{Z}$ be the Zariski closure of $Z$ in $\overline{\mathcal{A}} \times (\PP^1)^N \times \Gr(k,N)$ (compactifying each affine coordinate of $a$ in $\PP^1$). For every $\mathbf{c} \in \mathcal{C}$ on the stratum, we have a rational map $\Phi_{\mathbf{c}} : \overline{Z} \dashrightarrow \Gr(k,N)$ defined on $Z$ by $(a, t, E) \mapsto \diag(t_1, \dots, t_N) A_{\mathbf{c}} E$. Passing to the joint graph closure of all finitely many $\Phi_{\mathbf{c}}$ ($\mathbf{c} \in \mathcal{C}$) and applying effective characteristic-zero resolution of singularities yields an effective smooth projective birational morphism $\pi : Y \to \overline{Z}$ over $\Q$ such that: (a)~the projections to $\overline{\mathcal{A}}$, $(\PP^1)^N$, $f : Y \to \Gr(k,N)$, and every transformed-plane map $\widetilde{\Phi}_{\mathbf{c}} : Y \to \Gr(k,N)$ ($\mathbf{c} \in \mathcal{C}$) are regular morphisms on $Y$; and (b)~the divisor $D := \bigl(\pi^{-1}(\bigcup_{i=1}^N \{t_i = 0, \infty\})\bigr)_{\mathrm{red}}$ is reduced simple normal crossings on $Y$. (Points in the proper closed locus where $\pi$ fails to be an isomorphism are pushed down to dimension $< j$ and handled by induction.) Take the nef and big line bundle $B = \pi^*\bigl(\mathcal{O}_{\overline{\mathcal{A}}}(1) \boxtimes \mathcal{O}_{(\PP^1)^N}(1) \boxtimes \mathcal{O}_{\Gr(k,N)}(1)\bigr)$, where $\mathcal{O}_{\overline{\mathcal{A}}}(1)$ and $\mathcal{O}_{(\PP^1)^N}(1)$ denote the exterior tensor products of $\mathcal{O}_{\PP^1}(1)$ across the respective $\PP^1$ factors and $\mathcal{O}_{\Gr(k,N)}(1)$ is the Pl\"ucker bundle.
+
+\emph{Model height and spreading-out truncated counting bounds.} By functoriality of Weil heights and the initial Pl\"ucker bound,
+\begin{equation}\label{eq:model-height}
+  h_B(P) = h(a) + \sum_{i=1}^N h(t_i) + h(E) + O_Y(1) \le C_B(1 + H + L).
+\end{equation}
+Spread out $(Y, D)$ and the clock morphisms $t_i : Y \to \PP^1$ to a smooth projective model $(\mathcal{Y}, \mathcal{D})$ over $\Z[1/M_Y]$ (for an effective integer $M_Y \ge 1$ depending only on $Y$) on which $\mathcal{D} = \bigcup_{i=1}^N (t_i^{-1}(0) \cup t_i^{-1}(\infty))$ set-theoretically, and $f : \mathcal{Y} \to \Gr(k,N)_{\Z[1/M_Y]}$ is a morphism. Set $S_0 = \{\infty, 2\}$. For any finite place $w$ of $K$ lying over a rational prime $p \notin S_0$ with $p \nmid M_Y$, the closure of $P$ in $\mathcal{Y}(\mathcal{O}_{K_w})$ meets $\mathcal{D}$ iff some $t_i$ reduces to $0$ or $\infty$ modulo $\mathfrak{p}_w$, i.e.\ $v_p(t_i) \ne 0$. Because every $t_i = 2^{e_i}$ is an $S_0$-unit, $v_p(t_i) = 0$ for all $p \notin S_0$, so only the finitely many bad primes $p \mid M_Y$ can contribute to $N_{S_0}^{(1)}(D, P)$:
+\begin{equation}\label{eq:model-count}
+  N_{S_0}^{(1)}(D, P) \le \sum_{p \mid M_Y} \log p = O_Y(1).
+\end{equation}
+
+\emph{Conditioning on $\ker da$ and splitting into $r = 0$ vs.\ $r \ge 1$.} On the smooth open $Z^{\mathrm{sm}} \subset Y \setminus D$ of dimension $j$, let $b = \rank(da)$ generically, choose $b$ coordinate differentials $da_1, \dots, da_b$ spanning the row space of $da$ generically, let $r = \rank(df|_{\ker da})$ be the generic differential rank of $f : Z \to \Gr(k,N)$ restricted to $\ker da$, and set $l = j - b - r$. Complete $da_1, \dots, da_b$ and $r$ independent rows of $df$ to $j$ generically linearly independent $1$-forms using $l$ logarithmic clock differentials $d\log t_{\nu_1}, \dots, d\log t_{\nu_l}$. Discard the effective proper closed rank-drop locus to the induction hypothesis.
+
+\emph{Case $r = 0$.} Let $\pi_{a,E} : Z \to \overline{\mathcal{A}} \times \Gr(k,N)$ forget the clocks, let $W_0 = \overline{\pi_{a,E}(Z)}$, and let $p_a : W_0 \to V_a := \overline{p_a(W_0)} \subset \overline{\mathcal{A}}$ be the projection to the coefficient closure. In characteristic $0$, the generic rank of $\pi_{a,E}$ is $\rank(da) + \rank(df|_{\ker da}) = b + 0 = \dim V_a$, so $\dim W_0 = \dim V_a$ and $\Q(W_0)/\Q(V_a)$ is finite algebraic. Pick a standard Pl\"ucker affine chart $U_\alpha = \{p_\alpha \ne 0\} \subset \Gr(k,N)$ meeting the generic point of $W_0$. Then $Z_\alpha := W_0 \cap (\overline{\mathcal{A}} \times \{p_\alpha = 0\})$ is a proper closed subset of the integral variety $W_0$ ($\dim Z_\alpha < \dim W_0 = \dim V_a$), so its projective image $p_a(Z_\alpha) \subset V_a$ is an effective proper closed subset of $V_a$ (computed by projective elimination). Each affine Pl\"ucker ratio $z_\beta = p_\beta / p_\alpha \in \Q(W_0)$ satisfies an explicit nonzero polynomial relation $\sum_{s=0}^{e_\beta} c_{\beta,s}(a) z_\beta^s = 0$ of degree $e_\beta \ge 1$ with $c_{\beta,s} \in \Q[a]$ and $c_{\beta,e_\beta} \not\equiv 0$ on $V_a$. Let $V_a^\circ := (V_a \cap \mathcal{A}) \setminus \bigl(p_a(Z_\alpha) \cup \bigcup_\beta \{c_{\beta,e_\beta}(a) = 0\}\bigr)$, an effective dense open subset of $V_a$. For every $a \in V_a^\circ$, every $(a, E) \in p_a^{-1}(a)$ automatically satisfies $p_\alpha(E) \ne 0$ and each coordinate $z_\beta$ is constrained to the at most $e_\beta$ roots of the nonvanishing polynomial $\sum_{s=0}^{e_\beta} c_{\beta,s}(a) z_\beta^s = 0$, so $p_a^{-1}(V_a^\circ) \to V_a^\circ$ is automatically finite (with fibre size at most $\prod_\beta e_\beta$). For any $(a, E) \in p_a^{-1}(V_a^\circ)(K)$ and every place $w$ of $K$, the Cauchy root bound gives
+\begin{align*}
+  \max(1, |z_\beta|_w) &\le 1 + \frac{\max_{0 \le s < e_\beta} |c_{\beta,s}(a)|_w}{|c_{\beta,e_\beta}(a)|_w} \qquad (w \mid \infty),\\
+  \max(1, |z_\beta|_w) &\le \frac{\max_{0 \le s \le e_\beta} |c_{\beta,s}(a)|_w}{|c_{\beta,e_\beta}(a)|_w} \qquad (w \nmid \infty).
+\end{align*}
+Applying $n_w \log$ and summing over all places $w$ of $K$, the product formula $\sum_w n_w \log|c_{\beta,e_\beta}(a)|_w = 0$ cancels the denominator and yields $h(z_\beta) \ll_{W_0} 1 + h(a) \ll_{W_0} 1 + H$ for every $\beta$, whence $h(E) \le \sum_\beta h(z_\beta) \le C_{\mathrm{fin}}(Z)(1 + H)$. The proper closed complement $Z \setminus \pi_{a,E}^{-1}(p_a^{-1}(V_a^\circ))$ has dimension $< j$ and is handed to the induction hypothesis (with empty complement at $j = 0$).
+
+\emph{Case $r \ge 1$.} At any $P \in Z^{\mathrm{sm}}(K)$ off the rank-drop locus, define the nonzero linear map
+\[
+  \Theta_P : \det T_Y(-\log D)_P \longrightarrow \bigwedge^r T_E\Gr(k,N) \otimes_\Q K
+\]
+by contracting $\omega \in \bigwedge^j T_Y(-\log D)_P$ with $\alpha_{\mathrm{coeff}} = da_1 \wedge \cdots \wedge da_b$ (landing in $\bigwedge^{j-b}(\ker da)_P$), then with $\alpha_{\mathrm{clock}} = d\log t_{\nu_1} \wedge \cdots \wedge d\log t_{\nu_l}$ (landing in $\bigwedge^r(\ker da)_P$), and finally applying $\bigwedge^r(df|_{\ker da})$. Equip $T_Y(-\log D)$ with a fixed algebraic system of metrics on $Y$ and the target with the moving metrics of Lemma~\ref{lem:product-turns} at every place $w$ of $K$. We bound $\|\Theta_P\|_w$ place by place:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \emph{Coefficient contraction:} Each $a_i : Y \to \PP^1$ is regular; working in the chart $z = a_i$ when $|a_i(P)|_w \le 1$ and $u = 1/a_i$ ($da_i = -a_i^2\,du$) when $|a_i(P)|_w > 1$ yields $\|\iota_{\alpha_{\mathrm{coeff}}}\|_w \le C_w^{(1)}(Y)\prod_{i=1}^b \max(1, |a_i(P)|_w)^2$, with $C_w^{(1)}(Y) = 1$ for all $w \nmid M_Y\infty$.
+  \item \emph{Clock contraction:} Since $D$ contains the full reduced divisor of zeros and poles of every $t_i$, each $d\log t_i \in H^0(Y, \Omega_Y^1(\log D))$, so $\|\iota_{\alpha_{\mathrm{clock}}}\|_w \le C_w^{(2)}(Y)$ uniformly in $P, t$, with $C_w^{(2)}(Y) = 1$ for $w \nmid M_Y\infty$.
+  \item \emph{Isometric restriction to $\ker da$:} For every place $w$, $\bigwedge^r((\ker da)_P \otimes_K K_w) \hookrightarrow \bigwedge^r(T_Y(-\log D)_P \otimes_K K_w)$ is an isometry (by completing an orthonormal basis at $w \mid \infty$ or a saturated $\mathcal{O}_{K_w}$-basis at $w \nmid \infty$).
+  \item \emph{Transporting $df|_{\ker da}$ at every place $w$ of $K$:} At every finite place $w \mid p$, the target metric is the standard integral Grassmannian metric (corresponding to $G_p = I_N$), and $f : \mathcal{Y} \to \Gr(k,N)_{\Z[1/M_Y]}$ is already regular, so $\|df|_{\ker da}\|_w \le C_w^{(3)}(Y)$ with $C_w^{(3)}(Y) = 1$ for all $w \nmid M_Y\infty$. At every archimedean place $w \mid \infty$, by \eqref{eq:root-match} there is a unique $\mathbf{c}_w \in \mathcal{C}$ such that $\iota_w(A_{\mathbf{c}_w}) = A$ identically. Differentiating the $\GL_N$-action $(g, E) \mapsto g \cdot E$ on the regular morphism $\widetilde{\Phi}_{\mathbf{c}_w} : Y \to \Gr(k,N)$ at $(G_\infty, E)$ over $K_w$ gives
+  \[
+    d\widetilde{\Phi}_{\mathbf{c}_w} = (G_\infty)_* \circ df + \operatorname{ad}_{G_\infty E}\!\bigl((dG_\infty)G_\infty^{-1}\bigr).
+  \]
+  Because every entry of $A_{\mathbf{c}_w}$ is a coordinate of $a$, we have $d(A_{\mathbf{c}_w}) = 0$ identically on $(\ker da)_P$; hence the dangerous shear term $\diag(t)(dA_{\mathbf{c}_w})A_{\mathbf{c}_w}^{-1}\diag(t)^{-1}$ vanishes identically on $(\ker da)_P \otimes_K K_w$, leaving
+  \[
+    (G_\infty)_* \circ df\big|_{\ker da}
+    = d\widetilde{\Phi}_{\mathbf{c}_w}\big|_{\ker da}
+      - \operatorname{ad}_{G_\infty E}\!\bigl(\diag(d\log t_1, \dots, d\log t_N)\bigr)\big|_{\ker da}.
+  \]
+  Since $(G_\infty)_*$ is an isometry from the moving metric on $T_E\Gr(k,N) \otimes_\Q K_w$ to the standard metric on $T_{G_\infty E}\Gr(k,N) \otimes_\Q K_w$, the operator norm of $\operatorname{ad}_{G_\infty E}(X)$ is at most $\sqrt{N}\|X\|_w$, $d\log t_i \in H^0(Y, \Omega_Y^1(\log D))$, and $\mathbf{c}_w$ ranges over the \emph{finite} menu $\mathcal{C}$, taking the maximum over $\mathcal{C}$ bounds $\|df|_{\ker da}\|_w \le C_\infty^{(3)}(Y)$ uniformly in $P$, $t$, and $w \mid \infty$.
+\end{enumerate}
+Combining (1)--(4), taking $n_w \log$, and summing over all places $w$ of $K$ gives the bounded-velocity estimate
+\[
+  \sum_w n_w \log\|\Theta_P\|_w \le 2\sum_{i=1}^b h(a_i) + \sum_{w \mid M_Y\infty} n_w \log C_w^{(4)}(Y) \ll_Y 1 + H.
+\]
+Since $\det T_Y(-\log D)$ is dual to $\mathcal{O}_Y(K_Y + D)$, for any nonzero $K$-rational $u \in \det T_Y(-\log D)_P$ we have $h_{K_Y+D}(P) = \sum_w n_w \log\|u\|_w + O_Y(1)$. Applying Lemma~\ref{lem:product-turns} to $b = \Theta_P(u) \ne 0$ and using $\|\Theta_P(u)\|_w \le \|\Theta_P\|_w \|u\|_w$ yields
+\[
+  h_{K_Y+D}(P) \ge r \log R - O_Y(1 + H).
+\]
+Now invoke OpenAI's effective truncated Vojta inequality \eqref{eq:vojta} on $(Y, D, B)$ with $S_0 = \{\infty, 2\}$ and rational $\tau \in (0, \epsilon / C_B]$, combining \eqref{eq:disc-bound}, \eqref{eq:model-height}, and \eqref{eq:model-count}: we obtain an effective proper closed exceptional locus $W \subsetneq Y$ and effective constant $C_{\mathrm{pos}}(Z, \epsilon)$ such that every $P \in (Y \setminus W)(K)$ satisfies
+\[
+  \log R \le r \log R \le h_{K_Y+D}(P) + O_Y(1 + H) \le \epsilon L + C_{\mathrm{pos}}(Z, \epsilon)(1 + H).
+\]
+Hence any point obeying $\log R > \epsilon L + C_{\mathrm{pos}}(Z, \epsilon)(1 + H)$ must lie in the proper closed subset $\pi(W)$ or the discarded blowup/rank-drop locus, every integral $\Q$-component of which has dimension $< j$ and is handled by the induction hypothesis. Taking the maximum of the finitely many constants along the finite recursion tree completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real-subspace}]
+Let $A \in \GL_N(\R)$ be the coefficient matrix of $L_1, \dots, L_N$ (with fixed algebraic degree $d$, logarithmic height $H$, and splitting-field parameter tuple $a$), and suppose $z \in \Z^N \setminus \{0\}$ satisfies \eqref{eq:real-subspace} with $X = H(z) = \max(2, \|z\|_\infty)$. We absorb any explicit computable threshold $X \le X_0(A, \eta)$ into the final constant $C_\eta$:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \emph{Clipping.} Writing $\|A\|_\infty := \max_{i,j}|A_{ij}|$, once $X \ge N\|A\|_\infty$, every factor satisfies $|L_i(z)| \le N\|A\|_\infty X \le X^2$. Put $M = 2N + \eta$ and $b_i = \max(|L_i(z)|, X^{-M})$. If $|L_i(z)| \ge X^{-M}$ for all $i$, then $\prod_{i=1}^N b_i = \prod_{i=1}^N |L_i(z)| \le X^{-\eta}$; otherwise some $b_{i_0} = X^{-M}$ while the remaining $N - 1$ factors satisfy $b_i \le X^2$, giving $\prod_{i=1}^N b_i \le X^{-M + 2(N-1)} = X^{-2-\eta} \le X^{-\eta}$.
+  \item \emph{Dyadic scaling.} Set $e_i = \lfloor -\log_2 b_i \rfloor \in \Z$ and $t_i = 2^{e_i} \in \G(\Q)$. Then $\frac{1}{2} < t_i b_i \le 1$, and since $X^{-M} \le b_i \le X^2$, we have $|e_i|\log 2 \le M\log X + \log 2$, so the total clock height satisfies $L = \sum_{i=1}^N h(t_i) \le C_1 \log X$ for an effective constant $C_1 = C_1(N, \eta) = N(2N + \eta + 1)$.
+  \item \emph{Covolume, Hadamard, and telescoping pigeonhole.} Set $G_\infty = \diag(t_1, \dots, t_N) A$. Since $|t_i L_i(z)| \le t_i b_i \le 1$, we have $\|G_\infty z\|_2 \le \sqrt{N}$, so the first successive minimum satisfies $\lambda_1 \le \sqrt{N}$. The covolume satisfies
+  \[
+    \Delta = |\det G_\infty| = |\det A|\prod_{i=1}^N t_i > 2^{-N}|\det A|\left(\prod_{i=1}^N b_i\right)^{-1} \ge 2^{-N}|\det A|\,X^\eta.
+  \]
+  Once $X \ge (2^N |\det A|^{-1})^{2/\eta}$, we have $\Delta \ge X^{\eta/2}$. Choosing linearly independent $v_1, \dots, v_N \in \Z^N$ attaining $\|G_\infty v_i\|_2 = \lambda_i$, integrality $|\det(v_1, \dots, v_N)| \ge 1$ and Hadamard's inequality give $\lambda_N^N \ge \prod_{i=1}^N \lambda_i \ge |\det(G_\infty v_1, \dots, G_\infty v_N)| \ge \Delta$, so $\lambda_N \ge X^{\eta/(2N)}$. Once $X \ge N^{2N/\eta}$, we have $\lambda_N \ge N > \sqrt{N}$. Define $\mu_i = \max(\sqrt{N}, \lambda_i)$; then $\mu_1 = \sqrt{N}$, $\mu_N = \lambda_N$, and $\prod_{k=1}^{N-1}(\mu_{k+1}/\mu_k) = \lambda_N/\sqrt{N}$, so some $k \in \{1, \dots, N-1\}$ satisfies
+  \[
+    \frac{\mu_{k+1}}{\mu_k} \ge \left(\frac{\lambda_N}{\sqrt{N}}\right)^{1/(N-1)} \ge \left(X^{\eta/(4N)}\right)^{1/(N-1)} \ge X^{\eta/(4N^2)} > 1.
+  \]
+  Since $\mu_{k+1} > \mu_k \ge \sqrt{N}$, we get $\mu_{k+1} = \lambda_{k+1} > \sqrt{N} \ge \|G_\infty z\|_2$ and $R = \lambda_{k+1}/\lambda_k \ge \mu_{k+1}/\mu_k \ge X^{\eta/(4N^2)}$. In particular, $z$ lies in the unique short rational $k$-plane $E$.
+\end{enumerate}
+Apply Proposition~\ref{prop:rel-gap-real} for each $k \in \{1, \dots, N-1\}$ with $\epsilon = \frac{\eta}{8N^2 C_1} > 0$, obtaining effective constants $C, C'$ and finitely many finite-fibre correspondences. If $\log X > \frac{8N^2}{\eta} C(1 + H)$, then
+\[
+  \log R \ge \frac{\eta}{4N^2}\log X > \frac{\eta}{8N^2}\log X + C(1 + H) \ge \epsilon L + C(1 + H),
+\]
+so Proposition~\ref{prop:rel-gap-real} places $E$ in the finite computable fibre over the fixed parameter tuple $a$ (with $h(E) \le C'(1 + H)$). Collecting these finitely many computable proper rational subspaces $E_1, \dots, E_s \subsetneq \Q^N$ across all $1 \le k \le N-1$ and taking $C_\eta = \max\bigl(X_0(A,\eta),\, \exp(\frac{8N^2}{\eta} C(1+H))\bigr)$ completes the proof.
+\end{proof}
+
+\subsection{Improved Uniform Exponents via Affine Subspace Descent}\label{sec:sharp-septic}
+
+We now prove Theorem~\ref{thm:main-septic}, lowering the septic exponents from $(42/5, 22/5)$ to $(14/3, 10/3)$ by applying Theorem~\ref{thm:real-subspace} recursively on rational affine subspaces rather than taking conjugate tangent minors on the ambient locus.
+
+\begin{lemma}[Subspace Exponent Bounds]\label{lem:subspace-exp}
+Let $n \ge 2$ and $\beta > 0$ satisfy $(n-1)\beta - 1 > 0$. For any rational direction space $F \subset \Q^n$ of dimension $r = \dim F \ge 1$ meeting the irrational line $L = \R d$ ($n$ $\Q$-independent algebraic coordinates) in dimension $b = \dim(F_\R \cap L)$, set
+\[
+  e_F = \beta(r - b) - b.
+\]
+Then either $(b = 0,\; 1 \le r \le n-1)$ or $(r = n,\; b = 1)$, and in every case
+\begin{equation}\label{eq:exp-bounds}
+  e_F > 0, \qquad
+  \frac{r+1}{e_F} \le p(n,\beta), \qquad
+  \frac{r-b}{e_F} \le q(n,\beta), \qquad
+  \frac{1}{\beta} \le q(n,\beta),
+\end{equation}
+where $p(n,\beta)$ and $q(n,\beta)$ are given by \eqref{eq:sharp-pq}. For $n = 6, \beta = 1/2$, we have $e_F = r/2 > 0$ on every proper subspace ($1 \le r \le 5$), $e_F = 3/2 > 0$ on $\Q^6$, and
+\[
+  p(6, \tfrac{1}{2}) = \max\!\left(4, \frac{7}{3/2}\right) = \frac{14}{3} < \frac{42}{5},
+  \qquad
+  q(6, \tfrac{1}{2}) = \frac{5}{3/2} = \frac{10}{3} < \frac{22}{5}.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $d$ has $n$ $\Q$-linearly independent coordinates, no proper rational subspace $F \subsetneq \Q^n$ contains $d$, so $b = 0$ for $1 \le r \le n-1$ and $b = 1$ for $r = n$. When $b = 0$ and $1 \le r \le n-1$, we have $e_F = \beta r > 0$, $(r+1)/e_F = (1 + 1/r)/\beta \le 2/\beta \le p(n,\beta)$, and $(r-b)/e_F = 1/\beta$. When $r = n$ and $b = 1$, we have $e_F = (n-1)\beta - 1 > 0$, $(r+1)/e_F = (n+1)/((n-1)\beta - 1) \le p(n,\beta)$, and $(r-b)/e_F = (n-1)/((n-1)\beta - 1) = q(n,\beta)$. Finally, $(n-1)\beta > (n-1)\beta - 1 > 0$ implies $q(n,\beta) = (n-1)/((n-1)\beta - 1) > 1/\beta$.
+\end{proof}
+
+\begin{lemma}[Shifted-Tube Height Compression]\label{lem:compression}
+Suppose $p, q, \varepsilon, e_F > 0$, $0 \le b \le r$, $(r+1)/e_F \le p$, $(r-b)/e_F \le q$, $m \ge 1$, $B \ge 1$, and $T > m^{p+\varepsilon} B^{q+\varepsilon}$. Set
+\[
+  \gamma = \min\!\left(\frac{\varepsilon}{p+\varepsilon},\; \frac{\varepsilon}{q+\varepsilon}\right).
+\]
+Then $0 < \gamma < 1$,
+\begin{equation}\label{eq:compression}
+  m^{r+1} B^{r-b} \le T^{e_F(1 - \gamma)},
+  \qquad\text{and}\qquad
+  m T \le T^{1 + 1/(p+\varepsilon)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Clearly $0 < \gamma \le \varepsilon/(p+\varepsilon) < 1$, so $1 - \gamma \ge \max\big(p/(p+\varepsilon),\, q/(q+\varepsilon)\big)$. Therefore
+\[
+  r + 1 \le p e_F \le e_F(1 - \gamma)(p + \varepsilon),
+  \qquad
+  r - b \le q e_F \le e_F(1 - \gamma)(q + \varepsilon).
+\]
+Since $m \ge 1$ and $B \ge 1$, raising $m^{p+\varepsilon} B^{q+\varepsilon} < T$ to the positive power $e_F(1-\gamma)$ gives
+\[
+  m^{r+1} B^{r-b}
+  \le \big(m^{p+\varepsilon}\big)^{e_F(1-\gamma)}\big(B^{q+\varepsilon}\big)^{e_F(1-\gamma)}
+  = \big(m^{p+\varepsilon} B^{q+\varepsilon}\big)^{e_F(1-\gamma)}
+  \le T^{e_F(1-\gamma)}.
+\]
+Moreover $B^{q+\varepsilon} \ge 1$ gives $m^{p+\varepsilon} \le T$, so $m \le T^{1/(p+\varepsilon)}$ and hence $mT \le T^{1 + 1/(p+\varepsilon)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-septic}]
+We proceed by strong induction on the affine dimension $r = \dim V$ of a fixed rational affine subspace $V = u + F \subset \Q^n$ (starting at $V = \Q^n$), maintaining the same exponents $p = p(n,\beta)$, $q = q(n,\beta)$, and $\varepsilon > 0$ at every node, with all coordinate changes and exceptional spaces chosen independently of $m$ and $B$.
+
+If $r = 0$, then $V = \{u\}$ is a single rational point: either $u \in a + L$, or $\delta_u = \dist(u, a + L) > 0$, in which case $\delta_u \le B T^{-\beta}$ forces $T \le \delta_u^{-1/\beta} B^{1/\beta} \le \delta_u^{-1/\beta} m^{p+\varepsilon} B^{q+\varepsilon}$ since $1/\beta \le q$ by Lemma~\ref{lem:subspace-exp} (and $m, B \ge 1$). Assume $r \ge 1$. If $V$ is disjoint from $a + L$, two disjoint affine spaces in $\R^n$ have strictly positive Euclidean distance $\delta_V > 0$, forcing $\delta_V \le B T^{-\beta}$ and hence $T \le \delta_V^{-1/\beta} B^{1/\beta} \le \delta_V^{-1/\beta} m^{p+\varepsilon} B^{q+\varepsilon}$ since $1/\beta \le q$ by Lemma~\ref{lem:subspace-exp}.
+
+Otherwise, choose a real algebraic point $a' \in V_\R \cap (a + L)$. Within $V_\R$, the distance to $a' + (F_\R \cap L)$ is at most $C'_V \dist(x, a+L) \le C'_V B T^{-\beta}$ by a fixed angle comparison. Pick a rational basis matrix $D$ of $F$ and write $x = u + Dv$; since $x \in m^{-1}\Z^n$ and $u, D$ are fixed, $mv$ has a fixed denominator $D_V \ge 1$ independent of $m$. Consider the integer vector $z = (D_V m v,\, D_V m) \in \Z^{r+1}$ of height $H(z) = O_V(mT)$. Form $r+1$ linearly independent real algebraic linear forms on $\R^{r+1}$: take the last coordinate $L_0(w, t) = t$ (which evaluates to $D_V m$), together with $r$ forms obtained by homogenizing a basis of linear forms on $v$ centered at the coordinates of $a'$, of which $r - b$ vanish along $F_\R \cap L$ (each bounded by $O_V(m B T^{-\beta})$) and the remaining $b$ are bounded by $O_V(m T)$. Their product satisfies
+\[
+  \prod_{i=0}^r |L_i(z)|
+  \le C_V\, m \cdot (m B T^{-\beta})^{r-b} \cdot (m T)^b
+  = C_V\, m^{r+1} B^{r-b} T^{-e_F}.
+\]
+If $T \le m^{p+\varepsilon} B^{q+\varepsilon}$, the bound already holds with constant $1$. Otherwise Lemma~\ref{lem:compression} gives $m^{r+1} B^{r-b} \le T^{e_F(1-\gamma)}$ and $mT \le T^{1+1/(p+\varepsilon)}$, whence
+\[
+  \prod_{i=0}^r |L_i(z)|
+  \le C_V\, T^{-\gamma e_F}
+  \le H(z)^{-\eta_V}
+\]
+for a fixed rational $\eta_V > 0$ depending only on $n, \beta, \varepsilon$ (taking the minimum over $1 \le r \le n$) once $T > C_{\mathrm{thr}}$ (a computable threshold independent of $m, B$). If $T \le C_{\mathrm{thr}}$, then $T \le C_{\mathrm{thr}} B^{1/\beta} \le C_{\mathrm{thr}} m^{p+\varepsilon} B^{q+\varepsilon}$. For $T > C_{\mathrm{thr}}$, applying Theorem~\ref{thm:real-subspace} to \eqref{eq:real-subspace} produces a computable constant $C_{\eta_V}$ and finitely many proper rational linear subspaces $E_\ell \subsetneq \Q^{r+1}$, independent of $m$ and $B$. If $H(z) \le C_{\eta_V}$, then since $z = (D_V m v,\, D_V m) \in \Z^{r+1}$ has $D_V m \ge 1$, both $D_V m$ and $D_V m v$ are bounded by $C_{\eta_V}$, restricting $x = u + Dv$ to a finite computable set of rational points $\{u_1, \dots, u_k\} \subset V$ independent of $m, B$; each $u_j \notin a + L$ satisfies $T \le \delta_{u_j}^{-1/\beta} B^{1/\beta} \le \delta_{u_j}^{-1/\beta} m^{p+\varepsilon} B^{q+\varepsilon}$, while any $u_j \in a + L$ satisfies the first clause of the theorem. Slicing each $E_\ell$ by the affine hyperplane $\{t = 1\}$ (since $z = (D_V m v,\, D_V m) \in E_\ell \iff (v, 1) \in E_\ell$, independent of $m$) yields proper rational affine subspaces $W_\ell \subsetneq V$ of dimension $\dim W_\ell < r$ (or the empty set). Setting $C_{\mathrm{node}} = \max\bigl(C_{\mathrm{thr}},\, \max_{u_j \notin a + L} \delta_{u_j}^{-1/\beta}\bigr)$, applying the induction hypothesis to each $W_\ell$, and taking $C_V = \max(1, C_{\mathrm{node}}) + \sum_\ell C_{W_\ell}$ completes the induction.
+
+Because $L = \R d$ contains no nonzero rational direction, the affine line $a + L$ contains at most one rational point (computable by rational linear equations). Specializing to $n = 6, \beta = 1/2$ gives $p = 14/3, q = 10/3$ by Lemma~\ref{lem:subspace-exp}, establishing \eqref{eq:septic-sharp}. Finally, on a sufficiently narrow stationary septic cone where $f(x) \ge c T \|y\|^2 - C_0$ independently of the budget $b$, every $x \in m^{-1}\Z^6$ with $T = x_0 \ge 2$ and $f(x) \le b$ satisfies $\|y\|_\infty \le C' \sqrt{1 + \max(0,b)}\, T^{-1/2}$ with $C' = \max\bigl(1, \sqrt{(1+C_0)/c}\bigr)$; substituting $B = C'\sqrt{1+\max(0,b)} \ge 1$ into \eqref{eq:septic-sharp} yields \eqref{eq:septic-budget}.
+\end{proof}
+
+\begin{remark}[Stronger point-distance target]\label{rem:point-distance}
+In Theorem~\ref{thm:main-septic}, the term $2/\beta$ in $p(n,\beta) = \max\{2/\beta,\, (n+1)/((n-1)\beta - 1)\}$ arises solely from rational separation on proper affine subspaces when only the line distance $\dist(x, a + L) \le B T^{-\beta}$ is assumed. Under the stronger point-distance condition $\|x - T d - a\|_\infty \le B T^{-\beta}$, the very first top-level call to Theorem~\ref{thm:real-subspace} suffices without further descent: if $B T^{-\beta} > 1$, then $T < B^{1/\beta} \le m^{P+\varepsilon} B^{q+\varepsilon}$ where $P = (n+1)/((n-1)\beta - 1)$; otherwise $B T^{-\beta} \le 1$ (which also supplies $\|x\|_\infty \le M T$ automatically), and any exceptional rational affine hyperplane $c \cdot x = k$ ($0 \ne c \in \Z^n$) satisfies
+\[
+  T\,|c \cdot d| \le |k - c \cdot a| + \|c\|_1 B T^{-\beta} \le |k - c \cdot a| + \|c\|_1,
+\]
+with $c \cdot d \ne 0$ by $\Q$-linear independence of the coordinates of $d$. Thus $T$ is bounded by an effective constant independent of $m$ and $B$ on every exceptional hyperplane, removing the $2/\beta$ branch (including at the possible rational point on $a + L$) whenever $2/\beta > P$. For the septic parameters $n = 6, \beta = 1/2$, one already has $P = 14/3 > 4 = 2/\beta$.
+\end{remark}
+
+% ==============================================================================
+\section{The Sharp Rank-9 / Rank-10 Logarithmic Power-Law Boundary}\label{sec:rank}
+% ==============================================================================
+
+\subsection{Block Decomposition and Structural Dichotomy at Rank Nine}
+
+Let $X^* = \{x \in P \cap \Z^n : f(x) \le b,\; D(x) \ne 0\}$ be a nonempty witness set of a bounded-below rational cubic minimization problem of recession rank $r = \dim\Span\{v : Av \le 0\}$ (where $P = \{Ax \le b\}$ is a rational polyhedron, $f$ is a rational polynomial of degree at most $3$ bounded below on $P \cap \Z^n$, $b \in \Q$, and $D$ is an optional rational polynomial, allowing $D = 1$). We first establish the branch decomposition with exact-cancellation removal that governs the box count through rank nine.
+
+\begin{proposition}[Branch Decomposition with Exact-Cancellation Removal]\label{prop:branch-decomp}
+The sublevel set $X = \{x \in P \cap \Z^n : f(x) \le b\}$ is covered by finitely many branches, each lying in a single objective level and equipped with integers $d, m \ge 0$ obeying the recession-rank budget
+\begin{equation}\label{eq:rank-budget}
+  d + 3m \le r,
+\end{equation}
+with the following structure:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \emph{Affine lifts and terminal unit leaves:} Each branch is parametrized by an injective integral affine composition of $d$ variable nonnegative affine interval lifts $x_{\mathrm{out}} = a + B u + j v$ ($0 \le j \le L(u) = l_0 + lu$ or $j \ge 0$, with nonnegative integral $a, B, l_0, l$ on the child orthant) above either a singleton ($m = 0$) or a terminal pure norm-type unit leaf ($m \ge 1$) of the form
+  \begin{equation}\label{eq:unit-leaf}
+    x_{\mathrm{leaf}}(z) = p + \sum_{i=1}^m e^{z_i} a_i + e(z),
+    \qquad z \in \Lambda \subset \R^m, \qquad z_i \ge 0,
+    \qquad \|e(z)\| \le C \sum_{i=1}^m e^{-z_i/2},
+  \end{equation}
+  where $p \in \Q^{k'}$, each real-slot vector $a_i$ is nonzero, $\Lambda$ is a full rank-$m$ lattice of real logarithms of an affine integral unit action preserving $f$ and the lattice, and every orthant coordinate of $x_{\mathrm{leaf}}(z)$ exceeds $1 + \|p\| + Cm$.
+  \item \emph{Exact-cancellation removal:} On every unit branch ($m \ge 1$), no nonempty partial sum of nonzero real-slot contributions $(a_i)_j e^{z_i}$ to any orthant wall row $j$ vanishes identically at a branch point.
+  \item \emph{Box packing and congruent middle-interval grids:} For every radius $R \ge 2$ and every center $z_0 \in \R^n$, a branch meets $B(z_0, R)$ in at most $O(R^d (1 + \log R)^m)$ integer points. Conversely, given any witness $x \in X^*$ on the branch and any modulus $M \ge 1$, for all sufficiently large $T$ the branch contains a $d$-dimensional lattice grid in $X^*$ congruent to $x \pmod M$ with $d$ fixed independent steps of side $\lfloor cT \rfloor$ and every active coordinate in $[cT, CT]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Minkowski--Weyl and conic Carath\'eodory, $P \cap \Z^n$ is covered by finitely many injective integral affine monoid charts $x_0 + \sum_{i=1}^k \N v_i$ with $k \le r$ independent integral generators $v_i$. Pulling back $f$ preserves boundedness below on $\N^k$, and any injective affine map admits a fixed affine left inverse on its image, so the preimage of any radius-$R$ box meeting the image lies in a box of radius $O(R)$. We induct on the chart dimension $k \le r$, tracking the supplied threshold $f \le b$. Bounded point lists give singleton branches ($d = m = 0$), and any proper rational affine slice lowers the chart dimension to $< k$ and is handed to the induction hypothesis.
+
+On a chart $\N^k$ ($k \ge 1$), write $f = C + Q + L + c$ in homogeneous degrees, let $B(\cdot,\cdot,\cdot)$ be the symmetric trilinear form polar to $C$ (so $B(x,x,x) = C(x)$), and let $\widetilde{Q}$ be the symmetric bilinear form polar to $Q$. Points of bounded depth (some $x_i$ bounded) lie on finitely many slices. Because $f$ is bounded below on $\N^k$, we have $C \ge 0$ on $\R_{\ge 0}^k$. At an interior nonnegative singular direction $d_0 \in \R_{>0}^k$ ($C(d_0) = 0$), interior minimality forces $\nabla C(d_0) = 0$ and positive semidefiniteness of the Hessian quadratic form $H_{d_0}(v) := 6 B(d_0, v, v)$; put $W = \ker H_{d_0}$. For any $w \in W$ and $u \in \R^k$, evaluating $0 \le C(d_0 + \varepsilon w + \delta u) = 3\delta^2 B(d_0, u, u) + \varepsilon^3 C(w) + 3\varepsilon^2\delta B(w,w,u) + 3\varepsilon\delta^2 B(w,u,u) + \delta^3 C(u)$ first at $\delta = 0$ (small $|\varepsilon|$) forces $C(w) = 0$, and then at $\delta = \pm\varepsilon^3$ forces $B(w,w,u) = 0$, whence $B(W, W, \R^k) = 0$ by polarization. On an unbounded sublevel ray we must have $Q(d_0) = 0$ and $Q|_W \succeq 0$; put $U = \ker(Q|_W)$ and let $g_{d_0}(y) := 3B(d_0, y, y) + 2\widetilde{Q}(d_0, y) + L(d_0)$ be the linear-in-$t$ transverse quadratic form in $f(td_0 + y) = t\,g_{d_0}(y) + f(y)$. If $U$ lies in a proper rational subspace, a nonzero integral annihilator takes boundedly many values on deep sublevel points, yielding finitely many slices; similarly, if the transverse minimum $\min_{y \in \R^k} g_{d_0}(y)$ is strictly positive, the longitudinal parameter is bounded on $f \le b$, giving finitely many slices.
+
+\emph{Radical interval lifts.} If $C$ has a nonzero primitive integral radical vector $v$ ($B(v, \cdot, \cdot) = 0$), then $v \in W$ and $f(x + tv) = f(x) + t L_v$ is affine along $v$. If $L_v \ne 0$, moving more than $(b - \min f)/|L_v|$ steps in the decreasing direction must hit a wall of $\N^k$, placing all sublevel points on finitely many boundary slices. When $L_v = 0$, $f$ is invariant along $v$. Orient $v$ so that some coordinate $v_i > 0$, and subtract the maximal nonnegative integer multiple of $v$ staying in $\N^k$ to land on a layer $y_i < v_i$ (dimension $\le k - 1$). Fixing the layer coordinate $y_i$, choosing the controlling upper wall index (if any $v_\ell < 0$), and splitting residue classes to clear floors parametrizes the lifts over child orthant charts $u \in \N^{k'}$ ($k' \le k - 1$) as
+\[
+  x_{\mathrm{out}} = a + B u + j v,
+  \qquad 0 \le j \le L(u) = l_0 + l u \quad (\text{or } j \ge 0 \text{ unbounded}),
+\]
+with nonnegative integral $a, B, l_0, l$ on $\N^{k'}$ and injective map $(u, j) \mapsto x_{\mathrm{out}}$ (since row $i$ of $B$ vanishes while $v_i > 0$). On a child branch, if $L(u)$ is finite and sees only fixed coordinates, then $j$ takes finitely many fixed values, preserving $d$ and $m$. Otherwise $L(u)$ is infinite or grows as $\ge cT$ on active child coordinates: we increase $d$ by $1$ (consuming $1$ dimension from $k$ to $k' \le k - 1$). The affine left inverse allows $O(R)$ values of $j$ in any radius-$R$ box, multiplying the box bound by $O(R)$. For the lower grid, keeping $j$ in its original residue class modulo $M$ inside the middle interval $[c'T, 2c'T]$ (with $2c'T \le L(u)/2$ when $L$ is finite) guarantees simultaneous $\Theta(T)$ growth of every coordinate with $v_r > 0$ (via the lower endpoint $a + Bu + jv$), with $v_r < 0$ (via the nonnegative upper endpoint plus $(L - j)|v_r|$), and with $v_r = 0$ (by the child grid).
+
+\emph{Terminal pure norm-type unit leaves.} Once the radical is zero, $U = W$ has full rational envelope, and $\min g_{d_0} = 0$, the classical arbitrary-rank cubic structure reduction applies: decomposing $C$ into Harrison-indecomposable direct summands, slicing out non-separated remainders and exceptional hyperplanes via Minkowski's second theorem and Schmidt's Subspace Theorem \cite{Schmidt1972,Schmidt1980}, and normalizing along the norm-one torus via Dirichlet's unit theorem decomposes all deep points off finitely many proper rational slices into finitely many orbits of a rank-$m$ affine integral unit action $\Phi_\gamma x = p + \rho(\gamma)(x - p)$ acting on $m$ conjugate triples of signature $(1,1)$ (each triple spanning at least $3$ real dimensions, so $3m \le k'$). Together with the $d$ interval lifts above the leaf, this gives $d + 3m \le k \le r$. Increasing the depth threshold (absorbing shallow layers into slices) yields \eqref{eq:unit-leaf} with $z_i \ge 0$ and all orthant coordinates exceeding $1 + \|p\| + Cm$ (and discarding any seed with a missing real projection, which vanishes on its whole block by Galois conjugacy). Projecting a radius-$R$ box onto each real slot restricts $e^{z_i}$ to an interval of length $O(R)$ in $[1, \infty)$, of logarithmic length $\le \log(1 + C'R)$, so lattice packing in $\Lambda$ yields at most $O((1 + \log R)^m)$ leaf points. For any modulus $M \ge 1$, the congruence sublattice $\Lambda_M \subset \Lambda$ fixing the affine action modulo $M$ has finite index; given a leaf witness $z$, the vector $w = \sum_{i=1}^m e^{z_i} a_i$ is strictly positive in every orthant coordinate, and compactness of the diagonal real flow closure $\overline{\R(1, \dots, 1) + \Lambda_M}/\Lambda_M$ on the log-torus $\R^m / \Lambda_M$ supplies, for every sufficiently large $T$, a time $t = \log T + O_M(1)$ and $\lambda \in \Lambda_M$ with $\|\lambda - t(1, \dots, 1)\| < \varepsilon$, scaling $w$ by $e^t$ within the strict positivity margin while keeping $e(z + \lambda) = O(e^{-t/2})$ and preserving the residue modulo $M$.
+
+\emph{Exact-cancellation slicing.} On each unit leaf, for each orthant coordinate $j$ and each nonempty subset $I \subseteq \{1, \dots, m\}$ with $(a_i)_j \ne 0$ for all $i \in I$, the partial sum $\sum_{i \in I} (a_i)_j e^{z_i}$ is the evaluation on $x_{\mathrm{leaf}} - p$ of a nonzero algebraic linear form (summing the real-slot projections for $i \in I$ in row $j$). Expanding its coefficients in a $\Q$-basis places all its rational zeros inside a proper rational affine slice of the leaf chart. Sending these finitely many slices back through the dimension induction (retaining parent lifts) terminates by chart dimension and guarantees~(ii) on every surviving unit branch. Finally, to preserve $D(x) \ne 0$ on a lower grid, clear denominators of $D$ and include in $M$ a prime not dividing its nonzero value at the chosen witness $x \in X^*$.
+\end{proof}
+
+\begin{lemma}[Rank-$\le 9$ Structural Block Dichotomy]\label{lem:rank9-dichotomy}
+If $d, m \in \N$ satisfy $d + 3m \le r \le 9$, then either
+\[
+  m \le 2 \qquad\text{or}\qquad (m = 3 \text{ and } d = 0).
+\]
+\end{lemma}
+
+\begin{proof}
+If $m \ge 4$, then $d + 3m \ge 12 > 9$. If $m = 3$, then $d \le 9 - 9 = 0$, forcing $d = 0$.
+\end{proof}
+
+\begin{lemma}[Geometric-Polynomial Convergence and Lexicographic Stabilization]\label{lem:stabilization}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item For every real $r \in [0, 1)$ and every integer $N \ge 0$,
+  \[
+    \sum_{j=0}^{N-1} (j + 1) r^j = \frac{1 - (N+1)r^N + N r^{N+1}}{(1 - r)^2} \le \frac{1}{(1 - r)^2}.
+  \]
+  \item Let $S$ be a finite nonempty index set, and suppose that for each $i \in S$ there exist integers $s_i, q_i \ge 0$ and constants $0 < c_i \le C_i$ such that $c_i H^{s_i}(1+\log H)^{q_i} \le N_i(H) \le C_i H^{s_i}(1+\log H)^{q_i}$ for all $H \ge 2$. Let $(s^*, q^*)$ be the lexicographically maximal pair among $\{(s_i, q_i) : i \in S\}$. Then there exist constants $0 < c_{\min} \le C_{\max}$ such that for all $H \ge 2$,
+  \[
+    c_{\min} H^{s^*}(1+\log H)^{q^*} \le \sum_{i \in S} N_i(H) \le C_{\max} H^{s^*}(1+\log H)^{q^*}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) follows immediately by induction on $N$, noting $(N+1)r^N - N r^{N+1} = r^N(N(1-r) + 1) \ge 0$. For part~(ii), pick $i^* \in S$ attaining $(s^*, q^*)$; nonnegativity gives $\sum_{i \in S} N_i(H) \ge N_{i^*}(H) \ge c_{i^*} H^{s^*}(1+\log H)^{q^*}$. For the upper bound, for any $k \in \N$ and $H \ge 2$, applying $\log u \le u - 1$ to $u = H^{1/(k+1)}$ gives $1 + \log H \le (k+1) H^{1/(k+1)}$, and raising to the $k$-th power yields $(1 + \log H)^k \le (k+1)^k H$. Thus every branch with $s_i < s^*$ satisfies $N_i(H) \le C_i (q_i+1)^{q_i} H^{s_i+1} \le C_i(q_i+1)^{q_i} H^{s^*}(1+\log H)^{q^*}$, while every branch with $s_i = s^*$ has $q_i \le q^*$. Setting $C_{\max} = \sum_{i \in S} C_i (q_i+1)^{q_i}$ proves the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-rank}(a): Power-Law Stabilization Through Rank Nine}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rank}(a)]
+Apply Proposition~\ref{prop:branch-decomp} to obtain finitely many branches with exact-cancellation slices removed. For upper bounds, charge exact cancellations to the slice branches first; for lower bounds, start from an actual witness $x \in X^*$ on the branch under consideration (discarding any branch containing no witness of $X^*$) and fix a residue modulo an auxiliary prime $M$ witnessing $D(x) \ne 0$, which all lower constructions below preserve along the congruence sublattice $\Lambda_M$ and along interval lifts. Let $s = \max d$ over all branches meeting $X^*$, and put $L = \log H$ ($H \ge 2$). By Proposition~\ref{prop:branch-decomp}(iii), every branch with $d < s$ contributes $O(H^d (1 + L)^m) = o(H^s)$, while a branch with $d = s$ contributes $\gg H^s$; by Lemma~\ref{lem:stabilization}(ii), it suffices to show that each contributing branch with $d = s$ obeys a two-sided law $H^d (1 + L)^q$ for an integer $q \ge 0$. By \eqref{eq:rank-budget} and Lemma~\ref{lem:rank9-dichotomy}, each such branch satisfies either $m \le 2$ or $(m = 3, d = 0)$.
+
+\emph{Separated groups of slots.} For an ordered partition of the $m$ real unit slots into $b$ groups $G_1, \dots, G_b$ from largest to smallest, consider in each orthant wall row $j$ the first group containing a nonzero coefficient $(a_i)_j$. Call the ordered partition \emph{strict} at a unit word $z \in \Lambda$ if in every orthant wall row the sum $\sum_{i \in G_t} (a_i)_j e^{z_i}$ over that first nonzero group is strictly positive. Translating the log-times of all members of each group together preserves these strict signs with a fixed margin. Prescribing target common times of the $b$ groups inside disjoint ordered subintervals of $(L/4, 3L/4)$ of lengths proportional to $L$, compactness of the $\R^b$-orbit closure on the log-torus $\R^m / \Lambda_M$ yields a finite set of bounded time corrections making all relative log-errors smaller than the strict margin. Choosing target times on a grid spaced by more than twice the maximum displacement bound produces $\gg L^b$ distinct feasible unit words in $B(0, H)$ (with all lower groups and $e(z)$ negligible in every row and coordinates $o(H)$). The one-group partition ($b = 1$) always works at any witness. Moreover, pinning the first group at a single target time $L - C$ (with $C$ chosen large enough to fit the lifted box) while varying the remaining $b - 1$ groups yields $\gg L^{b-1}$ feasible unit words whose leading group has exact scale $\asymp H$.
+
+\emph{Interval marking test.} On a branch with $d$ variable lifts, mark a chosen subset of terminal unit coordinates and propagate marks forward through the nonnegative affine maps and lifts (ignoring constant terms; fixed indices affect only constants): give every infinite interval a mark, and require every finite variable interval to have a marked input appearing with positive coefficient in its length $L(u) = l_0 + l u$. Stop at the first failure. Whenever a lift succeeds, mark every output coordinate with $v_i \ne 0$ as well as every coordinate receiving a marked contribution from the lower endpoint (for $v_i < 0$, the nonnegative upper endpoint plus unused length $(L - j)|v_i|$ provides the same lower bound, matching the middle-interval construction of Proposition~\ref{prop:branch-decomp}). Consequently:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item If the test passes and all marked terminal inputs have size $\asymp H$, then choosing middle intervals of fixed small proportions of $H$ (keeping required residues) produces $\gg H^d$ feasible lifts inside $B(0, H)$ for every such unit word.
+  \item If the test fails at some finite variable lift, then every unmarked output prior to the failure is bounded by $O(1 + \max_{\text{unmarked}} |y_i|)$ (taking empty maximum $0$). Thus that lift has at most $O(1 + \max_{\text{unmarked}} |y_i|)$ choices while the remaining $d - 1$ variable lifts have $O(H)$ choices each by the affine left inverse, bounding the total lift count at $y = x_{\mathrm{leaf}}(z)$ by $O\bigl(H^{d-1}(1 + \max_{\text{unmarked}} |y_i|)\bigr)$.
+\end{itemize}
+
+\emph{Case $m \le 2$.} For $m = 0$, Proposition~\ref{prop:branch-decomp}(iii) immediately gives $\asymp H^d$. Assume $m \in \{1, 2\}$, and first run the interval marking test with \emph{no} terminal marks.
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Subcase 1: the unmarked test passes.} Every feasible unit word supports $\asymp H^d$ lifts inside $B(0, H)$ (upper bound $O(H^d)$ by left inverses; lower bound $\gg H^d$ from the test). By lattice packing, there are $O(L)$ unit words for $m = 1$ (attained by $b = 1$, giving $\asymp H^d L$) and $O(L^2)$ for $m = 2$. For $m = 2$, if $|z_1 - z_2|$ is unbounded among branch witnesses, then once $|z_1 - z_2|$ exceeds a fixed constant determined by the coefficients $(a_i)_j$, the larger slot must have strictly positive coefficient in every wall row where it appears and the smaller slot must be positive in every remaining row, yielding a strict two-group witness and hence $\gg H^d L^2$ points (attaining $O(H^d L^2)$). Otherwise $|z_1 - z_2| = O(1)$ confines all unit words to a bounded-width diagonal strip containing $O(L)$ lattice points, attained by the one-group order ($\asymp H^d L$).
+  \item \emph{Subcase 2: the unmarked test fails.} The failure bound gives $O(H^{d-1} e^{z_{\max}})$ lifts per unit word, where $z_{\max} = \max_i z_i \le L + O(1)$. For $m = 1$, or for $m = 2$ with $|z_1 - z_2| = O(1)$, each unit interval $z_{\max} \in [k, k+1)$ contains $O(1)$ lattice words, so summing $\sum_{k \le L + O(1)} H^{d-1} e^k$ gives $O(H^d)$, attained by the one-group pinned construction ($\gg H^d$). For $m = 2$ with unbounded separation, the same bound summed over $z_{\max} \in [k, k+1)$ (each containing $O(L)$ values of $z_{\min} \le z_{\max}$) gives $O(H^d L)$. For each of the two possible orderings $z_1 > z_2$ or $z_2 > z_1$ occurring with unbounded separation, re-run the marking test marking precisely the terminal rows seeing the larger slot. If the test passes for an occurring orientation, pinning the larger slot at scale $L - C$ and varying the smaller slot (a strict two-group partition) attains $\gg H^d L$. If it fails for both occurring orientations, every unmarked terminal row has zero coefficient on the larger slot and hence sees only the smaller slot $z_{\min}$ (while bounded-separation words already satisfy $e^{z_{\max}} \asymp e^{z_{\min}}$), improving the lift count to $O(H^{d-1} e^{z_{\min}})$ for all words. Fixing $C_1 \ge 0$ so that $z_{\max} \le L + C_1$ throughout $B(0, H)$ and setting $k = \lfloor L + C_1 - z_{\max} \rfloor \ge 0$ and $j = \lfloor z_{\max} - z_{\min} \rfloor \ge 0$, each unit-box cell $(k, j)$ contains $O(1)$ lattice words with $z_{\min} \le L + C_1 - (k + j)$; grouping by $n = k + j \ge 0$ (which occurs with multiplicity $n + 1$) and applying Lemma~\ref{lem:stabilization}(i) with $r = e^{-1}$, the total count is
+  \[
+    O\!\left(H^d \sum_{n=0}^{\infty} (n + 1) e^{-n}\right) = O(H^d),
+  \]
+  attained by the one-group pinned construction.
+\end{itemize}
+
+\emph{Case $m = 3, d = 0$.} We count unit words directly in $B(0, H)$. If a strict three-singleton witness exists, the $b = 3$ construction gives $\gg L^3$, matching the packing bound $O(L^3)$. Otherwise, no feasible word can have both adjacent log-gaps above a fixed constant (since then the first nonzero slot in each row would dominate the remaining slots, giving a strict three-singleton witness); thus at least one adjacent gap is $O(1)$, confining the words to $O(L^2)$ lattice points. If a strict two-group witness exists, the $b = 2$ construction attains $\gg L^2$. Assume no strict two-group witness exists. If the total spread $\max_i z_i - \min_i z_i$ is bounded, packing gives $O(L)$, attained by $b = 1$. If only the lower pair is close while the upper gap is large, the single leading slot must be positive wherever present and the lower pair must have positive sum in every remaining row, which would already be a strict two-group witness.
+
+The sole remaining configuration has a close upper pair (after relabeling, $(z_1, z_2)$ with $|z_1 - z_2| = O(1)$) separated from the bottom slot $z_3$ by a large gap $g = \min(z_1, z_2) - z_3$. Since this fails to be a strict two-group witness, some row $j$ with $(a_1)_j, (a_2)_j$ not both zero fails strict positivity on the upper pair: its upper sum $(a_1)_j e^{z_1} + (a_2)_j e^{z_2}$ is nonpositive and compensated by the lower term $(a_3)_j e^{z_3} + O(e^{-z_3/2})$, so $|(a_1)_j e^{z_1} + (a_2)_j e^{z_2}| \ll e^{z_3}$. Because exact cancellations were removed by Proposition~\ref{prop:branch-decomp}(ii), $(a_1)_j e^{z_1} + (a_2)_j e^{z_2} \ne 0$; moreover, if one of $(a_1)_j, (a_2)_j$ vanished, the other would have to be negative and dominate $(a_3)_j e^{z_3} + O(e^{-z_3/2})$ for large $g$, violating positivity of row $j$. Hence both $(a_1)_j$ and $(a_2)_j$ are nonzero and have opposite signs. Dividing by $|(a_2)_j| e^{z_2}$ and taking logarithms yields, for one of finitely many algebraic log-constants $c = \log(|(a_2)_j|/|(a_1)_j|)$,
+\[
+  0 < |\phi(z) - c| \ll e^{-g},
+  \qquad \phi(z) = z_1 - z_2,
+  \qquad g = \min(z_1, z_2) - z_3.
+\]
+Because a basis of $\Lambda$ consists of logarithms of positive algebraic numbers, Baker--W\"ustholz \cite{BakerWustholz1993} gives a fixed $A \ge 1$ such that every lattice word $w \in \Lambda$ with $\phi(w) \ne c$ satisfies $|\phi(w) - c| \gg (2 + \|w\|)^{-A}$ (including $c = 0$). Since $\|z\| = O(L)$, this forces $g = O(1 + \log L)$. Let $K = \Span_\R(\Lambda \cap \ker\phi)$ and $e = (1, 1, 1)$.
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item If $e \in K$, subtract a lattice point $u \in \Lambda \cap \ker\phi$ within $O(1)$ of $z_3 e$; the shifted word $z - u \in \Lambda$ has unchanged $\phi(z - u) = \phi(z) \ne c$ and norm $O(1 + g)$, so Baker--W\"ustholz gives $(2 + g)^{-A} \ll e^{-g}$, forcing $g = O(1)$ (bounded total spread, hence $O(L)$ words).
+  \item If $e \notin K$, partition large gaps into dyadic shells $G \le g < 2G$ ($1 \ll G \ll 1 + \log L$), and fix $0 < \rho < 1/A$. Partition the $z_3$-range $[0, L + O(1)]$ into $\ll 1 + L e^{-\rho G}$ segments of length $e^{\rho G}$. Any two words $w_1, w_2$ in the same shell, same $c$, and same $z_3$-segment satisfy $\|w_1 - w_2\| = O(e^{\rho G} + G)$ and $|\phi(w_1 - w_2)| \ll e^{-G}$; for large $G$, $(e^{\rho G} + G)^{-A} \gg e^{-G}$ contradicts Baker--W\"ustholz unless $\phi(w_1 - w_2) = 0$, i.e.\ $w_1 - w_2 \in K$. Because $w_i = z_{3,i} e + O(G)$ and $e \notin K$, projecting modulo $K$ forces $|z_{3,1} - z_{3,2}| = O(G)$, so all words in that segment lie in a ball of radius $O(G)$ and hence number at most $O((1 + G)^3)$ by lattice packing. Summing over all dyadic shells gives
+  \[
+    O\!\left(\sum_{G = 2^k \ll 1 + \log L} (1 + L e^{-\rho G})(1 + G)^3\right) = O(L),
+  \]
+  attained by the one-group construction.
+\end{itemize}
+Applying Lemma~\ref{lem:stabilization}(ii) over all finitely many contributing branches completes the proof.
+\end{proof}
+
+\subsection{Pure-Cubic Norm Algebra and Unconditional Irrationality of \texorpdfstring{$\log U / \log V$}{log U / log V}}\label{sec:cubic-alg}
+
+For $m \in \R$, define the pure-cubic norm form
+\begin{equation}\label{eq:norm-form}
+  N_m(x, y, z) = x^3 + m y^3 + m^2 z^3 - 3 m x y z.
+\end{equation}
+Whenever $\alpha^3 = m$, direct polynomial expansion gives the exact real factorization
+\begin{equation}\label{eq:norm-factor}
+  N_m(x,y,z) = (x + \alpha y + \alpha^2 z)
+  \left[\left(x - \tfrac{1}{2}\alpha y - \tfrac{1}{2}\alpha^2 z\right)^2
+  + \tfrac{3}{4}(\alpha y - \alpha^2 z)^2\right].
+\end{equation}
+Hence $N_m(x,y,z) \ge 0$ on $\{x + \alpha y + \alpha^2 z \ge 0\}$, and for $\alpha > 0$ and $x + \alpha y + \alpha^2 z > 0$, $N_m(x,y,z) = 0$ if and only if $(x,y,z) \in \R(1, \alpha^{-1}, \alpha^{-2})$. Moreover, $N_m$ is multiplicative under the ring multiplication in $\R[\alpha]/(\alpha^3 - m)$.
+
+\begin{lemma}[Elementary Cubic Field Disjointness]\label{lem:cbrt-disjoint}
+Let $p \ne \ell$ be distinct rational primes and let $\alpha, \beta \in \R$ satisfy $\alpha^3 = p$ and $\beta^3 = \ell$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item The only integer solution of $N_p(A,B,C) = 0$ is $(0,0,0)$; consequently, $1, \alpha, \alpha^2$ are $\Q$-linearly independent.
+  \item $\beta \notin \Q + \Q\alpha + \Q\alpha^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $A^3 + p B^3 + p^2 C^3 = 3pABC$ for $(A,B,C) \in \Z^3$, then $p \mid A^3 \Rightarrow p \mid A$ ($A = pA'$); dividing by $p$ forces $p \mid B^3 \Rightarrow p \mid B$ ($B = pB'$); dividing by $p$ forces $p \mid C^3 \Rightarrow p \mid C$ ($C = pC'$); dividing by $p$ reproduces the same equation with strictly smaller $|A'| + |B'| + |C'|$, so $(A,B,C) = (0,0,0)$ by descent. If $a + b\alpha + c\alpha^2 = 0$ ($a,b,c \in \Q$), then \eqref{eq:norm-factor} gives $N_p(a,b,c) = 0$, and clearing denominators forces $a = b = c = 0$.
+
+(ii) Suppose $\beta = a + b\alpha + c\alpha^2$ with $a,b,c \in \Q$. Cubing and using $\alpha^3 = p$, $\beta^3 = \ell$, part~(i) forces the three equations
+\begin{align*}
+  a^3 + pb^3 + p^2c^3 + 6pabc &= \ell,\\
+  a^2 b + p b^2 c + p a c^2 &= 0,\\
+  a b^2 + a^2 c + p b c^2 &= 0.
+\end{align*}
+Forming the combination $a(\text{third}) - b(\text{second})$ gives the exact elimination identity
+\[
+  c(a^3 - p b^3) = 0.
+\]
+Notice that for any $m_1, m_2 \in \Z_{>0}$ and $q \in \Q$, the equation $m_1 q^3 = m_2$ implies $v_p(m_1) \equiv v_p(m_2) \pmod{3}$ for every prime $p$. If $a^3 = pb^3$, then $v_p$ forces $a = b = 0$, leaving $p^2 c^3 = \ell$, contradicting $v_p(p^2) = 2 \not\equiv 0 = v_p(\ell) \pmod{3}$. If $c = 0$, then $a^2 b = 0$ gives either $a = 0$ ($pb^3 = \ell$, impossible via $v_p$) or $b = 0$ ($a^3 = \ell$, impossible via $v_\ell$).
+\end{proof}
+
+\begin{proposition}[Unconditional Irrationality of the Rank-10 Unit Ratio]\label{prop:log-irrational}
+Set $U = 1 + 2^{1/3} + 4^{1/3}$ and $V = 4 + 3\cdot 3^{1/3} + 2\cdot 9^{1/3}$. Then $N_2(1,1,1) = 1$, $N_3(4,3,2) = 1$, $U > 1$, $V > 1$, and
+\[
+  \alpha := \frac{\log U}{\log V} \notin \Q.
+\]
+\end{proposition}
+
+\begin{proof}
+Direct evaluation gives $N_2(1,1,1) = 1 + 2 + 4 - 6 = 1$ and $N_3(4,3,2) = 64 + 81 + 72 - 216 = 1$. Suppose $\log U / \log V = m/n$ for positive integers $m, n$. Then $w := U^n = V^m > 1$. By multiplicativity of $N_2$ and $N_3$, write $w = A_1 + B_1 \alpha_2 + C_1 \alpha_2^2 = A_2 + B_2 \alpha_3 + C_2 \alpha_3^2$ with $A_i, B_i, C_i \in \Z$, $\alpha_2 = 2^{1/3}$, $\alpha_3 = 3^{1/3}$, and $N_2(A_1, B_1, C_1) = 1$. If $B_1 = C_1 = 0$, then $A_1^3 = 1 \Rightarrow w = 1$, contradicting $w > 1$. Hence $(B_1, C_1) \ne (0,0)$, and $\Delta := B_1^3 - 2C_1^3 \ne 0$ by $2$-adic valuation. Putting $u = w - A_1 = B_1 \alpha_2 + C_1 \alpha_2^2$ and $v = u^2 - 4 B_1 C_1 = 2C_1^2 \alpha_2 + B_1^2 \alpha_2^2$, we obtain the exact identity
+\[
+  \alpha_2 = \frac{B_1^2 u - C_1 v}{\Delta}.
+\]
+Because $w = A_2 + B_2 \alpha_3 + C_2 \alpha_3^2$, both $u$ and $v$ lie in $\Q + \Q\alpha_3 + \Q\alpha_3^2$, forcing $\alpha_2 \in \Q + \Q\alpha_3 + \Q\alpha_3^2$, which contradicts Lemma~\ref{lem:cbrt-disjoint}(ii) for $(p,\ell) = (3,2)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-rank}(b): Explicit Rank-10 Counterexample}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rank}(b)]
+Consider $10$ integer variables consisting of three independent pure-cubic triples $(X, u_1, v_1)$, $(Y, u_2, v_2)$, $(Z, u_3, v_3)$ of types $2, 3, 2$ respectively, together with one integer interval variable $j$. Minimize
+\[
+  F(X, u_1, v_1, Y, u_2, v_2, Z, u_3, v_3, j)
+  = N_2(X, u_1, v_1) + N_3(Y, u_2, v_2) + N_2(Z, u_3, v_3)
+\]
+over the nonnegative orthant with $X, Y, Z \ge 1$ and the linear walls
+\begin{equation}\label{eq:rank10-walls}
+  |X - Y| \le Z \le X, \qquad 2Y \ge X, \qquad 0 \le j \le X.
+\end{equation}
+The homogeneous inequalities admit the strictly interior ray $(2,1,1;\, 2,1,1;\, 1,1,1;\, 1)$ (every coordinate is strictly positive and all walls in \eqref{eq:rank10-walls} hold strictly: $|2-2|=0 < 1 < 2$, $2\cdot 2 = 4 > 2$, $0 < 1 < 2$, giving full recession rank $3+3+3+1 = 10$). On the feasible set each norm is a positive integer by \eqref{eq:norm-factor} and Lemma~\ref{lem:cbrt-disjoint}(i), so $\min F = 3$, attained at $(1,0,0;\, 1,0,0;\, 1,0,0;\, 0)$ and precisely at the admissible norm-one unit triples with their intervals $0 \le j \le X$.
+
+Let $U_0, V_0 > 1$ be the fundamental positive units of $\Z[\sqrt[3]{2}]$ and $\Z[\sqrt[3]{3}]$ (rank one by Dirichlet's unit theorem; $U$ and $V$ of Proposition~\ref{prop:log-irrational} are positive powers of $U_0$ and $V_0$, so $\alpha = \log U_0 / \log V_0$ is irrational by Proposition~\ref{prop:log-irrational}). Set $a = \log U_0 > 0$, $b = \log V_0 > 0$. Since $X, Y, Z \ge 1$ and $u_i, v_i \ge 0$ force $X + \alpha_2 u_1 + \alpha_2^2 v_1 \ge 1$ (and similarly for $Y, Z$), only nonnegative exponents $n, m, k \ge 0$ can be feasible (as $U_0^n < 1$ for $n < 0$). By Fourier inversion on the three embeddings of each cubic order, the constant terms of powers $(U_0^n, V_0^m, U_0^k)$ satisfy
+\[
+  X_n = \frac{1}{3}e^{an} + O(e^{-an/2}), \qquad
+  Y_m = \frac{1}{3}e^{bm} + O(e^{-bm/2}), \qquad
+  Z_k = \frac{1}{3}e^{ak} + O(e^{-ak/2}),
+\]
+and all sufficiently large powers lie in the nonnegative orthant with all coordinates $O(X_n)$ (since $Y_m \le 2 X_n$ and $Z_k \le X_n$). The wall $2Y \ge X$ restricts $m$ to $O(1)$ values for each fixed $n$.
+
+\emph{Uniform linear lower bound.} Because $\alpha = a/b$ is irrational, $\{n\alpha\}$ is dense in $[0,1)$, so within bounded gaps of $n$ there exists $m$ with $|an - bm| \le \frac{1}{2}\log 2$. Taking $k = n$ satisfies \eqref{eq:rank10-walls} and contributes $X_n + 1 \asymp e^{an}$ choices of $j$, giving $N(H) \ge c H$ for all sufficiently large $H$.
+
+\emph{Unconditional $\log\log H$ peaks.} By Dirichlet's pigeonhole theorem and irrationality of $\alpha$, infinitely many integers $n \ge 1$ admit $m \in \Z$ with $|n\alpha - m| < 1/n$, i.e.\ $|na - mb| < b/n$. For large $n$, this implies $2 Y_m \ge X_n$ and $|X_n - Y_m| \le (b/n) e^{an}$ (since $\frac{1}{3}|e^{an} - e^{bm}| \le \frac{2b}{3n} e^{an}$ and the $O(e^{-an/2})$ errors are exponentially smaller). Consequently every integer $k$ with $n - \lfloor(\log n - \log(6b))/a\rfloor \le k \le n$ satisfies $e^{ak} \ge (6b/n)e^{an}$, hence $Z_k = \frac{1}{3}e^{ak} + O(e^{-ak/2}) \ge (b/n)e^{an} \ge |X_n - Y_m|$ as well as $Z_k \le X_n$. At scale $H = C e^{an}$ we have $\log H = an + O(1)$, so $\log n = \log\log H + O(1)$, and these $\gg \log n$ choices of $k$ combined with $X_n + 1 \asymp H$ choices of $j$ yield $N(H) \ge c' H \log\log H$ along an unbounded sequence $H'_r \to \infty$.
+
+\emph{Upper bound, Baker--W\"ustholz spacing, and bounded averages.} By Baker--W\"ustholz \cite{BakerWustholz1993}, there exist effective constants $c_0 > 0, A \ge 1$ such that $\|n\alpha\|_{\R/\Z} \ge c_0 n^{-A}$ for all $n \ge 1$. For large $n$, this dominates the exponentially small $O(e^{-an/2})$ errors, giving $|X_n - Y_m| \gg X_n \|n\alpha\|_{\R/\Z}$ and at most $O(b_n)$ admissible pairs $(m,k)$ for each $n$, where $b_n := 1 + \log(1/\|n\alpha\|_{\R/\Z})$. Since $b_n = O(1 + \log n)$, summing the geometric weights $X_n + 1$ up to $n \le (\log H)/a + O(1)$ gives $N(H) = O(H\log\log H)$.
+
+For the averages, let $n_1 \ne n_2$ be any two positive indices with $\|n_i \alpha\|_{\R/\Z} < e^{-u}$ ($u > 0$). By the triangle inequality, $\|(n_1 - n_2)\alpha\|_{\R/\Z} < 2 e^{-u}$, so Baker--W\"ustholz applied to $d = |n_1 - n_2| \ge 1$ yields
+\[
+  c_0 d^{-A} < 2 e^{-u} \quad\Longrightarrow\quad |n_1 - n_2| \ge (c_0/2)^{1/A} e^{u/A}.
+\]
+Hence among $1 \le n \le L$ there are at most $1 + L(2/c_0)^{1/A} e^{-u/A}$ indices with $\|n\alpha\|_{\R/\Z} < e^{-u}$, and none for $u > A\log L + O(1)$. Integrating over $u \ge 0$ gives $\sum_{n=1}^L b_n = O(L)$. Since each $n$ contributes at most $O(e^{an - t} b_n)$ to $N(e^t)e^{-t}$ for $t \ge an - O(1)$, integrating over $1 \le t \le L$ proves that $\frac{1}{L}\int_1^L N(e^t)e^{-t}\,\dd t = O(1)$. In particular, there exists $C_0 > 0$ and an unbounded sequence $H_r \to \infty$ with $N(H_r) \le C_0 H_r$.
+
+\emph{Impossibility of any logarithmic power law.} Suppose for contradiction that $c_1 H^s (1+\log H)^q \le N(H) \le c_2 H^s (1+\log H)^q$ for all $H \ge H_1$ with $s, q \in \R$ and $c_1, c_2 > 0$. If $s < 1$, the lower bound $c H \le c_2 H^s (1+\log H)^q$ fails for large $H$; if $s > 1$, the return sequence $H_r \to \infty$ gives $c_1 H_r^s (1+\log H_r)^q \le C_0 H_r$, also a contradiction. Thus $s = 1$. Then $c_1 (1+\log H_r)^q \le C_0$ forces $q \le 0$, so $N(H) \le c_2 H$ for all large $H$, contradicting the peak sequence $c' H'_r \log\log H'_r \le N(H'_r)$.
+\end{proof}
+
+\begin{remark}[Peak amplification and exact distribution]
+Adjoining $\ell \ge 1$ independent copies of the third block $(Z^{(i)}, u_3^{(i)}, v_3^{(i)})$ with the same walls $|X-Y| \le Z^{(i)} \le X$ increases the recession rank to $7 + 3\ell$ and raises the peaks to order $H(\log\log H)^\ell$ while keeping the lower envelope of order $H$ (since $\sum_{n \le L} b_n^\ell = O_\ell(L)$ by the same exponential tail bound). Appendix~\ref{app:peaks} sharpens Theorem~\ref{thm:main-rank}(b) and this $\ell$-block family to an exact limiting logarithmic distribution $\mathcal{D}_\ell$, the complete accumulation set $[c_\ell, \infty)$, the exact extremal peak constant $(\omega/a)^\ell$, and the exact tail asymptotic including its periodic factor.
+\end{remark}
+
+% ==============================================================================
+\section{Dependent-Block Effective Optimization at Algebraic Rays}\label{sec:rays}
+% ==============================================================================
+
+\subsection{The Exact Degree-Two Multiplication Criterion}
+
+Let $K_1, \dots, K_r \subset \R$ be cubic fields inside a common real number field $K$, with $K_i = \Q \oplus U_i$, $U_i = \Span_\Q(u_i, v_i)$. Let $N_i(x, y_i, z_i)$ be rational ternary norm forms with singular rays $\R(1, u_i, v_i)$ sharing the common variable $x$, and put $d = (1, u_1, v_1, \dots, u_r, v_r) \in \R^{2r+1}$. Denote by $\mathcal{P}_i = \{D_b N_i : b \in \Q^3\}$ the $3$-dimensional space of rational polar quadrics of block $i$, and consider the degree-two multiplication map
+\begin{equation}\label{eq:mu2}
+  \mu_2 : \Q \oplus \bigoplus_{i=1}^r U_i \oplus \bigoplus_{1 \le i < j \le r} (U_i \otimes_\Q U_j) \longrightarrow K,
+  \qquad (c, (w_i), (w_{ij})) \longmapsto c + \sum_{i=1}^r w_i + \sum_{i<j}\operatorname{mult}(w_{ij}).
+\end{equation}
+
+\begin{proposition}[Block-Polar Completion Criterion]\label{prop:mu2}
+Every rational quadratic form vanishing at $d$ is a sum of block polars $\sum_{i=1}^r \lambda_i D_{b_i} N_i$ if and only if $\mu_2$ is injective. When $\mu_2$ is injective, the decomposition is unique, the coordinates of $d$ are $\Q$-linearly independent, $\dim_\Q \mathcal{I}_2(d) = 3r$, and $\dim_\Q V^2 = 1 + 2r + 4\binom{r}{2} = 2r^2 + 1$ for $V = \Span_\Q(1, u_i, v_i)$. Moreover, for any positively weighted sum $C(X) = \sum_{i=1}^r \lambda_i N_i(x,y_i,z_i)$ with positive definite transverse Hessians and any rational lower perturbation $f = C + Q + L + c$ with $Q(d) = 0$, writing $Q = -\sum_i \lambda_i D_{b_i} N_i$ completes the cubic to $f(X) = \sum_i \lambda_i N_i(X^{[i]} - b_i) + R(X) + c'$ with rational residual linear form $R$, whose transverse minimum is $R(d)$; at a zero minimum, rational independence forces $R = 0$ and separately rationally centered affine clocks on every block.
+\end{proposition}
+
+\begin{proof}
+In a single block, quadratic evaluation maps onto $K_i$ (already via $x^2, xy_i, xz_i$), so its kernel has dimension $6 - 3 = 3$; the three polars $D_b N_i$ span this kernel and remain independent across all $r$ blocks (if $\sum_i P_i = 0$ with $P_i \in \mathcal{P}_i$, the terms involving $y_i, z_i$ force each $P_i$ to be a multiple of $x^2$, hence zero since $P_i(1, u_i, v_i) = 0$). Modulo these $3r$ independent polars, every quadratic form has a unique representative in the $(2r^2+1)$-dimensional span of $x^2$, $xy_i, xz_i$, and the four cross-products between distinct blocks $i < j$; evaluation at $d$ on this quotient is precisely $\mu_2$. Thus $\mathcal{I}_2(d) = \bigoplus_i \mathcal{P}_i$ iff $\mu_2$ is injective. The completion identity and vanishing of $R$ follow directly by translating each block by $b_i$: the transverse squares vanish simultaneously along $x = s$, $y_i = b_{i1} + u_i(s - b_{i0})$, $z_i = b_{i2} + v_i(s - b_{i0})$, where the residual equals $R(d) s + O(1)$.
+\end{proof}
+
+\subsection{Ternary Relation Codes and the Distance-5 Equivalence}
+
+Let $\pi_1, \dots, \pi_s$ be distinct primes different from $3$, and let $A = (a_{ji}) \in \F_3^{s\times r}$ have full row rank $s$. Using representatives $a_{ji} \in \{0,1,2\}$, define
+\begin{equation}\label{eq:radicands}
+  m_i = \prod_{j=1}^s \pi_j^{a_{ji}}, \qquad
+  \theta_i = m_i^{-1/3}, \qquad
+  K = \Q(\pi_1^{1/3}, \dots, \pi_s^{1/3}), \qquad
+  V = \Span_\Q(1, \theta_i, \theta_i^2 : 1 \le i \le r).
+\end{equation}
+Write $\mathcal{K}_A = \ker A \subseteq \F_3^r$, $\delta(A) = \min\{\wt(v) : v \in \mathcal{K}_A \setminus \{0\}\}$ ($\infty$ if $\mathcal{K}_A = \{0\}$), and $\mathcal{B}_k = \{v \in \F_3^r : \wt(v) \le k\}$.
+
+\begin{theorem}[Code Distance Controls Completion; Covering Radius Controls Recovery]\label{thm:code}
+The field generated by $\theta_1, \dots, \theta_r$ is $K$ with $[K:\Q] = 3^s$. For every $k \ge 0$,
+\begin{equation}\label{eq:hilbert-cov}
+  \dim_\Q V^k = |A(\mathcal{B}_k)|,
+  \qquad
+  \min\{k : V^k = K\} = \max_{u \in \F_3^s} \min\{\wt(e) : Ae = u\},
+\end{equation}
+the covering radius of $\mathcal{K}_A$. Furthermore, for every $k \ge 0$,
+\begin{equation}\label{eq:ball-inj}
+  A\big|_{\mathcal{B}_k}\ \text{is injective} \quad\Longleftrightarrow\quad \delta(A) \ge 2k + 1.
+\end{equation}
+In particular, for the shared pure-cubic blocks $N_{m_i}(x,y_i,z_i)$ with explicit polars $x^2 - m_i y_i z_i$, $y_i^2 - x z_i$, $m_i z_i^2 - x y_i$, every rational quadratic vanishing at $d = (1,\theta_1,\theta_1^2,\dots,\theta_r,\theta_r^2)$ admits a unique block-polar completion if and only if $\delta(A) \ge 5$.
+\end{theorem}
+
+\begin{proof}
+Since $\pi_1, \dots, \pi_s$ are distinct primes, Kummer theory (or induction on $s$ via Eisenstein/ramification at each $\pi_j$) gives $[K:\Q] = 3^s$ with $\Q$-basis $\eta^u = \prod_{j=1}^s \pi_j^{-u_j/3}$ ($u \in \{0,1,2\}^s$). Multiplication of basis elements adds exponent vectors modulo $3$ up to a nonzero rational scalar, and $\theta_i = \eta^{a_i}$ (where $a_i$ is the $i$-th column of $A$). Since $A$ has full row rank $s$, products of the $\theta_i$ recover every $\pi_j^{-1/3}$ up to $\Q^\times$, so $\Q(\theta_1,\dots,\theta_r) = K$. Any product of at most $k$ original readings lies in $\Q^\times \eta^{Ae}$ for some $e \in \mathcal{B}_k$, and every $e \in \mathcal{B}_k$ is realized by picking $\theta_i$ (for $e_i = 1$) or $\theta_i^2$ (for $e_i = 2$) on $\operatorname{supp}(e)$. Because the $\eta^u$ are $\Q$-linearly independent, $\dim_\Q V^k = |A(\mathcal{B}_k)|$, and $V^k = K$ iff $A(\mathcal{B}_k) = \F_3^s$, proving \eqref{eq:hilbert-cov}.
+
+For \eqref{eq:ball-inj}: if $\delta(A) \ge 2k+1$ and $u_1, u_2 \in \mathcal{B}_k$ satisfy $Au_1 = Au_2$, then $u_1 - u_2 \in \mathcal{K}_A$ has $\wt(u_1 - u_2) \le \wt(u_1) + \wt(u_2) \le 2k < 2k+1$, forcing $u_1 = u_2$. Conversely, if $v \in \mathcal{K}_A \setminus \{0\}$ has $\wt(v) \le 2k$, partition $\operatorname{supp}(v) = S_1 \sqcup S_2$ with $|S_1|, |S_2| \le k$ and set $u_1 = v|_{S_1}$, $u_2 = -v|_{S_2}$; then $u_1, u_2 \in \mathcal{B}_k$, $u_1 - u_2 = v \ne 0$, and $Au_1 - Au_2 = Av = 0$, violating injectivity. For $k = 2$, the reduced quadratic monomials in Proposition~\ref{prop:mu2} biject onto $\mathcal{B}_2$ (of cardinality $1 + 2r + 4\binom{r}{2} = 2r^2 + 1$), so $\mu_2$ is injective iff $A|_{\mathcal{B}_2}$ is injective iff $\delta(A) \ge 5$.
+\end{proof}
+
+\begin{corollary}[Effective Optimization for Dependent Cubic Blocks]\label{cor:dependent-opt}
+Assume $r \ge 2$ and $\delta(A) \ge 5$ in \eqref{eq:radicands}, and let $f = \sum_{i=1}^r \lambda_i N_{m_i}(x,y_i,z_i) + Q + L + c$ ($\lambda_i > 0$ rational) on $\N^{2r+1}$. Then the signs of $Q(d)$ and (when $Q(d)=0$) of the completed residual $R(d)$ decide boundedness below; every sublevel of a bounded-below instance is finite with an effectively computable bit bound $2^{S^{O(1)}}$ per coordinate (where $S$ is the input and level bit-length), yielding an unconditional effective optimizer. Moreover, if two designated radicands are fixed as $2$ and $5$, then on the critical branch ($Q(d)=0, R=0$) every sublevel has polynomial-size integer witnesses, threshold testing lies in $\mathsf{NP}$, and exact minimization lies in $\mathsf{FP}^{\mathsf{NP}}$, regardless of $r$ and all higher-order dependencies subject to $\delta(A) \ge 5$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:code}, $\delta(A) \ge 5$ guarantees that: (i)~no column of $A$ is zero, so every $m_i > 1$ is cube-free; (ii)~no two columns are proportional, so the pure cubic fields $K_i = \Q(\theta_i)$ are pairwise distinct of signature $(1,1)$ and discriminant $|\operatorname{Disc}(\mathcal{O}_{K_i})| \le 27 m_i^2$; and (iii)~$\mu_2$ is injective. Writing $\alpha_i = m_i^{1/3} = \theta_i^{-1}$, let $P_{i0} = x^2 - m_i y_i z_i$, $P_{i1} = y_i^2 - x z_i$, $P_{i2} = m_i z_i^2 - x y_i$ be the $3r$ block polars (since $\partial_x N_{m_i} = 3 P_{i0}$, $\partial_{y_i} N_{m_i} = 3 m_i P_{i1}$, and $\partial_{z_i} N_{m_i} = 3 m_i P_{i2}$). We proceed in four steps.
+
+\emph{Step 1: Coercivity and sign classification of $q = Q(d)$ and $\rho = R(d)$.}
+Put $e_i = (y_i - \theta_i x, z_i - \theta_i^2 x)$ and $t_e^2 = \sum_{i=1}^r \|e_i\|_2^2$. From the real factorization \eqref{eq:norm-factor},
+\begin{equation}\label{eq:norm-SW}
+  N_{m_i}(u, v, w) = S_i |W_i|^2,
+  \quad S_i = u + \alpha_i v + \alpha_i^2 w,
+  \quad |W_i|^2 = \tfrac{1}{2}\big((u - \alpha_i v)^2 + (u - \alpha_i^2 w)^2 + (\alpha_i v - \alpha_i^2 w)^2\big).
+\end{equation}
+For $(u, v, w) = (x, y_i, z_i) \in \N^3$, putting $u_i^2 = \alpha_i^2 e_{i1}^2 + \alpha_i^4 e_{i2}^2$ gives $|W_i|^2 \ge u_i^2/2$ and $S_i \ge \max(x, u_i/\sqrt{2})$; since $\alpha_i \ge 1$ and $\sum_i u_i^3 \ge r^{-1/2}(\sum_i u_i^2)^{3/2}$, we obtain the coercivity bound
+\[
+  C(X) \ge \kappa\bigl(x t_e^2 + t_e^3\bigr),
+  \qquad \kappa = \frac{\min_i \lambda_i}{8r} > 0,
+\]
+with $\log(2 + \kappa^{-1}) = \operatorname{poly}(S)$. Expanding $Q$ and $L$ at $x d$ gives $f(X) \ge \kappa(x t_e^2 + t_e^3) + q x^2 - B_0(x t_e + t_e^2 + x + t_e + 1)$ for a polynomial-bit constant $B_0 \ge 1$.
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item If $q < 0$, rounding the nonshared coordinates of $m d$ to integers with $x = m \in \N$ yields bounded error, $C(X) = O(m)$, and $Q(X) = m^2 q + O(m) \to -\infty$.
+  \item If $q > 0$, completing the square in $x t_e$, absorbing $t_e^2$ and $t_e$ into $\frac{1}{2}\kappa t_e^3$, and completing the square in $x$ gives $f(X) \ge (q/2) x^2 + (\kappa/2) t_e^3 - E$ with $\log(2 + E) = \operatorname{poly}(S + \log^+(1/q))$, bounding every coordinate on $f(X) \le H$.
+  \item If $q = 0$, Proposition~\ref{prop:mu2} yields unique rational shifts $b_i = (b_{i0}, b_{i1}, b_{i2})$ (read off in polynomial bit time from $Q = \sum_{i,j} q_{ij} P_{ij}$ via $b_{i0} = -q_{i0}/(3\lambda_i)$, $b_{i1} = -q_{i1}/(3\lambda_i m_i)$, and $b_{i2} = -q_{i2}/(3\lambda_i m_i)$) such that $f(X) = \sum_{i=1}^r \lambda_i N_{m_i}((x, y_i, z_i) - b_i) + R(X) + c'$. Set $X_0 = \lceil 2\max_i(|b_{i0}| + \alpha_i|b_{i1}| + \alpha_i^2|b_{i2}|) \rceil + 2$ (polynomial bit length). For $x \ge X_0$ on $\N^{2r+1}$, every shifted real factor in \eqref{eq:norm-SW} satisfies $S_i \ge x/2 > 0$, so every shifted norm is nonnegative and $\sum_i \lambda_i N_{m_i}(X^{[i]} - b_i) \ge \kappa' x \|e'\|_2^2$ for $e' = X - x d - a$ (where $a_0 = 0$ on the critical line) with $\log(2 + (\kappa')^{-1}) = \operatorname{poly}(S)$.
+  If $\rho = R(d) > 0$, completing the transverse square yields $f(X) \ge \rho x - E'$ ($\log(2 + E') = \operatorname{poly}(S)$), bounding $x$ on $f(X) \le H$; for bounded $x$, the leading cubic terms $m_i y_i^3 + m_i^2 z_i^3$ dominate all lower terms in $(y_i, z_i)$, bounding all coordinates with bit length polynomial in $S$, the bit length of the $x$-bound, and the level bits.
+  If $\rho < 0$, rational independence of the coordinates of $d$ (Proposition~\ref{prop:mu2}) and Kronecker's theorem make $(m\theta_i, m\theta_i^2)_i \bmod \Z^{2r}$ dense, supplying arbitrarily large $X = m d + a + e' \in \N^{2r+1}$ with $\|e'\| < \varepsilon$ small enough that $f(X) \le \frac{1}{2}\rho m + O(1) \to -\infty$.
+\end{itemize}
+
+\emph{Step 2: Algebraic sign certification in $K$.}
+Testing $q = 0$ (or $\rho = 0$) is exact rational linear algebra via the explicit $3r$-dimensional polar kernel (or the rational coefficients of $R$). For a nonzero value $q = Q(d)$ or $\rho = R(d)$, clearing both the rational denominators of $Q$ (or $R$) and the algebraic denominators $m_i$ of $\theta_i = m_i^{2/3}/m_i$ (e.g.\ multiplying by the common rational denominator times $(\prod_{i=1}^r m_i)^4$, a polynomial-bit integer) yields a nonzero algebraic integer in $\mathcal{O}_K$ (of degree $3^s \le 3^r$) all of whose conjugates have modulus at most $\exp(\operatorname{poly}(S))$ (since $|\sigma(m_i \theta_i)| = m_i^{2/3}$). Its nonzero integral norm forces $|q|, |\rho| \ge \exp(-3^s \operatorname{poly}(S))$. Interval evaluation of the cube roots to $3^s \operatorname{poly}(S)$ bits therefore certifies the sign and yields explicit singly exponential coordinate bit bounds $2^{S^{O(1)}}$ in both positive cases ($q > 0$ and $q = 0, \rho > 0$).
+
+\emph{Step 3: Two-clock Baker--W\"ustholz height bound on the critical branch ($q = 0, \rho = 0$).}
+Here Proposition~\ref{prop:mu2} gives $R = 0$ identically, so $f(X) = \sum_{i=1}^r \lambda_i N_{m_i}(X^{[i]} - b_i) + c'$. For $x < X_0$, the cubic-dominance bound of Step~1 gives polynomial-bit bounds on all coordinates. Assume $x \ge X_0$ and $f(X) \le H$; put $H_0 = H - c' \ge 0$ (if $H_0 < 0$ no such point exists). By \eqref{eq:norm-SW} and $S_i \ge x/2$, nonnegativity of each summand yields $|W_i|^2 \le 2 H_0 / (\lambda_i x)$, hence
+\begin{equation}\label{eq:cor-tube}
+  |y_i - b_{i1} - \theta_i(x - b_{i0})| \le 2\theta_i\sqrt{H_0/\lambda_i}\,x^{-1/2},
+  \qquad
+  |z_i - b_{i2} - \theta_i^2(x - b_{i0})| \le 2\theta_i^2\sqrt{H_0/\lambda_i}\,x^{-1/2}.
+\end{equation}
+Select two distinct blocks, say $i = 1, 2$, and clear the denominators of $b_1, b_2$ by a common positive integer $M$ of polynomial bit length. Set $T = M x \ge 2$ and $z_{i0} = M(x - b_{i0})$, $z_{i1} = M(y_i - b_{i1})$, $z_{i2} = M(z_i - b_{i2}) \in \Z$; then $|z_{i0} - T| \le e^B$ and $|z_{ij} - \theta_i^j z_{i0}| \le e^B T^{-1/2}$ ($j = 1, 2$) for an explicit $B = \operatorname{poly}(S)$. Set $h = \log(3 + \max(m_1, m_2)) = O(S)$ and form the trace-dual elements
+\[
+  \gamma_i = \frac{z_{i0} + \alpha_i z_{i1} + \alpha_i^2 z_{i2}}{3} \in \tfrac{1}{3}\mathcal{O}_{K_i}
+  \qquad (i = 1, 2).
+\]
+At the real place, $\gamma_i = z_{i0} + O(e^{O(h+B)} T^{-1/2})$, while at the two nonreal places $1 + \omega + \omega^2 = 0$ cancels the main terms so $|\sigma(\gamma_i)| \le e^{O(h+B)} T^{-1/2}$. Assuming $\log T$ exceeds a sufficiently large absolute multiple of $h + B$ (otherwise the desired bound holds immediately), both $\gamma_i$ are positive, comparable to $T$, and satisfy $1/27 \le |\Nm_{K_i/\Q}(\gamma_i)| \le e^{O(h+B)}$.
+
+To obtain an effective unit bound without computing fundamental units, note that $|\operatorname{Disc}(\mathcal{O}_{K_i})| \le 27 m_i^2 = e^{O(h)}$. By Minkowski's convex body theorem \cite{Cassels1971}, in the Minkowski embedding of $\mathcal{O}_{K_i}$, every symmetric box with side scales $A_0 e^a, A_0 e^{-a/2}, A_0 e^{-a/2}$ ($A_0 = e^{O(h)}$ sufficiently large) contains a nonzero algebraic integer of norm $\le e^{O(h)}$ and real modulus in $[e^{a - O(h)}, e^{a + O(h)}]$. By Hermite normal form index counts, at most $e^{O(h)}$ ideals of $\mathcal{O}_{K_i}$ have norm $\le e^{O(h)}$; spacing $a$ by a large multiple of $h + 1$ across more boxes than this ideal count yields two integers generating the same principal ideal. Squaring their quotient produces a real unit $u_i \in \mathcal{O}_{K_i}^\times$ with $1 \le \log u_i \le e^{O(h)}$ and nonreal moduli $u_i^{-1/2}$.
+
+Choose $a_i \in \Z$ so that $\gamma_i = \eta_i u_i^{a_i}$ with $1 \le \eta_i < u_i$; then $|a_i| = O(1 + \log T)$, $h(u_i) \le e^{O(h)}$, and (using the norm budget and denominator $3$) $h(\eta_i) \le e^{O(h)} + O(B)$. Because $K_1 \ne K_2$ are distinct cubic fields, $K_1 \cap K_2 = \Q$, so $\gamma_1 \ne \gamma_2$ (a rational number would have equal real and nonreal conjugates, contradicting $\gamma_i \asymp T$ and $|\sigma(\gamma_i)| \ll e^{O(h+B)} T^{-1/2}$). Therefore
+\[
+  0 < \left|\log\frac{\gamma_1}{\gamma_2}\right|
+    = \left|\log\frac{\eta_1}{\eta_2} + a_1 \log u_1 - a_2 \log u_2\right|
+    \le \frac{e^{O(h+B)}}{T}.
+\]
+Applying the Baker--W\"ustholz linear forms in logarithms theorem \cite{BakerWustholz1993} in the compositum $K_1 K_2$ (of degree $\le 9$) to the at most three positive algebraic numbers $\eta_1/\eta_2, u_1, u_2$ gives
+\[
+  \log\left|\log\frac{\gamma_1}{\gamma_2}\right|
+  \ge -e^{O(h)}(1 + B)\log(2 + \log T).
+\]
+Comparing the upper and lower bounds and solving $u \le A_1 \log(2 + u) + A_2$ yields the explicit height ceiling
+\begin{equation}\label{eq:two-clock-bound}
+  \log T \le e^{A h}(1 + B)^2
+\end{equation}
+for an effective absolute constant $A > 0$. Since $h = O(S)$ and $B = \operatorname{poly}(S)$, \eqref{eq:two-clock-bound} and \eqref{eq:cor-tube} bound every coordinate in $f(X) \le H$ by $2^{S^{O(1)}}$ bits; exhaustive enumeration over the resulting finite box gives an unconditional effective optimizer.
+
+\emph{Step 4: Fixed pair $(2, 5)$ and $\mathsf{NP}/\mathsf{FP}^{\mathsf{NP}}$ complexity on the critical branch.}
+When two designated radicands are fixed as $(m_1, m_2) = (2, 5)$, the parameter $h = \log 8$ is an absolute constant (indeed, $u_2 = 1 + 2^{1/3} + 4^{1/3}$ and $u_5 = 41 + 24\cdot 5^{1/3} + 14\cdot 25^{1/3}$ are explicit norm-one units greater than $1$, avoiding any unit search). Thus \eqref{eq:two-clock-bound} reduces to $\log T = O((1 + B)^2) = \operatorname{poly}(S)$, and every integral point of any rational sublevel $f(X) \le H$ has polynomially many bits in $S$ (the $x < X_0$ cubic-dominance bound is already polynomial in bits). Hence threshold testing $f(X) \le H$ lies in $\mathsf{NP}$ via ordinary integer witnesses $X \in \N^{2r+1}$.
+
+Moreover, the finite minimum itself has polynomial bit length: $f(0)$ provides a polynomial-bit upper bound, while a shifted summand $\lambda_i N_{m_i}(X^{[i]} - b_i)$ can be negative only when its real factor $S_i < 0$ in \eqref{eq:norm-SW}, which on $\N^{2r+1}$ forces $x, y_i, z_i \le |b_{i0}| + \alpha_i|b_{i1}| + \alpha_i^2|b_{i2}| = \exp(\operatorname{poly}(S))$ and hence bounds each summand from below by $-\exp(\operatorname{poly}(S))$. Clearing the common rational denominator of $f$, binary search over the resulting polynomial-bit integer value interval determines $\min f$ using polynomially many $\mathsf{NP}$ threshold queries, and coordinatewise binary search inside the polynomial-bit incumbent box (keeping coordinate bounds inside the $\mathsf{NP}$ oracle) recovers an attaining integer point in $\mathsf{FP}^{\mathsf{NP}}$.
+\end{proof}
+
+\subsection{Explicit Dependent Families and Ternary Golay 11-Block Optimal Recovery}
+
+The simplest family with $\delta(A) \ge 5$ is the ternary repetition code $A = [I_{r-1} \mid \mathbf{1}]$ for any $r \ge 5$, whose kernel is spanned by $(-1,\dots,-1,1)$ of weight $r$ (e.g.\ $(m_1,\dots,m_5) = (2,5,7,11,770)$, field degree $81$, covering radius $r - \lceil r/3\rceil$).
+
+Optimal compression to depth $2$ is achieved by the classical perfect ternary Golay code \cite{Golay1949}. Define the symmetric $6 \times 6$ conference matrix over $\F_3$ and the $5 \times 11$ parity-check matrix $A_{\mathrm{Golay}} = [I_5 \mid D_*]$ (deleting the first row of $D$):
+\begin{equation}\label{eq:golay}
+  D = \begin{pmatrix}
+    0&1&1&1&1&1\\
+    1&0&1&2&2&1\\
+    1&1&0&1&2&2\\
+    1&2&1&0&1&2\\
+    1&2&2&1&0&1\\
+    1&1&2&2&1&0
+  \end{pmatrix},
+  \qquad
+  A_{\mathrm{Golay}} = \begin{pmatrix}
+    1&0&0&0&0&1&0&1&2&2&1\\
+    0&1&0&0&0&1&1&0&1&2&2\\
+    0&0&1&0&0&1&2&1&0&1&2\\
+    0&0&0&1&0&1&2&2&1&0&1\\
+    0&0&0&0&1&1&1&2&2&1&0
+  \end{pmatrix}.
+\end{equation}
+
+\begin{proposition}[Eleven Clocks, Degree $243$, Exact Recovery at Depth Two]\label{prop:golay}
+For $A_{\mathrm{Golay}}$ in \eqref{eq:golay}, the code $\ker A_{\mathrm{Golay}}$ has exact minimum distance $5$ and exact covering radius $2$. The associated norm-block ray has $n = 23$ rationally independent coordinates, field degree $[K:\Q] = 3^5 = 243$, and product dimensions
+\[
+  \dim_\Q V^0 = 1, \qquad \dim_\Q V = 23, \qquad \dim_\Q V^2 = 243.
+\]
+With base primes $(2,5,7,11,13)$, the $11$ explicit radicands are
+\[
+  (2,\, 5,\, 7,\, 11,\, 13,\, 10010,\, 385385,\, 286286,\, 37180,\, 9100,\, 26950).
+\]
+\end{proposition}
+
+\begin{proof}
+Direct multiplication over $\F_3$ gives $D^T = D$ and $D^2 = 5 I_6 = -I_6$, so $I_6 + D^T D = 0$. Hence for every $a \in \F_3^6$, the extended codeword $(a, Da) \in \F_3^{12}$ satisfies $a \cdot a + (Da)\cdot(Da) = a \cdot ((I_6 + D^T D)a) = 0$. Because $x^2 = 1$ for every $x \in \F_3^\times$, we have $\wt(a) + \wt(Da) \equiv 0 \pmod{3}$. If $a \ne 0$, then $Da \ne 0$ (since $D^2 = -I_6$), so both halves have weight $\ge 1$. Weight $3$ would force either $\wt(a) = 1$ or $\wt(Da) = 1$, impossible because every column of $D$ (and of $D^{-1} = -D$) has weight $5$. Thus $\wt(a) + \wt(Da) \ge 6$ for every $a \ne 0$.
+
+Now let $v = (x, b) \in \ker A_{\mathrm{Golay}} \setminus \{0\}$ with $x \in \F_3^5$, $b \in \F_3^6$. Then $x + D_* b = 0$, so setting $a = -Db \in \F_3^6$ gives $Da = -D^2 b = b$ and $(a_1, \dots, a_5) = -D_* b = x$. If $b = 0$ then $x = 0$, contradicting $v \ne 0$; hence $b \ne 0$ and $a \ne 0$. Deleting the first coordinate $a_0$ drops weight by at most $1$, so $6 \le \wt(a) + \wt(b) \le 1 + \wt(x) + \wt(b) = 1 + \wt(v)$, giving $\wt(v) \ge 5$. Equality holds for $v = (0,0,0,0,0,\, 0,1,1,1,1,1) \in \ker A_{\mathrm{Golay}}$, proving $\delta(A_{\mathrm{Golay}}) = 5$.
+
+By Theorem~\ref{thm:code}, $A_{\mathrm{Golay}}$ is injective on $\mathcal{B}_2$. Since $|\mathcal{B}_2| = 1 + 2\cdot 11 + 4\binom{11}{2} = 1 + 22 + 220 = 243 = 3^5 = |\F_3^5|$, $A_{\mathrm{Golay}}$ maps $\mathcal{B}_2$ \emph{bijectively} onto $\F_3^5$, proving covering radius $2$ (as $|\mathcal{B}_1| = 23 < 243$) and $\dim_\Q V^2 = 243$.
+\end{proof}
+
+\begin{proposition}[Coordinate Optimality for Degree-$243$ Quadratic Recovery]\label{prop:min-coords}
+Let a rational cubic, restricted to the $n$-dimensional rational carrier of a nonrational zero ray, have an ordinary node there. Write $V$ for the normalized coordinate span and $D = [\Q(V):\Q]$. If $V^2 = \Q(V)$, then $D \le n(n-1)/2$. Consequently, quadratic recovery of a degree-$243$ field requires at least $n \ge 23$ coordinates, attained by Proposition~\ref{prop:golay}.
+\end{proposition}
+
+\begin{proof}
+Working in the $n$-dimensional carrier, the $n$ directional derivatives $D_b C$ ($b \in \Q^n$) vanish at the node and are linearly independent: $D_b C = 0$ implies $\Hess C(d)b = 0$, hence $b \in \R d$ by ordinaryness, and thus $b = 0$ because the ray is nonrational. Quadratic evaluation therefore has kernel of dimension at least $n$, so $D = \dim_\Q V^2 \le \binom{n+1}{2} - n = n(n-1)/2$. For $n = 22$ this gives $231 < 243$, while $n = 23$ gives $253 \ge 243$.
+\end{proof}
+
+\subsection{Explicit Critical Obstruction at Minimum Distance \texorpdfstring{$3$}{3}}\label{sec:obstruction}
+
+Take base primes $(2, 5)$ and exponent matrix $A_{\mathrm{obs}} = \bigl(\begin{smallmatrix} 1&0&1 \\ 0&1&1 \end{smallmatrix}\bigr) \in \F_3^{2\times 3}$, giving $(m_1, m_2, m_3) = (2, 5, 10)$ and the weight-$3$ codeword $(1, 1, -1) \in \ker A_{\mathrm{obs}}$ ($\delta = 3 < 5$). Put $\theta_1 = 2^{-1/3}$, $\theta_2 = 5^{-1/3}$, $\theta_3 = \theta_1\theta_2 = 10^{-1/3}$, $X = (x, y_1, z_1, y_2, z_2, y_3, z_3)$, and
+\begin{equation}\label{eq:f-obs}
+  f_{\mathrm{obs}}(X) = N_2(x, y_1, z_1) + N_5(x, y_2, z_2) + N_{10}(x, y_3, z_3) + x y_3 - y_1 y_2 + \tfrac{1}{3} z_3.
+\end{equation}
+
+\begin{theorem}[Failure of Rational Block Alignment]\label{thm:obs-align}
+The cubic $f_{\mathrm{obs}}$ is bounded below on $\R_{\ge 0}^7$, with unique strictly positive leading zero ray $d = (1, \theta_1, \theta_1^2, \theta_2, \theta_2^2, \theta_3, \theta_3^2)$, positive definite transverse Hessian, $Q(d) = 0$, and zero transverse quadratic minimum along the critical line $a + \R d$, where
+\begin{equation}\label{eq:bad-center}
+  a = \left(0,\; \frac{2\theta_1^2\theta_2}{9},\; \frac{\theta_2}{18},\;
+      \frac{2\theta_1\theta_2^2}{9},\; \frac{\theta_1}{45},\;
+      -\frac{2\theta_3^2}{9},\; -\frac{1}{90}\right).
+\end{equation}
+Nevertheless, none of the three original triples $(x, y_i, z_i)$ can be aligned to $a + \R d$ by rational affine constants, and the critical line $a + \R d$ contains no rational point.
+\end{theorem}
+
+\begin{proof}
+Because $m_1 m_2 = m_3$ produces the cross-term resonance $\theta_1\theta_2 = \theta_3$, the quadratic form $Q = x y_3 - y_1 y_2$ vanishes at $d$. For each block with $\alpha_i = m_i^{1/3}$, the transverse Hessian on the chart $x = 0$ is
+\[
+  H_i(v, w) = 3\alpha_i^2 v^2 - 3 m_i v w + 3\alpha_i^4 w^2
+  = 3\left(\alpha_i v - \tfrac{1}{2}\alpha_i^2 w\right)^2 + \tfrac{9}{4}\alpha_i^4 w^2,
+\]
+which is strictly positive definite. Expanding $f_{\mathrm{obs}}(td + y)$ for $y_0 = 0$ yields the exact polynomial identity
+\begin{equation}\label{eq:exact-crit}
+  f_{\mathrm{obs}}(td + y)
+  = t\sum_{i=1}^3 H_i\big(y^{[i]} - a^{[i]}\big) + f_{\mathrm{obs}}(y),
+\end{equation}
+because the minimizing shifts $a^{[i]}$ satisfy $\sum_{i=1}^3 H_i(a^{[i]}) = \frac{1}{9}(\theta_1^2\theta_2^2 + \theta_2^2\theta_1^2 + \theta_3^2) = \frac{1}{3}\theta_3^2 = L(d)$, cancelling the linear term in $t$ identically. Thus the transverse minimum is zero and the critical line is $a + \R d$. Global lower boundedness on $\R_{\ge 0}^7$ follows from \eqref{eq:exact-crit}: outside a small cone $\|y\| \le \varepsilon t$ around $d$ the positive leading cubic dominates, while inside $\|y\| \le \varepsilon t$ (with $t \ge 0$) we split into two regimes. For $\|y\| \le 2\|a\|$, positive definiteness gives $t\sum_{i=1}^3 H_i(y^{[i]} - a^{[i]}) \ge 0$ while $|f_{\mathrm{obs}}(y)| \le C_3$ on this compact ball, so $f_{\mathrm{obs}}(td+y) \ge -C_3$. For $2\|a\| \le \|y\| \le \varepsilon t$, we have $\|y - a\| \ge \frac{1}{2}\|y\|$, so positive definiteness yields $t\sum_{i=1}^3 H_i(y^{[i]} - a^{[i]}) \ge c t \|y - a\|^2 \ge \frac{c}{4} t \|y\|^2$, which absorbs $|f_{\mathrm{obs}}(y)| \le C_2 \|y\|^3 \le C_2 \varepsilon t \|y\|^2$ once $\varepsilon < c/(4 C_2)$.
+
+If block $1$ admitted rational affine constants $(b_0, b_1) \in \Q^2$, then $2\theta_1^2\theta_2/9 = b_1 - \theta_1 b_0$, giving $\theta_2 = \frac{9}{2}(b_1\alpha_1^2 - b_0\alpha_1) \in \Q(\alpha_1)$ and hence $\alpha_2 = 5\theta_2^2 \in \Q(\alpha_1)$, contradicting Lemma~\ref{lem:cbrt-disjoint}(ii) for $(p,\ell) = (2,5)$. Block~$2$ fails symmetrically via $(p,\ell) = (5,2)$. For block~$3$, rationality of $-1/90 = b_2 - \theta_3^2 b_0$ forces $b_0 = 0$ (since $100(\theta_3^2)^3 = 1$ implies $\theta_3^2 \notin \Q$ via $v_2(100) = 2 \not\equiv 0 \pmod{3}$), leaving $-2\theta_3^2/9 = b_1 \in \Q$, a contradiction. Finally, any rational point $a + t d \in \Q^7$ has $t = q_0 \in \Q$ (from coordinate $0$) and $2\theta_1^2\theta_2/9 + q_0\theta_1 = q_1 \in \Q$, reducing to block~$1$ with $(b_0, b_1) = (q_0, q_1)$.
+\end{proof}
+
+\begin{theorem}[Failure of Every Affine-Linear Embedding Budget]\label{thm:fourier-obstruction}
+Let $L_0 = \Q(\theta_1, \theta_2, \omega)$ ($\omega^2 + \omega + 1 = 0$) be the normal closure of $K$, with the nine embeddings of $K$ indexed by $G = \F_3^2$ via $\sigma_g(\theta_1) = \omega^{g_1}\theta_1$, $\sigma_g(\theta_2) = \omega^{g_2}\theta_2$. For the critical line $(d,a)$ of \eqref{eq:bad-center}, there exists no nonzero affine functional $\Lambda(X) = \ell \cdot X + b$ over $L_0$ and subsets $J \subseteq I \subseteq G$ with $\ell\cdot \sigma_g(d) = 0$ ($g \in I$) and $\Lambda(\sigma_g(a)) = 0$ ($g \in J$) satisfying the negative-norm-exponent budget
+\begin{equation}\label{eq:budget-H}
+  2(9 - |I|) < |J|.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Index the seven coordinates of $d$ by $\mathcal{S} = \{00, 10, 20, 01, 02, 11, 22\} \subset G$, so $d_s = \theta_1^{s_1}\theta_2^{s_2}$ and $a_s = \kappa \mu_s d_s$ where $\kappa = \theta_1\theta_2/9$ and $(\mu_{00}, \mu_{10}, \mu_{20}, \mu_{01}, \mu_{02}, \mu_{11}, \mu_{22}) = (0, 2, 1, 2, 1, -2, -1)$. With $\chi_s(g) = \omega^{s_1 g_1 + s_2 g_2}$ and $v_s = \ell_s d_s$, the slope function $S(g) = \sum_{s \in \mathcal{S}} v_s \chi_s(g)$ is nonzero and has vanishing Fourier coefficients at $12$ and $21$.
+
+If $|I| \le 6$, then $|J| \le |I| \le 6 \le 2(9 - |I|)$, so \eqref{eq:budget-H} already fails. A nonzero function on $G$ cannot have $1$-point support (its Fourier transform would be everywhere nonzero). If $S$ has $2$-point support $\{i, j\}$ ($|I| = 7$) with nonzero values $A, B$, vanishing at characters $12$ and $21$ gives $A\chi_{-12}(i) + B\chi_{-12}(j) = 0$ and $A\chi_{-21}(i) + B\chi_{-21}(j) = 0$, forcing $i - j \in \{11, 22\}$ and $B = -A$. Up to translation on $G$ and a nonzero scalar, $S = \delta_{00} - \delta_{11}$. Setting $U(g) = \frac{1}{9}\sum_{s \in \mathcal{S}} \mu_s \chi_s(g)$, Fourier inversion expresses the center evaluation before adding $b$ (divided by $\kappa$) as $H(g) = \chi_{11}(g)(U(g) - U(g - 11))$. Direct evaluation using $\omega^2 + \omega + 1 = 0$ gives the exact values on the seven zeros of $S$:
+\[
+  H(01) = H(10) = 0, \qquad
+  H(02) = H(20) = \omega^2, \qquad
+  H(12) = H(21) = -1, \qquad
+  H(22) = \frac{\omega + 2}{3}.
+\]
+The value multiplicities on $I$ are $(2, 2, 2, 1)$, invariant under translation and swapping of the two support points. Adding a single constant $b/\kappa$ can annihilate at most $|J| \le 2$ values, whereas \eqref{eq:budget-H} for $|I| = 7$ requires $|J| \ge 5$.
+\end{proof}
+
+% ==============================================================================
+\section{Formal Verification in Lean~4.36.0}\label{sec:lean}
+% ==============================================================================
+
+The standalone Lean~4.36.0 + Mathlib~v4.36.0 library \nolinkurl{Lean/CubicSepticRankRays.lean} (accompanied by \nolinkurl{Lean/Audit.lean}, \nolinkurl{Lean/AXIOM-AUDIT.txt}, and \nolinkurl{scripts/verify.sh}) machine-checks 54 audited declarations across all three pillars with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. Specifically:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{Unconditionally proved in Lean:} the exterior-minor exponent ratios ($42/5, 22/5$ for $j \ge 2$), the shifted-tube subspace exponent bounds and $(14/3, 10/3)$ specialization (Lemma~\ref{lem:subspace-exp}), height compression (Lemma~\ref{lem:compression}), the moving-objective budget exponent conversion, Proposition~\ref{prop:branch-decomp}'s polar trilinear annihilation $B(W, W, V) = 0$ for any locally nonnegative cubic form around a singular direction $d_0$, pure-cubic norm-form algebra and cubic field disjointness (Lemma~\ref{lem:cbrt-disjoint}), the rank-$\le 9$ block dichotomy and aggregation lemmas (Lemmas~\ref{lem:rank9-dichotomy}--\ref{lem:stabilization}), the exact cubic norms $N_2(1,1,1)=1$ and $N_3(4,3,2)=1$, nonvanishing of $B_1^3 - 2 C_1^3$, the rational elimination identity $\alpha_2 = (B_1^2 u - C_1 v)/(B_1^3 - 2 C_1^3)$, and unconditional irrationality of $\log U/\log V$ (Proposition~\ref{prop:log-irrational}), Dirichlet approximation, real-factorization coordinate asymptotics for norm-one cubic units, the genuine non-proxy 10-dimensional integer-lattice $\log\log H$ peak theorem on actual integer triples of $U^n$ and $V^m$ (\nolinkurl{rank_ten_integer_unit_loglog_peaks}) alongside the exponential-proxy version, abstract impossibility of a two-sided logarithmic power law, the ternary distance-$5$ equivalence and $|\mathcal{B}_2|$ cardinality (Theorem~\ref{thm:code}), the purely algebraic verification of $\delta = 5$ and covering radius $2$ for the $5\times 11$ Ternary Golay matrix together with $n \ge 23$ (Propositions~\ref{prop:golay}--\ref{prop:min-coords}), and the distance-$3$ obstruction $f_{\mathrm{obs}}$ critical identity and failure of rational block alignment (Theorem~\ref{thm:obs-align}).
+  \item \textbf{Parameterized in Lean:} Pillar~1's dimension descent (\nolinkurl{uniform_shifted_last_height_on_space}, \nolinkurl{septic_uniform_shifted_last_height}) is proved over the abstract typed hypothesis structure \nolinkurl{EffectiveSubspaceDescent} (packaging the effective Subspace step with $T \le C B^{1/\beta}$ bounds); and Baker--W\"ustholz index separation uses the typed hypothesis \nolinkurl{BakerWustholzMeasure}.
+  \item \textbf{Paper-only (not formalized in Lean):} the geometric exterior-minor derivation (Proposition~\ref{prop:exterior} and the $j=1$ curve bound), the Vojta-to-Subspace deduction (Theorem~\ref{thm:real-subspace} and Section~\ref{sec:subspace-proof}), the remaining branch decomposition and full branch-counting proof of Theorem~\ref{thm:main-rank}(a) (Proposition~\ref{prop:branch-decomp} and Section~\ref{sec:rank}), the Baker--W\"ustholz logarithmic-average integration in Theorem~\ref{thm:main-rank}(b), the exact logarithmic distribution and extremal peak law of Appendix~\ref{app:peaks}, the height and complexity bounds of Corollary~\ref{cor:dependent-opt}, and the normal-closure Fourier obstruction of Theorem~\ref{thm:fourier-obstruction}.
+\end{itemize}
+Full standalone verification---checking \texttt{SHA256SUMS}, building \texttt{Lean/CubicSepticRankRays.lean}, running \texttt{Lean/Audit.lean}, and comparing the output against \texttt{Lean/AXIOM-AUDIT.txt}---is reproduced by running \nolinkurl{bash scripts/verify.sh}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Verified Lean~4.36.0 Declaration (\texttt{CubicSepticRankRays.*})} \\
+\midrule
+Prop.~\ref{prop:exterior} \& Cor.~\ref{cor:exterior-cutoff} ($j \ge 2$ ratios $42/5, 22/5$) & \nolinkurl{exterior_minor_pos}, \nolinkurl{exterior_minor_exponents_at_two}, \nolinkurl{exterior_minor_eq_at_two} \\
+Lemma~\ref{lem:subspace-exp} (Subspace exponents \& $14/3, 10/3$) & \nolinkurl{septic_proper_subspace_exp}, \nolinkurl{septic_full_space_exp}, \nolinkurl{septic_sharp_exponents}, \nolinkurl{general_subspace_exponent_bounds} \\
+Lemma~\ref{lem:compression} (Height compression $\gamma > 0$) & \nolinkurl{shifted_tube_height_compression} \\
+Theorem~\ref{thm:main-septic} (Abstract descent shell \& budget) & \nolinkurl{uniform_shifted_last_height_on_space}, \nolinkurl{septic_uniform_shifted_last_height}, \nolinkurl{septic_moving_objective_budget} \\
+Prop.~\ref{prop:branch-decomp} (Polar annihilation $B(W,W,V)=0$) & \nolinkurl{SymmetricTrilinearForm.cubic_add}, \nolinkurl{cubic_add_smul}, \nolinkurl{cubic_expand_three}, \nolinkurl{local_nonneg_cubic_grad_hessian}, \nolinkurl{polar_trilinear_annihilation_diag}, \nolinkurl{polar_trilinear_annihilation} \\
+Lemma~\ref{lem:rank9-dichotomy} (Rank-$\le 9$ block dichotomy) & \nolinkurl{rank_nine_block_bound} \\
+Lemma~\ref{lem:stabilization} (Series \& lexicographic stabilization) & \nolinkurl{geom_times_poly_sum_bound}, \nolinkurl{power_law_aggregation} \\
+Norm form factorization \& Lemma~\ref{lem:cbrt-disjoint} & \nolinkurl{normForm_factorization}, \nolinkurl{normForm_nonneg}, \nolinkurl{normForm_eq_zero_iff}, \nolinkurl{int_normForm_eq_zero_iff}, \nolinkurl{cbrt_basis_linIndep}, \nolinkurl{cbrt_not_in_cbrt_field} \\
+Prop.~\ref{prop:log-irrational} (Elimination \& $\log U/\log V \notin \Q$) & \nolinkurl{unitU_norm_and_gt_one}, \nolinkurl{unitV_norm_and_gt_one}, \nolinkurl{int_cube_sub_two_cube_ne_zero}, \nolinkurl{cbrt2_rational_elimination_identity}, \nolinkurl{log_unit_ratio_irrational} \\
+Theorem~\ref{thm:main-rank}(b) (Non-proxy peaks, spacing, no law) & \nolinkurl{dirichlet_infinitely_many}, \nolinkurl{baker_wustholz_index_separation}, \nolinkurl{no_logarithmic_power_law}, \nolinkurl{rank_ten_counterexample_structure}, \nolinkurl{rank_ten_unconditional_loglog_peaks}, \nolinkurl{pure_cubic_unit_coord_approx}, \nolinkurl{rank_ten_integer_unit_loglog_peaks} \\
+Theorem~\ref{thm:code} (Distance-5 equivalence \& $|\mathcal{B}_2|$) & \nolinkurl{pure_cubic_polars_vanish}, \nolinkurl{injOn_ball_iff_minDist}, \nolinkurl{minDist_ge_five_iff_ball2_inj}, \nolinkurl{card_hammingBall_two} \\
+Prop.~\ref{prop:golay} \& \ref{prop:min-coords} (Golay 11-block $\delta=5$, $\rho=2$) & \nolinkurl{D_conf_sq_and_symm}, \nolinkurl{extended_golay_wt_dvd3}, \nolinkurl{extended_golay_minDist_six}, \nolinkurl{golay_minDist_five}, \nolinkurl{golay_exact_weight_five}, \nolinkurl{golay_bijective_on_ball2}, \nolinkurl{golay_explicit_radicands}, \nolinkurl{quadratic_recovery_coord_lower_bound} \\
+Theorem~\ref{thm:obs-align} (Obstruction $f_{\mathrm{obs}}$, no alignment) & \nolinkurl{obs_codeword_weight_three}, \nolinkurl{transverseHess_pos_def}, \nolinkurl{obs_exact_critical_identity}, \nolinkurl{obs_no_rational_block_alignment} \\
+\bottomrule
+\end{tabularx}
+\caption{Crosswalk between numbered results in this paper and verified Lean~4.36.0 declarations in \texttt{Lean/CubicSepticRankRays.lean}. All 54 audited declarations pass standalone \texttt{lake build} and \texttt{Lean/Audit.lean}, depending only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (see \texttt{Lean/AXIOM-AUDIT.txt}).}
+\end{table}
+
+\appendix
+% ==============================================================================
+\section{Exact Logarithmic Distribution and Extremal Law of the Rank-Ten Peaks}\label{app:peaks}
+% ==============================================================================
+
+In this appendix we refine Theorem~\ref{thm:main-rank}(b) and its $\ell$-block amplification to an exact limiting probability law under logarithmic measure, an exact extremal peak constant, and an exact tail asymptotic with its periodic factor. All arguments in this appendix are unconditional and written in full here (they rely on Baker--W\"ustholz \cite{BakerWustholz1993} and are not part of the Lean formalization).
+
+\subsection{Setup and Main Statements}
+
+Let $U = 1 + 2^{1/3} + 4^{1/3}$ and $V = 4 + 3\cdot 3^{1/3} + 2\cdot 9^{1/3}$ be the units of Proposition~\ref{prop:log-irrational}, and set
+\[
+  a = \log U, \qquad b = \log V, \qquad \alpha = \frac{a}{b},
+  \qquad
+  \omega = \limsup_{n\to\infty} \frac{-\log\|n\alpha\|_{\R/\Z}}{\log n}.
+\]
+Thus $\omega + 1$ is the irrationality exponent of $\alpha$; by continued fractions and Baker--W\"ustholz \cite{BakerWustholz1993}, we have $\omega \in [1, \infty)$ (its exact numerical value remains open).
+
+Fix an integer $\ell \ge 1$ and let $N_\ell(H)$ count the minimizers inside the origin sup-norm box $B(0, H)$ of the rational cubic obtained by taking one pure-cubic norm block of type $2$, one block of type $3$, and $\ell$ further blocks of type $2$, with nonnegative integral coordinates and constant coefficients $X, Y, Z_1, \dots, Z_\ell \ge 1$, minimizing the sum of the $\ell + 2$ norms subject to
+\[
+  2Y \ge X, \qquad |X - Y| \le Z_i \le X \quad (1 \le i \le \ell), \qquad 0 \le j \le X,
+\]
+where $j$ is one further integer variable. For $\ell = 1$ this is the rank-$10$ instance of Theorem~\ref{thm:main-rank}(b); in general, strict feasibility gives recession rank $7 + 3\ell$. For $u \in [-1/2, 1/2)$ (taken modulo $1$), define
+\begin{gather*}
+  r(u) = e^{-bu}, \qquad \tau(u) = \max(0, -bu),\\
+  K(u) = \mathbf{1}_{\{1/2 < r(u) < 2\}}
+         \left(1 + \left\lfloor \frac{-\log|1 - r(u)|}{a} \right\rfloor\right)
+  \quad (u \ne 0),
+\end{gather*}
+with the convention $K(0) = 0$ (which discards the fictitious zeroth term in a two-sided expansion and does not affect integrals).
+
+\begin{theorem}[Limiting Logarithmic Distribution]\label{thm:app-dist}
+For every $\ell \ge 1$, the normalized counts $N_\ell(H)/H$ converge in distribution under logarithmic measure $\dd H / H$ to an absolutely continuous probability law $\mathcal{D}_\ell$. Convergence holds for every positive moment, and for bounded Lipschitz tests on $1 \le H \le e^L$ the error is $O(L^{-c})$ for a constant $c > 0$ depending only on $U$ and $V$ (with implied constants depending on $\ell$ and the test). The mean of $\mathcal{D}_\ell$ is
+\begin{equation}\label{eq:app-mean}
+  \mathbb{E}_{\mathcal{D}_\ell}[P]
+  = \frac{1}{a}\int_{-1/2}^{1/2} K(u)^\ell e^{-\tau(u)}\,\dd u
+  = \frac{1}{ab}\sum_{j=1}^{\infty}\bigl(j^\ell - (j-1)^\ell\bigr)
+    \left(-\log\bigl(1 - \min(U^{1-j}, \tfrac{1}{2})\bigr) + \frac{U^{1-j}}{1 + U^{1-j}}\right).
+\end{equation}
+For $\ell = 1$, this mean equals approximately $0.5529514987$.
+\end{theorem}
+
+\begin{theorem}[Extremal Radii and Accumulation Set]\label{thm:app-extremal}
+Set $c_\ell = \operatorname{ess\,inf} \mathcal{D}_\ell$. Then $0 < c_\ell < \infty$, the complete set of finite accumulation points of $N_\ell(H)/H$ as $H \to \infty$ is $[c_\ell, \infty)$ (also along integer radii $H \in \Z_{\ge 1}$), and
+\begin{equation}\label{eq:app-limsup}
+  \limsup_{H\to\infty} \frac{N_\ell(H)}{H(\log\log H)^\ell} = \left(\frac{\omega}{a}\right)^\ell.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact Tail with Periodic Factor]\label{thm:app-tail}
+Put
+\[
+  A_* = \sum_{j=1}^{\infty} U^{-j} K(-j\alpha)^\ell,
+  \qquad y = (x - A_*)^{1/\ell},
+  \qquad d = \lfloor y \rfloor + 1 - y,
+  \qquad q = U^{-1}.
+\]
+As $x \to \infty$, uniformly across integer values of $y$,
+\begin{equation}\label{eq:app-tail-exact}
+  \Pr_{\mathcal{D}_\ell}(P > x)
+  = \frac{2(U - 1)\ell}{ab}\,\frac{e^{-ay}}{y}\,
+    e^{-ad}\left(\frac{d}{1 - q} + \frac{q}{(1 - q)^2}\right)
+    \bigl(1 + O(1/y)\bigr).
+\end{equation}
+The periodic factor in $d \in (0, 1]$ agrees at $d = 0$ and $d = 1$, stays bounded away from zero, and is nonconstant in between.
+\end{theorem}
+
+\subsection{Units, Moving Cutoffs, and Pointwise Expansion}
+
+We first verify that $U$ and $V$ generate the full positive unit progressions of $\Z[\sqrt[3]{2}]$ and $\Z[\sqrt[3]{3}]$. Every norm block takes a positive integer value on feasible inputs, and the minimum $\ell + 2$ is attained at the identities, so only norm-one units with nonnegative integral coordinates occur. For a positive unit of real value $R \ge 1$ in $\Z[\sqrt[3]{d}]$ ($d \in \{2, 3\}$), its complex conjugate pair has modulus $R^{-1/2}$; Fourier inversion on the three embeddings gives, for each power-basis coefficient $c_i$ ($i = 0, 1, 2$),
+\begin{equation}\label{eq:app-fourier}
+  \bigl|3 c_i d^{i/3} - R\bigr| \le 2 R^{-1/2}.
+\end{equation}
+Necessarily $c_0 \ge 1$ (since $c_0 = 0$ makes the norm divisible by $d$), and conversely any feasible unit has $R \ge 1$. For $1 \le R \le U$ ($d = 2$) and $1 \le R \le V$ ($d = 3$), convexity of $R + 2R^{-1/2}$ yields coefficient upper bounds $(1, 1, 1)$ and $(4, 3, 2)$ respectively; direct substitution into $c_0^3 + d c_1^3 + d^2 c_2^3 - 3d c_0 c_1 c_2 = 1$ leaves only $(1, 0, 0)$ and the displayed endpoint in each box. Dividing any unit with $R \ge 1$ by the largest power below it shows that $\{U^n : n \ge 0\}$ and $\{V^m : m \ge 0\}$ are the complete lists of feasible units, and $\alpha = a/b \notin \Q$ by Proposition~\ref{prop:log-irrational}.
+
+Let $X_n$ and $Y_m$ denote the constant coefficients of $U^n$ and $V^m$ ($n, m \ge 0$). Then $X_0 = X_1 = 1$, $X_{n+1} > X_n$ for $n \ge 1$, and by \eqref{eq:app-fourier} the constant coefficient is the largest coordinate of each power for all sufficiently large exponents. Set
+\[
+  m(n) = \lfloor n\alpha + \tfrac{1}{2} \rfloor,
+  \qquad u_n = n\alpha - m(n) \in [-\tfrac{1}{2}, \tfrac{1}{2}),
+  \qquad h_n = \max\bigl(X_n, Y_{m(n)}\bigr).
+\]
+We claim that for every sufficiently large $n$, the contribution of index $n$ to $N_\ell(H)$ is exactly
+\begin{equation}\label{eq:app-layer}
+  (X_n + 1)\, K(u_n)^\ell\, \mathbf{1}_{\{H \ge h_n\}}.
+\end{equation}
+Indeed, feasibility requires $X_n/2 \le Y_m \le 2 X_n$. Since $b = \log V > 2\log 2$, \eqref{eq:app-fourier} forces $m = m(n)$ for large $n$. In each of the $\ell$ extra blocks, candidate exponents have the form $k = n - j$ ($0 \le j \le n$) subject to $X_{n-j} \ge |X_n - Y_m|$. By Baker--W\"ustholz \cite{BakerWustholz1993}, $|1 - r(u_n)| \gg n^{-A}$ for a fixed $A \ge 1$, so only $j = O(\log n)$ can pass either the integer test or the leading-term test. In this range,
+\[
+  \frac{Y_m}{X_n} = r(u_n) + O(e^{-an}),
+  \qquad
+  \frac{X_{n-j}}{X_n} = U^{-j} + O(e^{-an}).
+\]
+Applying Baker--W\"ustholz to the linear form $mb - na - \log\lambda$ with $\lambda \in \{1/2, 2, 1 \pm U^{-j}\}$ (bounded degree, logarithmic height $h(\lambda) = O(1 + j) = O(\log n)$) shows that every comparison has gap at least $\exp(-C(1 + \log n)^2)$—equality would place $V^m \in \Q(\sqrt[3]{2}) \cap \Q(\sqrt[3]{3}) = \Q$ by Lemma~\ref{lem:cbrt-disjoint}, impossible for $m \ge 1$. Because this gap far exceeds $O(e^{-an})$, every integer comparison coincides with the leading-term comparison, leaving exactly $K(u_n)$ choices per block; for large $n$ all nonconstant coordinates already fit inside $h_n$, proving \eqref{eq:app-layer}.
+
+Define
+\[
+  k(u) = K(u)^\ell, \qquad A(u) = \sum_{j=1}^{\infty} U^{-j} k(u - j\alpha),
+  \qquad \bar{k} = \int_{\R/\Z} k(u)\,\dd u.
+\]
+The series for $A$ converges in every finite $L^p(\R/\Z)$ and pointwise at every $u_n$ ($n \in \Z$), since $K(u_j) \ll 1 + \log(1 + |j|)$ by Baker--W\"ustholz. Moreover, since $\|j\alpha\|_{\R/\Z} \gg j^{-A_1}$ ($A_1 \ge 1$), the Erd\H{o}s--Tur\'an inequality (truncating at $\lfloor n^{1/(A_1+1)} \rfloor$) gives discrepancy $O(n^{-\delta})$ for the rotation $\{u_i\}_{i=1}^n$ with some $\delta > 0$. For any integer $p \ge 1$, capping $K$ at $B\log(2n)$ (with $B$ large enough to be exact at all $u_i$, $|i| \le 2n$) produces a function of total variation $O_p((B\log(2n))^p)$ (by monotonicity on each side of $0$) whose integral differs from the uncapped integral by $O_p(n^{-2})$ (by the exponential tail of $K$). Koksma's bounded-variation inequality then gives
+\[
+  \sum_{i=1}^n k(u_i)^p = n\int_{\R/\Z} k(u)^p\,\dd u + O_p(n^{1-c}),
+  \qquad c = \delta/2.
+\]
+Because $U > 2$ and every admitted $Y_m \le 2 X_i$, every layer $i < n$ is already active at $H \ge X_n$. Summing \eqref{eq:app-layer} using \eqref{eq:app-fourier} (absorbing the summable $O(e^{-an})$ errors and extending $A$ into negative indices at $O(1)$ cost after multiplying by $U^n$) yields, uniformly over $X_n \le H < X_{n+1}$ (including all jumps) for sufficiently large $n$,
+\begin{equation}\label{eq:app-pointwise}
+  N_\ell(H) = \frac{U^n}{3}\Bigl(A(u_n) + \mathbf{1}_{\{H \ge h_n\}} k(u_n)\Bigr)
+              + n\bar{k} + O(n^{1-c}).
+\end{equation}
+
+\subsection{Proofs of Theorems~\ref{thm:app-dist}, \ref{thm:app-extremal}, and \ref{thm:app-tail}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-dist}]
+Let $u$ be uniform on $\R/\Z$ and $t$ independent uniform on $[0, a)$, and define
+\begin{equation}\label{eq:app-profile}
+  P(u, t) = e^{-t}\Bigl(A(u) + \mathbf{1}_{\{t \ge \tau(u)\}} k(u)\Bigr).
+\end{equation}
+All nonzero jumps occur at $\tau(u) \in [0, \log 2]$ with $\log 2 < a = \log U$. Let $\mathcal{D}_\ell$ be the law of $P(u, t)$. For any bounded Lipschitz function $\Phi$, comparing the logarithmic-time integral of $\Phi(N_\ell(H)/H)$ on $[1, e^L]$ with the sum over ideal intervals $\log H = na - \log 3 + t$ ($t \in [0, a)$) of $\Phi(P(u_n, t))$ incurs a bounded total error: left endpoints and active jump times differ from their ideal positions by $O(e^{-an})$ by \eqref{eq:app-fourier}, away from those discrepancies the normalized value differs by $O(n e^{-an})$ by \eqref{eq:app-pointwise}, and the two boundary intervals have bounded length.
+
+To compare the sample average over $1 \le n \le N$ with the circle integral of $\Phi(P(u, t))$, truncate the series for $A$ at $J = \lfloor B_1 \log(2N) \rfloor$ and cap $K$ at $B \log(2N)$. For large $B_1, B$, the discarded tail and cap change both the circle mean and the sample points by $O(N^{-2})$. At each fixed $t$, the truncated expression has total variation $O((\log(2N))^\ell)$ in $u$ (summable weights $U^{-j}$ and a bounded number of indicator cuts), so composing with $\Phi$ multiplies the variation by its Lipschitz constant. Applying the discrepancy bound $O(N^{-\delta})$, integrating over $t \in [0, a)$, and dividing by $L \asymp N$ yields the convergence rate $O(L^{-c})$.
+
+For every integer $p \ge 1$, the sample averages of $P(u_n, t)^p$ are uniformly bounded in $N$ and $t$ by the moment-discrepancy estimates for $k^p$ and geometric decay of $U^{-j}$, and \eqref{eq:app-pointwise} transfers this uniform $L^p$ bound to $N_\ell(H)/H$. Uniform integrability from a strictly larger integer moment gives convergence of every positive moment. Integrating \eqref{eq:app-profile} using $\int A = \bar{k}/(U - 1)$ cancels the two $\bar{k}/(aU)$ terms and gives the integral in \eqref{eq:app-mean}; expanding $K^\ell = \sum_{j\ge 1}(j^\ell - (j-1)^\ell)\mathbf{1}_{\{K \ge j\}}$ and substituting $r = e^{-bu}$ ($\dd u = -\dd r/(br)$) on each side of $r = 1$ gives the series in \eqref{eq:app-mean}.
+
+Finally, set $B(u) = e^{-\tau(u)} A(u)$ and $J(u) = e^{-\tau(u)} k(u)$. Changing variables from $t$ to $x = P(u, t)$ along the two decreasing exponential arcs—from $A(u)$ down to $B(u)$ and from $B(u) + J(u)$ down to $A(u + \alpha) = (A(u) + k(u))/U$—cancels the boundary endpoints $A(u)$ and $A(u + \alpha)$ by translation invariance of circle measure, showing that $\mathcal{D}_\ell$ is absolutely continuous with density (almost everywhere on $x > 0$)
+\begin{equation}\label{eq:app-density}
+  f_\ell(x) = \frac{1}{ax}\int_{\R/\Z} \mathbf{1}_{\{B(u) < x < B(u) + J(u)\}}\,\dd u.
+\end{equation}
+Integrating \eqref{eq:app-density} over $(x, \infty)$ yields the tail identity
+\begin{equation}\label{eq:app-tail-id}
+  \Pr_{\mathcal{D}_\ell}(P > x)
+  = \frac{1}{a}\int_{\R/\Z}\left(\log^+\frac{B(u) + J(u)}{x} - \log^+\frac{B(u)}{x}\right)\dd u,
+  \qquad \log^+ v = \max(0, \log v).
+\end{equation}
+Moreover, by compactness of $\R/\Z$ and irrationality of $\alpha$, every backward orbit $\{u - j\alpha\}_{j \ge 1}$ enters the open set $\{K \ge 1\}$ within a fixed bounded number of steps, so $B(u)$ is bounded away from $0$ uniformly in $u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-extremal}]
+Divide \eqref{eq:app-pointwise} by $H(\log\log H)^\ell$, noting $\log\log H = \log n + O(1)$ and $U^n/(3H) \le 1 + o(1)$. For any fixed $D \ge 1$, among $u_n, u_{n-1}, \dots, u_{n-D}$ at most one can lie closer to $0$ than half the minimum spacing of the first $D + 1$ rotation multiples, so all other $K$-values among those $D + 1$ terms are bounded in terms of $D$. As $u \to 0$ through nonzero values, $K(u) = a^{-1}\log(1/|u|) + O(1)$, so the first $D + 1$ terms contribute at most $(\omega/a)^\ell$ to the $\limsup$, while the tail $j > D$ contributes $O(U^{-D})$ by the Baker--W\"ustholz bound $K(u_{n-j}) \ll 1 + \log(1 + |n - j|)$. Letting $D \to \infty$ gives the upper bound in \eqref{eq:app-limsup}. Conversely, along a subsequence of $n$ realizing $\omega$ and taking $H = h_n$, we have $3 h_n / U^n \to 1$ and the single term $k(u_n)$ attains $(\omega/a)^\ell$.
+
+The limiting law gives $\liminf_{H\to\infty} N_\ell(H)/H \le c_\ell$, with $0 < c_\ell < \infty$ from the uniform lower bound on $B(u)$ and finiteness of the first moment. For the reverse inequality, fix any large $n$ and $X_n \le H < X_{n+1}$, and put $\eta = \exp(-\sqrt{n})$. Because the Baker--W\"ustholz threshold gaps in the proof of \eqref{eq:app-layer} are $\gg \exp(-C(1 + \log n)^2) \gg \eta$ (and only $O(\log n)$ thresholds matter at each earlier exponent, while the cut at $1/2$ lies in the interior of $\{K = 0\}$), all values $K(u - j\alpha)$ for $0 \le j \le n/2$ stay constant on the phase interval $|u - u_n| < \eta$. One can choose a positive-length interval of times $t \in [0, a)$ within $O(\eta)$ of $\log(3H) - na$ so that the current term in \eqref{eq:app-profile} does not exceed its counterpart in \eqref{eq:app-pointwise} for all phases in this interval: the only constraint is an active jump still to come ($Y_{m(n)} > X_n$), where $\tau(u_n) \gg n^{-A_1}$ and the ideal elapsed time is at most $\tau(u_n) + O(e^{-an})$, allowing a backward shift of $O(\eta)$ inside $[0, a)$ (clamping at the endpoints by \eqref{eq:app-fourier}). For the tail $j > n/2$, the $L^1$ mean over $|u - u_n| < \eta$ is $O(U^{-n/2}/\eta) = o(1)$, so it is $o(1)$ on a positive-measure subset; multiplying by $e^{-t}$ changes the retained sum by $O(\eta(1 + \log n)^\ell) = o(1)$. Hence $P(u, t) \le N_\ell(H)/H + o(1)$ on a set of positive measure, uniformly in $H$, proving $\liminf_{H\to\infty} N_\ell(H)/H \ge c_\ell$.
+
+Finally, by \eqref{eq:app-pointwise} and integrality of $h_n$, the integer-radius sequence $\{N_\ell(H)/H\}_{H \in \Z_{\ge 1}}$ is unbounded and shares the same $\liminf = c_\ell$. By monotonicity of $N_\ell$, every downward step from $H - 1$ to $H$ has size at most $N_\ell(H - 1)/(H(H - 1)) = O((\log\log H)^\ell / H) \to 0$. Crossing any fixed level $y > c_\ell$ downward infinitely often forces $y$ to be an accumulation point, so the finite accumulation set is $[c_\ell, \infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-tail}]
+Write $s = x^{1/\ell}$. For every integer $j \ge 2$, since $U > 2$ and $b > 2\log 2$, the condition $K(u) \ge j$ is equivalent (away from $u = 0$) to $1 - U^{1-j} \le e^{-bu} \le 1 + U^{1-j}$, which has exact measure
+\[
+  \Pr(K \ge j) = \frac{1}{b}\log\frac{1 + U^{1-j}}{1 - U^{1-j}},
+  \qquad
+  \Pr(K = j) = \frac{2(U - 1)}{b}\,e^{-aj} + O(e^{-3aj}).
+\]
+Choose $\sigma > 1$ close enough to $1$ that $\lambda := \sigma^\ell/(U^{3/4} - 1) < 1$. If $K(u - j\alpha) \le \sigma s U^{j/(4\ell)}$ for all $j \ge 1$, then $A(u) \le \lambda x$; a union bound from the exact measure gives $\Pr(A > \lambda x) = O(e^{-(a+\epsilon)s})$ for some $\epsilon > 0$. Pick $c_0 > 0$ with $\lambda + (c_0/a)^\ell < 1$. Outside the interval $I = \{|u| < e^{-c_0 s}\}$, we have $K(u) \le c_0 s / a + O(1)$, so by H\"older's inequality with a sufficiently large moment both terms of \eqref{eq:app-tail-id} contribute $O(e^{-(a+\epsilon')s})$ outside $I$ (and the second term is negligible on the entire circle).
+
+On $I$, the first $\lfloor s^2 \rfloor$ terms of $A(u)$ agree identically with those of $A_* = A(0)$ for all sufficiently large $s$: the same Baker--W\"ustholz estimates as in \eqref{eq:app-layer} (now at negative indices $-j$, $1 \le j \le s^2$) separate every threshold $1/2$, $2$, $1 \pm U^{-h}$, and $0$ by $\gg \exp(-C(1 + \log s)^2) \gg e^{-c_0 s}$ (when the nearest second exponent is $0$, the negative first index gives ratio at least $U > 2$, and the cut at $1/2$ lies in the interior of $\{K = 0\}$). The integrated absolute error from replacing the remaining tail $j > s^2$ of $A(u)$ by that of $A_*$ is $O(e^{-as^2/2})$, and $v \mapsto \log^+(v/x)$ is $(1/x)$-Lipschitz on $(0, \infty)$. After replacing $A(u)$ by $A_*$, a positive integrand requires $K(u) > y = (x - A_*)^{1/\ell} = s - O(1)$, which forces $|u| \ll e^{-as}$; hence removing $e^{-\tau(u)}$ costs $O(e^{-2as})$ in the integral, and extending back from $I$ to $\R/\Z$ yields via \eqref{eq:app-tail-id}
+\[
+  \Pr_{\mathcal{D}_\ell}(P > x)
+  = \frac{2(U - 1)}{ab}\sum_{j > y} e^{-aj}\log\frac{j^\ell + A_*}{y^\ell + A_*}
+    + O\bigl(e^{-(a+\epsilon'')s}\bigr)
+\]
+for a fixed $\epsilon'' > 0$. Writing $j = y + d + i$ ($i \ge 0$, $d = \lfloor y \rfloor + 1 - y \in (0, 1]$), bounding the first two derivatives of $\log((t^\ell + A_*)/(y^\ell + A_*))$ on $[y, \infty)$ gives $\log\frac{(y+d+i)^\ell + A_*}{y^\ell + A_*} = \frac{\ell(d+i)}{y} + O((1 + i)^2/y^2)$ uniformly. Summing the geometric series $\sum_{i \ge 0} q^i (d + i) = d/(1 - q) + q/(1 - q)^2$ ($q = U^{-1}$) proves \eqref{eq:app-tail-exact}.
+\end{proof}
+
+% ==============================================================================
+\begin{thebibliography}{12}
+
+\bibitem{OpenAIVojta2026}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+Theorem~A, December~11, 2026,
+\url{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}.
+
+\bibitem{OpenAISchanuel2026}
+OpenAI,
+\emph{Schanuel's conjecture},
+December~11, 2026,
+\url{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints}.
+
+\bibitem{BakerWustholz1993}
+A.~Baker and G.~W\"ustholz,
+\emph{Logarithmic forms and group varieties},
+Journal f\"ur die reine und angewandte Mathematik \textbf{442} (1993), 19--62.
+
+\bibitem{Cassels1971}
+J.~W.~S.~Cassels,
+\emph{An Introduction to the Geometry of Numbers},
+Grundlehren der mathematischen Wissenschaften \textbf{99}, 2nd printing, Springer-Verlag, Berlin--Heidelberg--New York, 1971.
+
+\bibitem{DelPia2016}
+A.~Del~Pia, R.~Hildebrand, R.~Weismantel, and K.~Zemmer,
+\emph{Minimizing cubic and homogeneous polynomials over integers in the plane},
+Mathematics of Operations Research \textbf{41} (2016), no.~2, 511--530.
+
+\bibitem{Golay1949}
+M.~J.~E.~Golay,
+\emph{Notes on digital coding},
+Proceedings of the I.R.E.\ \textbf{37} (1949), 657.
+
+\bibitem{Schmidt1972}
+W.~M.~Schmidt,
+\emph{Norm form equations},
+Annals of Mathematics (2) \textbf{96} (1972), 526--551.
+
+\bibitem{Schmidt1980}
+W.~M.~Schmidt,
+\emph{Diophantine Approximation},
+Lecture Notes in Mathematics \textbf{785}, Springer-Verlag, Berlin--Heidelberg--New York, 1980.
+
+\end{thebibliography}
+
+\end{document}

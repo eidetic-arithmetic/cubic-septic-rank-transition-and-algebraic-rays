@@ -1,5 +1,12 @@
 # Cubic Integer Minimization: Shifted Septic Last-Height Resolution, the Sharp Rank-9/Rank-10 Logarithmic Power-Law Boundary, and Dependent-Block Effective Optimization at Algebraic Rays
 
+## Updated and additional manuscript reading copies — 2 January 2027 UTC
+
+- [Cubic septic last-height, rank transition and algebraic rays](research-drafts/staged-reading-copies-2027-01-02/cubic-septic-rank-transition-and-algebraic-rays/papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.pdf) — [source](research-drafts/staged-reading-copies-2027-01-02/cubic-septic-rank-transition-and-algebraic-rays/papers/cubic-septic-rank-transition-and-algebraic-rays/Cubic-Septic-Last-Height-Rank-Transition-and-Algebraic-Rays.tex), [proof audit](research-drafts/staged-reading-copies-2027-01-02/cubic-septic-rank-transition-and-algebraic-rays/papers/cubic-septic-rank-transition-and-algebraic-rays/PROOF-AUDIT.md). The last-height cutoff uses the named effective truncated Vojta input; the written and Lean portions are marked separately.
+
+The PDFs, TeX and proof-scope documents are exact staged reading copies from Math commit `3734e4182357d9d09c98014022dae4b89d7f648d`. Prior public editions and their accompanying formalization packages remain untouched; where a newer staged edition is linked here it should be used for current mathematical scope. These copies are not a new Lean replay or peer-review claim.
+
+
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
 
